@@ -129,4 +129,9 @@
     <string name="stats_busiest_day">가장 바쁜 날: %s</string>
     <string name="stats_talk_split">수신 %1$s · 발신 %2$s</string>
     <string name="stats_per_day_average">하루 %s</string>
+    <string name="vibration_strength">진동 세기</string>
+    <string name="tone_volume">톤 볼륨</string>
+    <string name="feedback_low">낮음</string>
+    <string name="feedback_medium">보통</string>
+    <string name="feedback_high">높음</string>
 </resources>

@@ -126,4 +126,9 @@
     <string name="stats_busiest_day">Jour le plus chargé : %s</string>
     <string name="stats_talk_split">Entrants %1$s · Sortants %2$s</string>
     <string name="stats_per_day_average">%s par jour</string>
+    <string name="vibration_strength">Intensité des vibrations</string>
+    <string name="tone_volume">Volume de la tonalité</string>
+    <string name="feedback_low">Faible</string>
+    <string name="feedback_medium">Moyen</string>
+    <string name="feedback_high">Élevé</string>
 </resources>

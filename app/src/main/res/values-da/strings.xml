@@ -132,4 +132,9 @@
     <string name="stats_busiest_day">Travleste dag: %s</string>
     <string name="stats_talk_split">Indgående %1$s · Udgående %2$s</string>
     <string name="stats_per_day_average">%s om dagen</string>
+    <string name="vibration_strength">Vibrationsstyrke</string>
+    <string name="tone_volume">Tonelydstyrke</string>
+    <string name="feedback_low">Lav</string>
+    <string name="feedback_medium">Middel</string>
+    <string name="feedback_high">Høj</string>
 </resources>

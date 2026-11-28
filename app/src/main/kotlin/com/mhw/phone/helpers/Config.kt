@@ -234,8 +234,12 @@ class Config private constructor(context: Context) : BaseConfig(context) {
         set(callStartEndVibration) = prefs.edit { putBoolean(CALL_START_END_VIBRATION, callStartEndVibration) }
 
     var toneVolume: Int
-        get() = prefs.getInt(TONE_VOLUME, 80)
+        get() = prefs.getInt(TONE_VOLUME, toneVolumeFor(FEEDBACK_MEDIUM)).coerceIn(0, 100) // an imported value may be anything
         set(toneVolume) = prefs.edit { putInt(TONE_VOLUME, toneVolume) }
+
+    var dialpadVibrationStrength: Int
+        get() = prefs.getInt(DIALPAD_VIBRATION_STRENGTH, FEEDBACK_MEDIUM).coerceIn(FEEDBACK_LOW, FEEDBACK_HIGH)
+        set(value) = prefs.edit { putInt(DIALPAD_VIBRATION_STRENGTH, value) }
 
     var groupAllCalls: Boolean
         get() = prefs.getBoolean(GROUP_ALL_CALLS, false)

@@ -49,4 +49,9 @@
     <string name="stats_busiest_day">Најзафатен ден: %s</string>
     <string name="stats_talk_split">Дојдовни %1$s · Појдовни %2$s</string>
     <string name="stats_per_day_average">%s дневно</string>
+    <string name="vibration_strength">Јачина на вибрација</string>
+    <string name="tone_volume">Јачина на тонот</string>
+    <string name="feedback_low">Ниско</string>
+    <string name="feedback_medium">Средно</string>
+    <string name="feedback_high">Високо</string>
 </resources>

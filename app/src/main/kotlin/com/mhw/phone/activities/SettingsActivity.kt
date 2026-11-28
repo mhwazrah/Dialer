@@ -711,11 +711,23 @@ class SettingsActivity : SimpleActivity() {
     private fun setupDialpadVibrations() {
         binding.apply {
             settingsCallVibration.isChecked = config.callVibration
+            settingsVibrationStrengthHolder.beVisibleIf(config.callVibration)
+            settingsVibrationStrength.text = feedbackLevelName(config.dialpadVibrationStrength)
             settingsCallVibrationHolder.setOnClickListener {
                 settingsCallVibration.toggle()
                 // One switch for both: in-call keys and the dialpad screen keys
                 config.callVibration = settingsCallVibration.isChecked
                 config.dialpadVibration = settingsCallVibration.isChecked
+                settingsVibrationStrengthHolder.beVisibleIf(config.callVibration)
+            }
+            settingsVibrationStrengthHolder.setOnClickListener {
+                val current = config.dialpadVibrationStrength
+                RadioGroupDialog(this@SettingsActivity, feedbackLevelItems(), current, R.string.vibration_strength) {
+                    val level = it as Int
+                    config.dialpadVibrationStrength = level
+                    settingsVibrationStrength.text = feedbackLevelName(level)
+                    deviceVibrator()?.vibrateKeyPress(level) // a sample of the new strength
+                }
             }
         }
     }
@@ -733,11 +745,42 @@ class SettingsActivity : SimpleActivity() {
     private fun setupDialpadBeeps() {
         binding.apply {
             settingsDialpadBeeps.isChecked = config.dialpadBeeps
+            settingsToneVolumeHolder.beVisibleIf(config.dialpadBeeps)
+            settingsToneVolume.text = feedbackLevelName(toneLevelOf(config.toneVolume))
             settingsDialpadBeepsHolder.setOnClickListener {
                 settingsDialpadBeeps.toggle()
                 config.dialpadBeeps = settingsDialpadBeeps.isChecked
+                settingsToneVolumeHolder.beVisibleIf(config.dialpadBeeps)
+            }
+            settingsToneVolumeHolder.setOnClickListener {
+                RadioGroupDialog(this@SettingsActivity, feedbackLevelItems(), toneLevelOf(config.toneVolume), R.string.tone_volume) {
+                    val level = it as Int
+                    config.toneVolume = toneVolumeFor(level)
+                    settingsToneVolume.text = feedbackLevelName(level)
+                    playToneSample()
+                }
             }
         }
+    }
+
+    private fun feedbackLevelName(level: Int) = getString(
+        when (level) {
+            FEEDBACK_LOW -> R.string.feedback_low
+            FEEDBACK_HIGH -> R.string.feedback_high
+            else -> R.string.feedback_medium
+        }
+    )
+
+    private fun feedbackLevelItems() = arrayListOf(FEEDBACK_LOW, FEEDBACK_MEDIUM, FEEDBACK_HIGH).mapTo(ArrayList()) {
+        RadioItem(it, feedbackLevelName(it))
+    }
+
+    // One key tone at the new volume (muted in silent and vibrate mode, like the dialpad), then the generator is freed
+    private fun playToneSample() {
+        val tone = ToneGeneratorHelper(this, DIALPAD_TONE_LENGTH_MS)
+        tone.startTone('5')
+        tone.stopTone()
+        binding.root.postDelayed({ tone.release() }, DIALPAD_TONE_LENGTH_MS * 2)
     }
 
     private fun checkPro(collection: Boolean = resources.getBoolean(R.bool.show_collection)) =

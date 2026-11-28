@@ -125,4 +125,9 @@
     <string name="stats_busiest_day">Най-натоварен ден: %s</string>
     <string name="stats_talk_split">Входящи %1$s · Изходящи %2$s</string>
     <string name="stats_per_day_average">%s на ден</string>
+    <string name="vibration_strength">Сила на вибрацията</string>
+    <string name="tone_volume">Сила на тона</string>
+    <string name="feedback_low">Ниско</string>
+    <string name="feedback_medium">Средно</string>
+    <string name="feedback_high">Високо</string>
 </resources>

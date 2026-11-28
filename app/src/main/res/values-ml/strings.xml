@@ -104,4 +104,9 @@
     <string name="stats_busiest_day">ഏറ്റവും തിരക്കുള്ള ദിവസം: %s</string>
     <string name="stats_talk_split">ഇൻകമിംഗ് %1$s · ഔട്ട്ഗോയിംഗ് %2$s</string>
     <string name="stats_per_day_average">ദിവസം %s</string>
+    <string name="vibration_strength">വൈബ്രേഷൻ ശക്തി</string>
+    <string name="tone_volume">ടോൺ ശബ്ദം</string>
+    <string name="feedback_low">കുറവ്</string>
+    <string name="feedback_medium">ഇടത്തരം</string>
+    <string name="feedback_high">കൂടുതൽ</string>
 </resources>

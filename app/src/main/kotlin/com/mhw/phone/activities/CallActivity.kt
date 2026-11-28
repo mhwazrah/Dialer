@@ -85,6 +85,7 @@ class CallActivity : SimpleActivity() {
 
     private val binding by viewBinding(ActivityCallBinding::inflate)
     private var callBackdrop: CallBackdropDrawable? = null
+    private val keyVibrator by lazy { deviceVibrator() }
 
     // The call screen follows the app theme: navy content on the light backdrop, white on the dark one.
     // Read once: the screen keeps its look for the whole call (uiMode changes don't recreate it)
@@ -1934,7 +1935,8 @@ class CallActivity : SimpleActivity() {
 
     private fun maybePerformDialpadHapticFeedback(view: View?) {
         if (config.callVibration) {
-            view?.performHapticFeedback()
+            // Same strength as the dialpad screen; the system key click on a phone without a vibrator we can drive
+            keyVibrator?.vibrateKeyPress(config.dialpadVibrationStrength) ?: view?.performHapticFeedback()
         }
     }
 

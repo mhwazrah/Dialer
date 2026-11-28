@@ -122,4 +122,9 @@
     <string name="stats_busiest_day">Legforgalmasabb nap: %s</string>
     <string name="stats_talk_split">Bejövő %1$s · Kimenő %2$s</string>
     <string name="stats_per_day_average">%s naponta</string>
+    <string name="vibration_strength">Rezgés erőssége</string>
+    <string name="tone_volume">Hang hangereje</string>
+    <string name="feedback_low">Alacsony</string>
+    <string name="feedback_medium">Közepes</string>
+    <string name="feedback_high">Magas</string>
 </resources>

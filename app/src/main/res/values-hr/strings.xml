@@ -126,4 +126,9 @@
     <string name="stats_busiest_day">Najprometniji dan: %s</string>
     <string name="stats_talk_split">Dolazni %1$s · Odlazni %2$s</string>
     <string name="stats_per_day_average">%s dnevno</string>
+    <string name="vibration_strength">Jačina vibracije</string>
+    <string name="tone_volume">Glasnoća tona</string>
+    <string name="feedback_low">Niska</string>
+    <string name="feedback_medium">Srednja</string>
+    <string name="feedback_high">Visoka</string>
 </resources>

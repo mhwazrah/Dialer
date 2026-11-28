@@ -49,4 +49,9 @@
     <string name="stats_busiest_day">সবচেয়ে ব্যস্ত দিন: %s</string>
     <string name="stats_talk_split">ইনকামিং %1$s · আউটগোয়িং %2$s</string>
     <string name="stats_per_day_average">দিনে %s</string>
+    <string name="vibration_strength">কম্পনের শক্তি</string>
+    <string name="tone_volume">টোনের ভলিউম</string>
+    <string name="feedback_low">কম</string>
+    <string name="feedback_medium">মাঝারি</string>
+    <string name="feedback_high">বেশি</string>
 </resources>

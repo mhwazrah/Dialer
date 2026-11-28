@@ -53,4 +53,9 @@
     <string name="stats_busiest_day">Diwrnod prysuraf: %s</string>
     <string name="stats_talk_split">Sy\'n dod i mewn %1$s · Sy\'n mynd allan %2$s</string>
     <string name="stats_per_day_average">%s y dydd</string>
+    <string name="vibration_strength">Cryfder dirgrynu</string>
+    <string name="tone_volume">Lefel sain y tôn</string>
+    <string name="feedback_low">Isel</string>
+    <string name="feedback_medium">Canolig</string>
+    <string name="feedback_high">Uchel</string>
 </resources>

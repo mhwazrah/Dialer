@@ -125,4 +125,9 @@
     <string name="stats_busiest_day">Vilkkain päivä: %s</string>
     <string name="stats_talk_split">Saapuneet %1$s · Soitetut %2$s</string>
     <string name="stats_per_day_average">%s päivässä</string>
+    <string name="vibration_strength">Värinän voimakkuus</string>
+    <string name="tone_volume">Äänen voimakkuus</string>
+    <string name="feedback_low">Matala</string>
+    <string name="feedback_medium">Keskitaso</string>
+    <string name="feedback_high">Korkea</string>
 </resources>

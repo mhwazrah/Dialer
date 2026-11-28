@@ -58,4 +58,9 @@
     <string name="stats_busiest_day">سبھ توں مصروف دن: %s</string>
     <string name="stats_talk_split">آؤندیاں %1$s · جاندیاں %2$s</string>
     <string name="stats_per_day_average">%s روزانہ</string>
+    <string name="vibration_strength">تھرتھراہٹ دی طاقت</string>
+    <string name="tone_volume">ٹون دی آواز</string>
+    <string name="feedback_low">گھٹ</string>
+    <string name="feedback_medium">درمیانہ</string>
+    <string name="feedback_high">ودھ</string>
 </resources>

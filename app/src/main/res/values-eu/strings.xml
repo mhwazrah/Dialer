@@ -125,4 +125,9 @@
     <string name="stats_busiest_day">Egunik ajetuena: %s</string>
     <string name="stats_talk_split">Jasotakoak %1$s · Egindakoak %2$s</string>
     <string name="stats_per_day_average">%s egunean</string>
+    <string name="vibration_strength">Bibrazioaren indarra</string>
+    <string name="tone_volume">Tonuaren bolumena</string>
+    <string name="feedback_low">Baxua</string>
+    <string name="feedback_medium">Ertaina</string>
+    <string name="feedback_high">Altua</string>
 </resources>

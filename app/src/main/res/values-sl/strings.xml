@@ -119,4 +119,9 @@
     <string name="stats_busiest_day">Najbolj zaseden dan: %s</string>
     <string name="stats_talk_split">Dohodni %1$s · Odhodni %2$s</string>
     <string name="stats_per_day_average">%s na dan</string>
+    <string name="vibration_strength">Moč vibriranja</string>
+    <string name="tone_volume">Glasnost tona</string>
+    <string name="feedback_low">Nizka</string>
+    <string name="feedback_medium">Srednja</string>
+    <string name="feedback_high">Visoka</string>
 </resources>

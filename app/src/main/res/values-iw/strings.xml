@@ -126,4 +126,9 @@
     <string name="stats_busiest_day">היום העמוס ביותר: %s</string>
     <string name="stats_talk_split">נכנסות %1$s · יוצאות %2$s</string>
     <string name="stats_per_day_average">%s ביום</string>
+    <string name="vibration_strength">עוצמת הרטט</string>
+    <string name="tone_volume">עוצמת הצליל</string>
+    <string name="feedback_low">נמוך</string>
+    <string name="feedback_medium">בינוני</string>
+    <string name="feedback_high">גבוה</string>
 </resources>

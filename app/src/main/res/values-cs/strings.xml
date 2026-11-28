@@ -127,4 +127,9 @@
     <string name="stats_busiest_day">Nejvytíženější den: %s</string>
     <string name="stats_talk_split">Příchozí %1$s · Odchozí %2$s</string>
     <string name="stats_per_day_average">%s za den</string>
+    <string name="vibration_strength">Síla vibrací</string>
+    <string name="tone_volume">Hlasitost tónu</string>
+    <string name="feedback_low">Nízká</string>
+    <string name="feedback_medium">Střední</string>
+    <string name="feedback_high">Vysoká</string>
 </resources>

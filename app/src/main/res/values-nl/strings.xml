@@ -125,4 +125,9 @@
     <string name="stats_busiest_day">Drukste dag: %s</string>
     <string name="stats_talk_split">Inkomend %1$s · Uitgaand %2$s</string>
     <string name="stats_per_day_average">%s per dag</string>
+    <string name="vibration_strength">Trillingssterkte</string>
+    <string name="tone_volume">Toonvolume</string>
+    <string name="feedback_low">Laag</string>
+    <string name="feedback_medium">Gemiddeld</string>
+    <string name="feedback_high">Hoog</string>
 </resources>

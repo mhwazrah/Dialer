@@ -116,4 +116,9 @@
     <string name="stats_busiest_day">Πιο πολυάσχολη ημέρα: %s</string>
     <string name="stats_talk_split">Εισερχόμενες %1$s · Εξερχόμενες %2$s</string>
     <string name="stats_per_day_average">%s ανά ημέρα</string>
+    <string name="vibration_strength">Ένταση δόνησης</string>
+    <string name="tone_volume">Ένταση τόνου</string>
+    <string name="feedback_low">Χαμηλή</string>
+    <string name="feedback_medium">Μεσαία</string>
+    <string name="feedback_high">Υψηλή</string>
 </resources>

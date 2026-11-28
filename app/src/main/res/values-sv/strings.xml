@@ -125,4 +125,9 @@
     <string name="stats_busiest_day">Mest aktiva dag: %s</string>
     <string name="stats_talk_split">Inkommande %1$s · Utgående %2$s</string>
     <string name="stats_per_day_average">%s om dagen</string>
+    <string name="vibration_strength">Vibrationsstyrka</string>
+    <string name="tone_volume">Tonvolym</string>
+    <string name="feedback_low">Låg</string>
+    <string name="feedback_medium">Medel</string>
+    <string name="feedback_high">Hög</string>
 </resources>

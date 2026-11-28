@@ -105,4 +105,9 @@
     <string name="stats_busiest_day">Judriausia diena: %s</string>
     <string name="stats_talk_split">Gaunami %1$s · Išeinantys %2$s</string>
     <string name="stats_per_day_average">%s per dieną</string>
+    <string name="vibration_strength">Vibracijos stiprumas</string>
+    <string name="tone_volume">Tono garsumas</string>
+    <string name="feedback_low">Žemas</string>
+    <string name="feedback_medium">Vidutinis</string>
+    <string name="feedback_high">Aukštas</string>
 </resources>

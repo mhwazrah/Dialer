@@ -92,7 +92,6 @@ fun Context.applyPinnedSettings() {
     pin(c.dialpadSecondaryTypeface, android.graphics.Typeface.NORMAL) { c.dialpadSecondaryTypeface = it }
     pin(c.dialpadHashtagLongClick, DIALPAD_LONG_CLICK_WAIT) { c.dialpadHashtagLongClick = it }
     pin(c.dialpadClearWhenStartCall, false) { c.dialpadClearWhenStartCall = it }
-    pin(c.toneVolume, 80) { c.toneVolume = it }
     pin(c.dialpadSize, 80) { c.dialpadSize = it }
     pin(c.dialpadNumberFontSize, 80) { c.dialpadNumberFontSize = it }
     pin(c.callButtonPrimarySize, 100) { c.callButtonPrimarySize = it }

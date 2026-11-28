@@ -126,4 +126,9 @@
     <string name="stats_busiest_day">Dia amb més activitat: %s</string>
     <string name="stats_talk_split">Entrants %1$s · Sortints %2$s</string>
     <string name="stats_per_day_average">%s al dia</string>
+    <string name="vibration_strength">Intensitat de la vibració</string>
+    <string name="tone_volume">Volum del to</string>
+    <string name="feedback_low">Baix</string>
+    <string name="feedback_medium">Mitjà</string>
+    <string name="feedback_high">Alt</string>
 </resources>

@@ -125,4 +125,9 @@
     <string name="stats_busiest_day">Aktivster Tag: %s</string>
     <string name="stats_talk_split">Eingehend %1$s · Ausgehend %2$s</string>
     <string name="stats_per_day_average">%s pro Tag</string>
+    <string name="vibration_strength">Vibrationsstärke</string>
+    <string name="tone_volume">Tonlautstärke</string>
+    <string name="feedback_low">Niedrig</string>
+    <string name="feedback_medium">Mittel</string>
+    <string name="feedback_high">Hoch</string>
 </resources>

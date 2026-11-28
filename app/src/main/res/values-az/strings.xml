@@ -53,4 +53,9 @@
     <string name="stats_busiest_day">Ən məşğul gün: %s</string>
     <string name="stats_talk_split">Gələn %1$s · Gedən %2$s</string>
     <string name="stats_per_day_average">Gündə %s</string>
+    <string name="vibration_strength">Vibrasiya gücü</string>
+    <string name="tone_volume">Ton səsi</string>
+    <string name="feedback_low">Aşağı</string>
+    <string name="feedback_medium">Orta</string>
+    <string name="feedback_high">Yüksək</string>
 </resources>

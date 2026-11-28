@@ -80,6 +80,7 @@ class DialpadActivity : SimpleActivity() {
     }
     private var speedDialValues = ArrayList<SpeedDial>()
     private var toneGeneratorHelper: ToneGeneratorHelper? = null
+    private val keyVibrator by lazy { deviceVibrator() }
     private val longPressTimeout = ViewConfiguration.getLongPressTimeout().toLong()
     private val longPressHandler = Handler(Looper.getMainLooper())
     private val pressedKeys = mutableSetOf<Char>()
@@ -1503,7 +1504,8 @@ class DialpadActivity : SimpleActivity() {
 
     private fun maybePerformDialpadHapticFeedback(view: View?) {
         if (config.dialpadVibration) {
-            view?.performHapticFeedback()
+            // At the chosen strength; the system key click on a phone without a vibrator we can drive
+            keyVibrator?.vibrateKeyPress(config.dialpadVibrationStrength) ?: view?.performHapticFeedback()
         }
     }
 

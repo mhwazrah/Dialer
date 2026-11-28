@@ -124,4 +124,9 @@
     <string name="stats_busiest_day">Ngày bận nhất: %s</string>
     <string name="stats_talk_split">Đến %1$s · Đi %2$s</string>
     <string name="stats_per_day_average">%s mỗi ngày</string>
+    <string name="vibration_strength">Cường độ rung</string>
+    <string name="tone_volume">Âm lượng âm báo</string>
+    <string name="feedback_low">Thấp</string>
+    <string name="feedback_medium">Trung bình</string>
+    <string name="feedback_high">Cao</string>
 </resources>

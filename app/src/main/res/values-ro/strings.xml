@@ -118,4 +118,9 @@
     <string name="stats_busiest_day">Cea mai aglomerată zi: %s</string>
     <string name="stats_talk_split">Primite %1$s · Efectuate %2$s</string>
     <string name="stats_per_day_average">%s pe zi</string>
+    <string name="vibration_strength">Intensitatea vibrației</string>
+    <string name="tone_volume">Volumul tonului</string>
+    <string name="feedback_low">Scăzut</string>
+    <string name="feedback_medium">Mediu</string>
+    <string name="feedback_high">Ridicat</string>
 </resources>

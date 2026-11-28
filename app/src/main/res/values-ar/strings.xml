@@ -130,4 +130,9 @@
     <string name="stats_busiest_day">أكثر يوم نشاطًا: %s</string>
     <string name="stats_talk_split">واردة %1$s · صادرة %2$s</string>
     <string name="stats_per_day_average">%s يوميًا</string>
+    <string name="vibration_strength">قوة الاهتزاز</string>
+    <string name="tone_volume">مستوى صوت النغمة</string>
+    <string name="feedback_low">منخفض</string>
+    <string name="feedback_medium">متوسط</string>
+    <string name="feedback_high">مرتفع</string>
 </resources>

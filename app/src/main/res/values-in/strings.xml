@@ -121,4 +121,9 @@
     <string name="stats_busiest_day">Hari tersibuk: %s</string>
     <string name="stats_talk_split">Masuk %1$s · Keluar %2$s</string>
     <string name="stats_per_day_average">%s per hari</string>
+    <string name="vibration_strength">Kekuatan getaran</string>
+    <string name="tone_volume">Volume nada</string>
+    <string name="feedback_low">Rendah</string>
+    <string name="feedback_medium">Sedang</string>
+    <string name="feedback_high">Tinggi</string>
 </resources>

@@ -124,4 +124,9 @@
     <string name="stats_busiest_day">วันที่โทรมากที่สุด: %s</string>
     <string name="stats_talk_split">สายเข้า %1$s · สายออก %2$s</string>
     <string name="stats_per_day_average">%s ต่อวัน</string>
+    <string name="vibration_strength">ความแรงของการสั่น</string>
+    <string name="tone_volume">ระดับเสียงโทน</string>
+    <string name="feedback_low">ต่ำ</string>
+    <string name="feedback_medium">ปานกลาง</string>
+    <string name="feedback_high">สูง</string>
 </resources>

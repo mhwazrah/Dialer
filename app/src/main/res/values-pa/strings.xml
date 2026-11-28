@@ -49,4 +49,9 @@
     <string name="stats_busiest_day">ਸਭ ਤੋਂ ਵਿਅਸਤ ਦਿਨ: %s</string>
     <string name="stats_talk_split">ਆਉਣ ਵਾਲੀਆਂ %1$s · ਜਾਣ ਵਾਲੀਆਂ %2$s</string>
     <string name="stats_per_day_average">ਪ੍ਰਤੀ ਦਿਨ %s</string>
+    <string name="vibration_strength">ਥਰਥਰਾਹਟ ਦੀ ਤਾਕਤ</string>
+    <string name="tone_volume">ਟੋਨ ਦੀ ਆਵਾਜ਼</string>
+    <string name="feedback_low">ਘੱਟ</string>
+    <string name="feedback_medium">ਦਰਮਿਆਨਾ</string>
+    <string name="feedback_high">ਵੱਧ</string>
 </resources>

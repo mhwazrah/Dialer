@@ -121,7 +121,7 @@ class AppStyleTest {
         assertEquals(ALL_TABS_MASK, c.showTabs)
         assertTrue(c.bottomNavigationBar)
         assertEquals(DIALPAD_ORIGINAL, c.dialpadStyle)
-        assertEquals(80, c.toneVolume)
+        assertEquals(5, c.toneVolume) // a user setting again (Settings > Dialpad > Tone volume), not pinned
         assertEquals(80, c.dialpadSize)
         assertEquals(ANSWER_SLIDER_VERTICAL, c.answerStyle)
         assertEquals(IOS16, c.callButtonStyle)
@@ -201,7 +201,6 @@ class AppStyleTest {
             Triple("dialpadSecondaryTypeface", android.graphics.Typeface.NORMAL, c.dialpadSecondaryTypeface),
             Triple("dialpadHashtagLongClick", DIALPAD_LONG_CLICK_WAIT, c.dialpadHashtagLongClick),
             Triple("dialpadClearWhenStartCall", false, c.dialpadClearWhenStartCall),
-            Triple("toneVolume", 80, c.toneVolume),
             Triple("dialpadSize", 80, c.dialpadSize),
             Triple("dialpadNumberFontSize", 80, c.dialpadNumberFontSize),
             Triple("callButtonPrimarySize", 100, c.callButtonPrimarySize),

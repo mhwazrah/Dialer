@@ -117,4 +117,9 @@
     <string name="stats_busiest_day">மிகவும் பரபரப்பான நாள்: %s</string>
     <string name="stats_talk_split">உள்வரும் %1$s · வெளிச்செல்லும் %2$s</string>
     <string name="stats_per_day_average">நாளுக்கு %s</string>
+    <string name="vibration_strength">அதிர்வு வலிமை</string>
+    <string name="tone_volume">டோன் ஒலியளவு</string>
+    <string name="feedback_low">குறைவு</string>
+    <string name="feedback_medium">நடுத்தரம்</string>
+    <string name="feedback_high">அதிகம்</string>
 </resources>

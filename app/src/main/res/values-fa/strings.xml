@@ -117,4 +117,9 @@
     <string name="stats_busiest_day">پرتماس‌ترین روز: %s</string>
     <string name="stats_talk_split">ورودی %1$s · خروجی %2$s</string>
     <string name="stats_per_day_average">%s در روز</string>
+    <string name="vibration_strength">شدت لرزش</string>
+    <string name="tone_volume">بلندی صدای بوق</string>
+    <string name="feedback_low">کم</string>
+    <string name="feedback_medium">متوسط</string>
+    <string name="feedback_high">زیاد</string>
 </resources>

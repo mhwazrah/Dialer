@@ -64,4 +64,9 @@
     <string name="stats_busiest_day">Aizņemtākā diena: %s</string>
     <string name="stats_talk_split">Ienākošie %1$s · Izejošie %2$s</string>
     <string name="stats_per_day_average">%s dienā</string>
+    <string name="vibration_strength">Vibrācijas stiprums</string>
+    <string name="tone_volume">Toņa skaļums</string>
+    <string name="feedback_low">Zems</string>
+    <string name="feedback_medium">Vidējs</string>
+    <string name="feedback_high">Augsts</string>
 </resources>

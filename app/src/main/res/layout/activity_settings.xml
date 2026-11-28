@@ -408,6 +408,69 @@
                             android:contentDescription="@string/dialpad_preferences"/>
                     </RelativeLayout>
 
+                    <!-- Key-press feedback: each level row shows only while its switch is on -->
+                    <RelativeLayout
+                        android:id="@+id/settingsCallVibrationHolder"
+                        style="@style/SettingsHolderSwitchStyle">
+
+                        <com.goodwy.commons.views.MyMaterialSwitch
+                            android:id="@+id/settingsCallVibration"
+                            style="@style/SettingsSwitchStyle"
+                            android:text="@string/vibrate_on_button_press"
+                            app:switchPadding="@dimen/bigger_margin"/>
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/settingsVibrationStrengthHolder"
+                        style="@style/SettingsHolderStyle">
+
+                        <com.goodwy.commons.views.MyTextView
+                            android:id="@+id/settingsVibrationStrengthLabel"
+                            style="@style/SettingsTextLabelStyle"
+                            android:layout_alignParentStart="true"
+                            android:layout_centerVertical="true"
+                            android:layout_toStartOf="@+id/settingsVibrationStrength"
+                            android:text="@string/vibration_strength"/>
+
+                        <com.goodwy.commons.views.MyTextView
+                            android:id="@+id/settingsVibrationStrength"
+                            style="@style/SettingsTextValueStyle"
+                            android:layout_alignParentEnd="true"
+                            android:layout_marginEnd="@dimen/settings_margin"
+                            tools:text="@string/feedback_medium"/>
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/settings_dialpad_beeps_holder"
+                        style="@style/SettingsHolderSwitchStyle">
+
+                        <com.goodwy.commons.views.MyMaterialSwitch
+                            android:id="@+id/settings_dialpad_beeps"
+                            style="@style/SettingsSwitchStyle"
+                            android:text="@string/dialpad_beeps"
+                            app:switchPadding="@dimen/bigger_margin"/>
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/settingsToneVolumeHolder"
+                        style="@style/SettingsHolderStyle">
+
+                        <com.goodwy.commons.views.MyTextView
+                            android:id="@+id/settingsToneVolumeLabel"
+                            style="@style/SettingsTextLabelStyle"
+                            android:layout_alignParentStart="true"
+                            android:layout_centerVertical="true"
+                            android:layout_toStartOf="@+id/settingsToneVolume"
+                            android:text="@string/tone_volume"/>
+
+                        <com.goodwy.commons.views.MyTextView
+                            android:id="@+id/settingsToneVolume"
+                            style="@style/SettingsTextValueStyle"
+                            android:layout_alignParentEnd="true"
+                            android:layout_marginEnd="@dimen/settings_margin"
+                            tools:text="@string/feedback_medium"/>
+                    </RelativeLayout>
+
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
@@ -534,17 +597,6 @@
                     </RelativeLayout>
 
                     <RelativeLayout
-                        android:id="@+id/settingsCallVibrationHolder"
-                        style="@style/SettingsHolderSwitchStyle">
-
-                        <com.goodwy.commons.views.MyMaterialSwitch
-                            android:id="@+id/settingsCallVibration"
-                            style="@style/SettingsSwitchStyle"
-                            android:text="@string/vibrate_on_button_press"
-                            app:switchPadding="@dimen/bigger_margin"/>
-                    </RelativeLayout>
-
-                    <RelativeLayout
                         android:id="@+id/settingsCallStartEndVibrationHolder"
                         style="@style/SettingsHolderSwitchStyle">
 
@@ -552,18 +604,6 @@
                             android:id="@+id/settingsCallStartEndVibration"
                             style="@style/SettingsSwitchStyle"
                             android:text="@string/call_start_end_vibration"
-                            app:switchPadding="@dimen/bigger_margin"/>
-                    </RelativeLayout>
-
-                    <RelativeLayout
-                        android:id="@+id/settings_dialpad_beeps_holder"
-                        style="@style/SettingsHolderSwitchStyle"
-                        android:visibility="gone">
-
-                        <com.goodwy.commons.views.MyMaterialSwitch
-                            android:id="@+id/settings_dialpad_beeps"
-                            style="@style/SettingsSwitchStyle"
-                            android:text="@string/dialpad_beeps"
                             app:switchPadding="@dimen/bigger_margin"/>
                     </RelativeLayout>
 

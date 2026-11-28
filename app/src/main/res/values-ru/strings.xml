@@ -127,4 +127,9 @@
     <string name="stats_busiest_day">Самый активный день: %s</string>
     <string name="stats_talk_split">Входящие %1$s · Исходящие %2$s</string>
     <string name="stats_per_day_average">%s в день</string>
+    <string name="vibration_strength">Сила вибрации</string>
+    <string name="tone_volume">Громкость тона</string>
+    <string name="feedback_low">Низкий</string>
+    <string name="feedback_medium">Средний</string>
+    <string name="feedback_high">Высокий</string>
 </resources>

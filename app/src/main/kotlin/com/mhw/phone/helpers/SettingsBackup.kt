@@ -37,6 +37,8 @@ object SettingsBackup {
         DIALPAD_VIBRATION to Type.BOOLEAN,
         CALL_START_END_VIBRATION to Type.BOOLEAN,
         DIALPAD_BEEPS to Type.BOOLEAN,
+        DIALPAD_VIBRATION_STRENGTH to Type.INT,
+        TONE_VOLUME to Type.INT,
         "show_call_confirmation" to Type.BOOLEAN,
         CALL_USING_SAME_SIM to Type.BOOLEAN,
         "start_name_with_surname" to Type.BOOLEAN,

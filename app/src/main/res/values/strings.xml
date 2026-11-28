@@ -153,4 +153,9 @@
     <string name="stats_per_day_average">%s a day</string>
     <!-- Two figures side by side, e.g. "26 · 31%" -->
     <string name="stats_two_parts" translatable="false">%1$s · %2$s</string>
+    <string name="vibration_strength">Vibration strength</string>
+    <string name="tone_volume">Tone volume</string>
+    <string name="feedback_low">Low</string>
+    <string name="feedback_medium">Medium</string>
+    <string name="feedback_high">High</string>
 </resources>

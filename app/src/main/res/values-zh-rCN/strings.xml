@@ -124,4 +124,9 @@
     <string name="stats_busiest_day">最繁忙的一天：%s</string>
     <string name="stats_talk_split">来电 %1$s · 去电 %2$s</string>
     <string name="stats_per_day_average">每天 %s</string>
+    <string name="vibration_strength">振动强度</string>
+    <string name="tone_volume">按键音音量</string>
+    <string name="feedback_low">低</string>
+    <string name="feedback_medium">中</string>
+    <string name="feedback_high">高</string>
 </resources>

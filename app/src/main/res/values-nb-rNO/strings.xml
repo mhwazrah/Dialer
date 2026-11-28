@@ -91,4 +91,9 @@
     <string name="stats_busiest_day">Travleste dag: %s</string>
     <string name="stats_talk_split">Innkommende %1$s · Utgående %2$s</string>
     <string name="stats_per_day_average">%s per dag</string>
+    <string name="vibration_strength">Vibrasjonsstyrke</string>
+    <string name="tone_volume">Tonevolum</string>
+    <string name="feedback_low">Lav</string>
+    <string name="feedback_medium">Middels</string>
+    <string name="feedback_high">Høy</string>
 </resources>

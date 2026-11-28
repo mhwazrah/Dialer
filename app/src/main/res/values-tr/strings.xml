@@ -125,4 +125,9 @@
     <string name="stats_busiest_day">En yoğun gün: %s</string>
     <string name="stats_talk_split">Gelen %1$s · Giden %2$s</string>
     <string name="stats_per_day_average">Günde %s</string>
+    <string name="vibration_strength">Titreşim gücü</string>
+    <string name="tone_volume">Ton sesi</string>
+    <string name="feedback_low">Düşük</string>
+    <string name="feedback_medium">Orta</string>
+    <string name="feedback_high">Yüksek</string>
 </resources>

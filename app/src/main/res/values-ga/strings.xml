@@ -128,4 +128,9 @@
     <string name="stats_busiest_day">Lá is gnóthaí: %s</string>
     <string name="stats_talk_split">Isteach %1$s · Amach %2$s</string>
     <string name="stats_per_day_average">%s in aghaidh an lae</string>
+    <string name="vibration_strength">Neart creatha</string>
+    <string name="tone_volume">Airde an toin</string>
+    <string name="feedback_low">Íseal</string>
+    <string name="feedback_medium">Meánach</string>
+    <string name="feedback_high">Ard</string>
 </resources>

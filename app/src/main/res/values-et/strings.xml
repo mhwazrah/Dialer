@@ -125,4 +125,9 @@
     <string name="stats_busiest_day">Kiireim päev: %s</string>
     <string name="stats_talk_split">Sissetulevad %1$s · Väljaminevad %2$s</string>
     <string name="stats_per_day_average">%s päevas</string>
+    <string name="vibration_strength">Värina tugevus</string>
+    <string name="tone_volume">Tooni helitugevus</string>
+    <string name="feedback_low">Madal</string>
+    <string name="feedback_medium">Keskmine</string>
+    <string name="feedback_high">Kõrge</string>
 </resources>

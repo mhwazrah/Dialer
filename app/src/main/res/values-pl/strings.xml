@@ -127,4 +127,9 @@
     <string name="stats_busiest_day">Najbardziej ruchliwy dzień: %s</string>
     <string name="stats_talk_split">Przychodzące %1$s · Wychodzące %2$s</string>
     <string name="stats_per_day_average">%s dziennie</string>
+    <string name="vibration_strength">Siła wibracji</string>
+    <string name="tone_volume">Głośność tonu</string>
+    <string name="feedback_low">Niska</string>
+    <string name="feedback_medium">Średnia</string>
+    <string name="feedback_high">Wysoka</string>
 </resources>

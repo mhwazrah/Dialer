@@ -107,4 +107,9 @@
     <string name="stats_busiest_day">Самы заняты дзень: %s</string>
     <string name="stats_talk_split">Уваходныя %1$s · Выходныя %2$s</string>
     <string name="stats_per_day_average">%s за дзень</string>
+    <string name="vibration_strength">Сіла вібрацыі</string>
+    <string name="tone_volume">Гучнасць тону</string>
+    <string name="feedback_low">Нізкі</string>
+    <string name="feedback_medium">Сярэдні</string>
+    <string name="feedback_high">Высокі</string>
 </resources>
