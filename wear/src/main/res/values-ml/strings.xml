@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">പ്രിയപ്പെട്ടവ</string>
+    <string name="recents">സമീപകാല കോളുകൾ</string>
+    <string name="keypad">കീപാഡ്</string>
+    <string name="loading">ലോഡ് ചെയ്യുന്നു…</string>
+    <string name="phone_not_connected">ഫോൺ കണക്റ്റ് ചെയ്തിട്ടില്ല. ഫോണിൽ MHW Phone തുറന്ന് സമീപത്ത് സൂക്ഷിക്കുക.</string>
+    <string name="no_favorites">പ്രിയപ്പെട്ടവ ഇതുവരെ ഇല്ല</string>
+    <string name="no_recents">സമീപകാല കോളുകളില്ല</string>
+    <string name="no_matches">പൊരുത്തപ്പെടുന്ന കോൺടാക്റ്റുകളില്ല</string>
+    <string name="show_matches">പൊരുത്തപ്പെടുന്ന കോൺടാക്റ്റുകൾ കാണിക്കുക</string>
+    <string name="delete_digit">ഇല്ലാതാക്കുക</string>
+    <string name="call_number">ഈ നമ്പറിലേക്ക് വിളിക്കുക</string>
+    <string name="calling">നിങ്ങളുടെ ഫോണിൽ വിളിക്കുന്നു…</string>
+    <string name="call_not_allowed">ഫോണിൽ MHW Phone ഫോൺ ആപ്പായി സജ്ജമാക്കുകയും കോളുകൾ അനുവദിക്കുകയും ചെയ്യുക</string>
+    <string name="choose_sim">SIM തിരഞ്ഞെടുക്കുക</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

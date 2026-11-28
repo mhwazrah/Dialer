@@ -131,4 +131,7 @@
     <string name="feedback_low">Baix</string>
     <string name="feedback_medium">Mitjà</string>
     <string name="feedback_high">Alt</string>
+    <string name="not_in_contacts">No és als contactes</string>
+    <string name="widget_favorites_stack_title">Preferits (pila)</string>
+    <string name="widget_favorites_stack_description">Un preferit cada vegada en una fila: llisca amunt o avall per al següent</string>
 </resources>

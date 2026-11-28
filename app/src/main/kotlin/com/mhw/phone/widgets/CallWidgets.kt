@@ -33,15 +33,22 @@ import com.mhw.phone.helpers.blockedNumberKey
 private const val EXTRA_KIND = "widget_kind"
 private const val KIND_FAVORITES = "favorites"
 private const val KIND_RECENTS = "recents"
+private const val KIND_FAVORITES_STACK = "favorites_stack"
 private const val MAX_FAVORITES = 12
 private const val MAX_RECENTS = 20
 
 /** One tappable person in a widget; an empty [number] (hidden caller) is shown but cannot be called. */
-private data class WidgetEntry(val name: String, val number: String, val photoUri: String, val detail: String = "", val type: Int = 0)
+internal data class WidgetEntry(val name: String, val number: String, val photoUri: String, val detail: String = "", val type: Int = 0)
 
 class FavoritesWidgetProvider : AppWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) =
         updateWidgets(context, manager, ids, KIND_FAVORITES, R.layout.widget_favorites)
+}
+
+/** 4x1: one favourite card at a time in a StackView, flipped by swiping up or down. */
+class FavoritesStackWidgetProvider : AppWidgetProvider() {
+    override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) =
+        updateWidgets(context, manager, ids, KIND_FAVORITES_STACK, R.layout.widget_favorites_stack)
 }
 
 class RecentsWidgetProvider : AppWidgetProvider() {
@@ -49,10 +56,11 @@ class RecentsWidgetProvider : AppWidgetProvider() {
         updateWidgets(context, manager, ids, KIND_RECENTS, R.layout.widget_recents)
 }
 
-/** Contacts or the call log changed: both widgets reload their rows (no-op when none is placed). */
+/** Contacts or the call log changed: every widget reload their rows (no-op when none is placed). */
 fun refreshCallWidgets(context: Context) {
     val manager = AppWidgetManager.getInstance(context)
-    listOf(FavoritesWidgetProvider::class.java, RecentsWidgetProvider::class.java).forEach { provider ->
+    val providers = listOf(FavoritesWidgetProvider::class.java, FavoritesStackWidgetProvider::class.java, RecentsWidgetProvider::class.java)
+    providers.forEach { provider ->
         val ids = manager.getAppWidgetIds(ComponentName(context, provider))
         if (ids.isNotEmpty()) manager.notifyAppWidgetViewDataChanged(ids, R.id.widget_list)
     }
@@ -82,10 +90,11 @@ private fun updateWidgets(context: Context, manager: AppWidgetManager, ids: IntA
 
 class CallWidgetService : RemoteViewsService() {
     override fun onGetViewFactory(intent: Intent): RemoteViewsFactory =
-        CallWidgetFactory(applicationContext, intent.getStringExtra(EXTRA_KIND) == KIND_FAVORITES)
+        CallWidgetFactory(applicationContext, intent.getStringExtra(EXTRA_KIND) ?: KIND_RECENTS)
 }
 
-private class CallWidgetFactory(private val context: Context, private val favorites: Boolean) : RemoteViewsService.RemoteViewsFactory {
+private class CallWidgetFactory(private val context: Context, private val kind: String) : RemoteViewsService.RemoteViewsFactory {
+    private val favorites = kind != KIND_RECENTS
     private var entries: List<WidgetEntry> = emptyList()
     private val photos = HashMap<String, Bitmap?>()
 
@@ -109,7 +118,11 @@ private class CallWidgetFactory(private val context: Context, private val favori
 
     override fun getViewAt(position: Int): RemoteViews {
         val entry = entries.getOrNull(position) ?: return RemoteViews(context.packageName, R.layout.widget_item_recent)
-        val layout = if (favorites) R.layout.widget_item_favorite else R.layout.widget_item_recent
+        val layout = when (kind) {
+            KIND_FAVORITES -> R.layout.widget_item_favorite
+            KIND_FAVORITES_STACK -> R.layout.widget_item_favorite_stack
+            else -> R.layout.widget_item_recent
+        }
         return RemoteViews(context.packageName, layout).apply {
             setTextViewText(R.id.widget_item_name, entry.name)
             setImageViewBitmap(R.id.widget_item_photo, photo(entry))
@@ -140,7 +153,8 @@ fun Context.isShownInWidgets(number: String): Boolean = try {
     false
 }
 
-private fun Context.readFavorites(): List<WidgetEntry> {
+/** Starred contacts on their primary number, as the widgets and the watch show them. Blocking. */
+internal fun Context.readFavorites(limit: Int = MAX_FAVORITES): List<WidgetEntry> {
     if (!hasPermission(PERMISSION_READ_CONTACTS)) return emptyList()
     val projection = arrayOf(Phone.CONTACT_ID, Phone.DISPLAY_NAME_PRIMARY, Phone.NUMBER, Phone.PHOTO_THUMBNAIL_URI)
     val byContact = LinkedHashMap<Long, WidgetEntry>()
@@ -154,10 +168,11 @@ private fun Context.readFavorites(): List<WidgetEntry> {
             }
         }
     }
-    return byContact.values.take(MAX_FAVORITES)
+    return byContact.values.take(limit)
 }
 
-private fun Context.readRecents(): List<WidgetEntry> {
+/** Latest calls without hidden contacts or (unless shown) blocked callers, as the widgets and the watch show them. Blocking. */
+internal fun Context.readRecents(limit: Int = MAX_RECENTS): List<WidgetEntry> {
     if (!hasPermission(PERMISSION_READ_CALL_LOG)) return emptyList()
     // Hidden contacts and blocked callers stay hidden here too, as in Recents
     val privateNumbers = if (SMT_PRIVATE in baseConfig.ignoredContactSources) {
@@ -169,7 +184,7 @@ private fun Context.readRecents(): List<WidgetEntry> {
     val projection = arrayOf(Calls.NUMBER, Calls.CACHED_NAME, Calls.TYPE, Calls.DATE, Calls.CACHED_PHOTO_URI)
     val entries = ArrayList<WidgetEntry>()
     contentResolver.query(Calls.CONTENT_URI, projection, null, null, "${Calls.DATE} DESC")?.use { cursor ->
-        while (cursor.moveToNext() && entries.size < MAX_RECENTS) {
+        while (cursor.moveToNext() && entries.size < limit) {
             val hidden = cursor.getInt(2) == Calls.BLOCKED_TYPE && !showBlocked
             if (!hidden) recentEntry(cursor, privateNumbers)?.let(entries::add)
         }

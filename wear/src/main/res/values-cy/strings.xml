@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">Ffefrynnau</string>
+    <string name="recents">Galwadau diweddar</string>
+    <string name="keypad">Pad rhifau</string>
+    <string name="loading">Wrthi\'n llwytho…</string>
+    <string name="phone_not_connected">Ffôn heb gysylltu. Agorwch MHW Phone ar eich ffôn a\'i gadw gerllaw.</string>
+    <string name="no_favorites">Dim ffefrynnau eto</string>
+    <string name="no_recents">Dim galwadau diweddar</string>
+    <string name="no_matches">Dim cysylltiadau cyfatebol</string>
+    <string name="show_matches">Dangos cysylltiadau cyfatebol</string>
+    <string name="delete_digit">Dileu</string>
+    <string name="call_number">Ffoniwch y rhif hwn</string>
+    <string name="calling">Yn galw ar eich ffôn…</string>
+    <string name="call_not_allowed">Gosodwch MHW Phone fel yr ap ffôn ar eich ffôn a chaniatáu galwadau</string>
+    <string name="choose_sim">Dewiswch SIM</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

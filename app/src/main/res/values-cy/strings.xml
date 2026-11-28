@@ -58,4 +58,7 @@
     <string name="feedback_low">Isel</string>
     <string name="feedback_medium">Canolig</string>
     <string name="feedback_high">Uchel</string>
+    <string name="not_in_contacts">Ddim yn y cysylltiadau</string>
+    <string name="widget_favorites_stack_title">Ffefrynnau (pentwr)</string>
+    <string name="widget_favorites_stack_description">Un ffefryn ar y tro mewn un rhes: swipiwch i fyny neu i lawr am y nesaf</string>
 </resources>

@@ -226,6 +226,32 @@
                 android:resource="@xml/widget_recents_info" />
         </receiver>
 
+        <receiver
+            android:name=".widgets.FavoritesStackWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_favorites_stack_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_favorites_stack_info" />
+        </receiver>
+
+        <!-- Requests from the MHW Phone watch app (Wear OS); only Google Play services binds to it -->
+        <service
+            android:name=".services.WearRequestService"
+            android:exported="true"
+            tools:ignore="ExportedService">
+            <intent-filter>
+                <action android:name="com.google.android.gms.wearable.REQUEST_RECEIVED" />
+                <data
+                    android:host="*"
+                    android:pathPrefix="/mhw/"
+                    android:scheme="wear" />
+            </intent-filter>
+        </service>
+
         <service
             android:name=".widgets.CallWidgetService"
             android:exported="false"

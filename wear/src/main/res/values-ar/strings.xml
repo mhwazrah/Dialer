@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">المفضلة</string>
+    <string name="recents">المكالمات الأخيرة</string>
+    <string name="keypad">لوحة الأرقام</string>
+    <string name="loading">جارٍ التحميل…</string>
+    <string name="phone_not_connected">الهاتف غير متصل. افتح MHW Phone على هاتفك وأبقه قريبًا.</string>
+    <string name="no_favorites">لا توجد مفضلات بعد</string>
+    <string name="no_recents">لا توجد مكالمات حديثة</string>
+    <string name="no_matches">لا توجد جهات اتصال مطابقة</string>
+    <string name="show_matches">عرض جهات الاتصال المطابقة</string>
+    <string name="delete_digit">حذف</string>
+    <string name="call_number">اتصل بهذا الرقم</string>
+    <string name="calling">جارٍ الاتصال على هاتفك…</string>
+    <string name="call_not_allowed">عيّن MHW Phone كتطبيق الهاتف على هاتفك واسمح بالمكالمات</string>
+    <string name="choose_sim">اختر شريحة SIM</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

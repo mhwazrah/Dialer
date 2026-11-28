@@ -60,7 +60,8 @@ class DialpadActivity : SimpleActivity() {
 
     // The listed contacts and the snapshot whose search keys cover them, swapped together.
     private class ContactSource(val contacts: List<Contact>, val snapshot: ContactsRepository.Snapshot)
-    private class SearchResult(val contacts: ArrayList<Contact>?, val recents: List<RecentCall>?)
+    // location: where the typed number is from, for the quick-connect card (only looked up when no contact matched)
+    private class SearchResult(val contacts: ArrayList<Contact>?, val recents: List<RecentCall>?, val location: String = "")
 
     @Volatile private var contactSource = ContactSource(emptyList(), ContactsRepository.snapshot)
     @Volatile private var allRecentCalls = listOf<RecentCall>()
@@ -81,6 +82,14 @@ class DialpadActivity : SimpleActivity() {
     private var speedDialValues = ArrayList<SpeedDial>()
     private var toneGeneratorHelper: ToneGeneratorHelper? = null
     private val keyVibrator by lazy { deviceVibrator() }
+    private val quickConnect by lazy {
+        QuickConnectCard(
+            this,
+            binding.dialpadQuickConnect,
+            call = { simIndex -> initCall(binding.dialpadInput.value, simIndex) },
+            addContact = { addNumberToContact() }
+        )
+    }
     private val longPressTimeout = ViewConfiguration.getLongPressTimeout().toLong()
     private val longPressHandler = Handler(Looper.getMainLooper())
     private val pressedKeys = mutableSetOf<Char>()
@@ -302,6 +311,7 @@ class DialpadActivity : SimpleActivity() {
     }
 
     private fun initStyle() {
+        quickConnect.restyle()
         DialpadT9.ensureInitialized(this)
         when (config.dialpadStyle) {
             DIALPAD_IOS -> {
@@ -1285,7 +1295,10 @@ class DialpadActivity : SimpleActivity() {
         val hasInput = binding.dialpadInput.value.isNotEmpty()
         binding.dialpadAddNumber.beVisibleIf(hasInput)
         binding.dialpadAddNumber.setTextColor(getProperPrimaryColor())
-        if (!hasInput) binding.dialpadList.beGone()
+        if (!hasInput) {
+            binding.dialpadList.beGone()
+            quickConnect.hide()
+        }
         val areMultipleSIMsAvailable = hasMultipleSims
         binding.dialpadClearWrapper.dialpadClearCharHolder.beVisibleIf((hasInput && config.dialpadStyle != DIALPAD_IOS && config.dialpadStyle != DIALPAD_CONCEPT) || areMultipleSIMsAvailable)
         binding.dialpadRectWrapper.dialpadClearCharHolder.beVisibleIf(config.dialpadStyle == DIALPAD_CONCEPT)
@@ -1298,12 +1311,7 @@ class DialpadActivity : SimpleActivity() {
         searchHandler.post(searchRunnable)
     }
 
-    private fun t9Language(): String {
-        val langPref = config.dialpadSecondaryLanguage ?: ""
-        val langLocale = Locale.getDefault().language
-        val isAutoLang = DialpadT9.getSupportedSecondaryLanguages().contains(langLocale) && langPref == LANGUAGE_SYSTEM
-        return if (isAutoLang) langLocale else langPref
-    }
+    private fun t9Language(): String = dialpadT9Language()
 
     private fun runSearch() {
         if (isDestroyed || isFinishing) return
@@ -1318,9 +1326,11 @@ class DialpadActivity : SimpleActivity() {
 
         searchExecutor.execute {
             if (generation != searchGeneration) return@execute
+            val contacts = if (searchContacts) filterContacts(text, language, source, recents) else null
             val result = SearchResult(
-                contacts = if (searchContacts) filterContacts(text, language, source, recents) else null,
-                recents = if (searchRecents) filterRecents(text, language, recents) else null
+                contacts = contacts,
+                recents = if (searchRecents) filterRecents(text, language, recents) else null,
+                location = if (contacts.isNullOrEmpty() && text.any { it.isDigit() }) text.getCountryByNumber() else ""
             )
             runOnUiThread {
                 if (generation == searchGeneration && !isDestroyed && !isFinishing) applySearchResult(text, source, result)
@@ -1329,27 +1339,8 @@ class DialpadActivity : SimpleActivity() {
     }
 
     // Search thread only.
-    private fun filterContacts(text: String, language: String, source: ContactSource, recents: List<RecentCall>): ArrayList<Contact> {
-        class Match(val contact: Contact, val callCount: Int, val startsWithText: Boolean, val name: String)
-
-        val keysByContact = source.snapshot.searchKeys(language)
-        val callCounts = callCountsFor(recents)
-        val matches = ArrayList<Match>()
-        for (contact in source.contacts) {
-            val keys = keysByContact[contact] ?: continue
-            val matched = contact.doesContainPhoneNumber(text, convertLetters = true, search = true)
-                || keys.matchKeys.any { it.contains(text, true) }
-            if (!matched) continue
-            val callCount = contact.phoneNumbers.maxOfOrNull { callCounts[it.value.normalizePhoneNumber()] ?: 0 } ?: 0
-            matches.add(Match(contact, callCount, keys.displayNameDigits.startsWith(text), contact.getNameToDisplay()))
-        }
-        matches.sortWith(
-            compareByDescending<Match> { it.callCount }
-                .thenByDescending { it.startsWithText }
-                .thenBy(collator) { it.name }
-        )
-        return matches.mapTo(ArrayList(matches.size)) { it.contact }
-    }
+    private fun filterContacts(text: String, language: String, source: ContactSource, recents: List<RecentCall>): ArrayList<Contact> =
+        dialpadContactMatches(source.contacts, source.snapshot.searchKeys(language), text, callCountsFor(recents), collator)
 
     // Search thread only. Recomputed only when the recents list was replaced.
     private fun callCountsFor(recents: List<RecentCall>): Map<String, Int> {
@@ -1430,11 +1421,14 @@ class DialpadActivity : SimpleActivity() {
                 || (hasInput && hasRecents && !hasContacts)
                 || (!config.searchContactsInDialpad && config.showRecentCallsOnDialpad)
         )
-        binding.dialpadPlaceholder.beVisibleIf(
+        // The typed number as a card of its own when no contact has it
+        val showQuickConnect = hasInput && filtered.isNullOrEmpty() && text.any { it.isDigit() }
+        if (showQuickConnect) quickConnect.show(binding.dialpadInput.value, text, result.location, hasMultipleSims) else quickConnect.hide()
+        binding.dialpadPlaceholder.beVisibleIf(!showQuickConnect && (
             (!hasContacts && config.searchContactsInDialpad && !config.showRecentCallsOnDialpad)
                 || (!hasRecents && config.showRecentCallsOnDialpad && !config.searchContactsInDialpad)
                 || (!hasRecents && config.showRecentCallsOnDialpad && !hasContacts && config.searchContactsInDialpad)
-        )
+        ))
     }
 
     @SuppressLint("MissingSuperCall")

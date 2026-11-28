@@ -137,4 +137,7 @@
     <string name="feedback_low">Lav</string>
     <string name="feedback_medium">Middel</string>
     <string name="feedback_high">Høj</string>
+    <string name="not_in_contacts">Ikke i kontakter</string>
+    <string name="widget_favorites_stack_title">Favoritter (stak)</string>
+    <string name="widget_favorites_stack_description">Ét favoritkontakt ad gangen i én række: stryg op eller ned for den næste</string>
 </resources>

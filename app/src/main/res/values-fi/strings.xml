@@ -130,4 +130,7 @@
     <string name="feedback_low">Matala</string>
     <string name="feedback_medium">Keskitaso</string>
     <string name="feedback_high">Korkea</string>
+    <string name="not_in_contacts">Ei yhteystiedoissa</string>
+    <string name="widget_favorites_stack_title">Suosikit (pino)</string>
+    <string name="widget_favorites_stack_description">Yksi suosikki kerrallaan yhdellä rivillä: pyyhkäise ylös tai alas nähdäksesi seuraavan</string>
 </resources>

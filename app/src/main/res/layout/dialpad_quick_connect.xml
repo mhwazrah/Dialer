@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dialpad: the typed number, shown like a contact row when no contact matches it -->
+<me.thanel.swipeactionview.SwipeActionView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/quickConnectSwipe"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@android:color/transparent"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="@drawable/selector"
+    android:visibility="gone"
+    tools:visibility="visible">
+
+    <RelativeLayout
+        android:id="@+id/quickConnectRightHolder"
+        android:layout_width="@dimen/swipe_width"
+        android:layout_height="match_parent"
+        android:layout_gravity="left|center_vertical"
+        android:background="@drawable/bg_swipe_action"
+        tools:ignore="RtlHardcoded">
+
+        <ImageView
+            android:id="@+id/quickConnectRightIcon"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_alignParentLeft="true"
+            android:layout_centerVertical="true"
+            android:layout_marginLeft="@dimen/big_margin"
+            android:contentDescription="@null" />
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/quickConnectLeftHolder"
+        android:layout_width="@dimen/swipe_width"
+        android:layout_height="match_parent"
+        android:layout_gravity="right|center_vertical"
+        android:background="@drawable/bg_swipe_action"
+        tools:ignore="RtlHardcoded">
+
+        <ImageView
+            android:id="@+id/quickConnectLeftIcon"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:layout_marginRight="@dimen/big_margin"
+            android:contentDescription="@null" />
+    </RelativeLayout>
+
+    <LinearLayout
+        android:id="@+id/quickConnectFrame"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_glass_card"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/min_row_height"
+        android:orientation="horizontal"
+        android:paddingVertical="@dimen/medium_margin"
+        android:paddingStart="@dimen/activity_margin"
+        android:paddingEnd="@dimen/medium_margin">
+
+        <ImageView
+            android:id="@+id/quickConnectImage"
+            android:layout_width="@dimen/normal_icon_size"
+            android:layout_height="@dimen/normal_icon_size"
+            android:contentDescription="@null" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/medium_margin"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/quickConnectNumber"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAlignment="viewStart"
+                android:textDirection="firstStrongLtr"
+                android:textSize="@dimen/big_text_size"
+                tools:text="0123 456 789" />
+
+            <TextView
+                android:id="@+id/quickConnectDetail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:alpha="0.6"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/not_in_contacts"
+                android:textAlignment="viewStart"
+                android:textSize="@dimen/normal_text_size" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/quickConnectSimOne"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="@dimen/small_margin"
+            android:background="@drawable/bg_quick_connect_sim"
+            android:padding="12dp"
+            android:src="@drawable/ic_phone_one_vector"
+            android:contentDescription="@string/call_from_sim_1" />
+
+        <ImageView
+            android:id="@+id/quickConnectSimTwo"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="@dimen/small_margin"
+            android:background="@drawable/bg_quick_connect_sim"
+            android:padding="12dp"
+            android:src="@drawable/ic_phone_two_vector"
+            android:contentDescription="@string/call_from_sim_2" />
+    </LinearLayout>
+</me.thanel.swipeactionview.SwipeActionView>

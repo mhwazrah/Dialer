@@ -64,6 +64,17 @@
             app:layout_constraintStart_toStartOf="parent"
             tools:visibility="visible"/>
 
+        <include
+            android:id="@+id/dialpadQuickConnect"
+            layout="@layout/dialpad_quick_connect"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/activity_margin"
+            android:layout_marginVertical="@dimen/tiny_margin"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/dialpad_add_number" />
+
         <com.goodwy.commons.views.MyRecyclerView
             android:id="@+id/dialpadList"
             android:layout_width="match_parent"
@@ -74,7 +85,7 @@
             android:visibility="gone"
             app:layoutManager="com.goodwy.commons.views.MyLinearLayoutManager"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/dialpad_add_number"/>
+            app:layout_constraintTop_toBottomOf="@+id/dialpadQuickConnect"/>
 
         <com.goodwy.commons.views.MyRecyclerView
             android:id="@+id/dialpadRecentsList"
@@ -85,7 +96,7 @@
             android:scrollbars="none"
             app:layoutManager="com.goodwy.commons.views.MyLinearLayoutManager"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/dialpad_add_number"/>
+            app:layout_constraintTop_toBottomOf="@+id/dialpadQuickConnect"/>
 
         <com.goodwy.commons.views.MyTextView
             android:id="@+id/dialpad_placeholder"
@@ -102,7 +113,7 @@
             android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/dialpad_add_number"
+            app:layout_constraintTop_toBottomOf="@+id/dialpadQuickConnect"
             tools:visibility="visible"/>
 
         <com.reddit.indicatorfastscroll.FastScrollerView

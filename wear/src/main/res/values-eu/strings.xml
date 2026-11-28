@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">Gogokoak</string>
+    <string name="recents">Azken deiak</string>
+    <string name="keypad">Teklatua</string>
+    <string name="loading">Kargatzen…</string>
+    <string name="phone_not_connected">Telefonoa ez dago konektatuta. Ireki MHW Phone telefonoan eta eduki hurbil.</string>
+    <string name="no_favorites">Oraindik ez dago gogokorik</string>
+    <string name="no_recents">Ez dago azken deirik</string>
+    <string name="no_matches">Bat datorren kontakturik ez</string>
+    <string name="show_matches">Erakutsi bat datozen kontaktuak</string>
+    <string name="delete_digit">Ezabatu</string>
+    <string name="call_number">Deitu zenbaki honi</string>
+    <string name="calling">Telefonoan deitzen…</string>
+    <string name="call_not_allowed">Ezarri MHW Phone telefonoan telefono-aplikazio gisa eta baimendu deiak</string>
+    <string name="choose_sim">Aukeratu SIM bat</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

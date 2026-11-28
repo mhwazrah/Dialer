@@ -130,4 +130,7 @@
     <string name="feedback_low">Ниско</string>
     <string name="feedback_medium">Средно</string>
     <string name="feedback_high">Високо</string>
+    <string name="not_in_contacts">Не е в контактите</string>
+    <string name="widget_favorites_stack_title">Любими (стек)</string>
+    <string name="widget_favorites_stack_description">По едно любимо в ред: плъзнете нагоре или надолу за следващото</string>
 </resources>

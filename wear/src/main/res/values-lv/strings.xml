@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">Izlase</string>
+    <string name="recents">Nesenie zvani</string>
+    <string name="keypad">Ciparu tastatūra</string>
+    <string name="loading">Notiek ielāde…</string>
+    <string name="phone_not_connected">Tālrunis nav pievienots. Atveriet MHW Phone tālrunī un turiet to tuvumā.</string>
+    <string name="no_favorites">Izlasē vēl nav ierakstu</string>
+    <string name="no_recents">Nav nesen veiktu zvanu</string>
+    <string name="no_matches">Nav atbilstošu kontaktpersonu</string>
+    <string name="show_matches">Rādīt atbilstošās kontaktpersonas</string>
+    <string name="delete_digit">Dzēst</string>
+    <string name="call_number">Zvanīt uz šo numuru</string>
+    <string name="calling">Notiek zvans tālrunī…</string>
+    <string name="call_not_allowed">Iestatiet MHW Phone kā tālruņa lietotni savā tālrunī un atļaujiet zvanus</string>
+    <string name="choose_sim">Izvēlieties SIM</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

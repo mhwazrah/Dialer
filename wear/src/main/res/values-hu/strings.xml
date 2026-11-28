@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">Kedvencek</string>
+    <string name="recents">Legutóbbi hívások</string>
+    <string name="keypad">Billentyűzet</string>
+    <string name="loading">Betöltés…</string>
+    <string name="phone_not_connected">A telefon nincs csatlakoztatva. Nyissa meg a MHW Phone alkalmazást a telefonján, és tartsa közel.</string>
+    <string name="no_favorites">Még nincs kedvenc</string>
+    <string name="no_recents">Nincsenek legutóbbi hívások</string>
+    <string name="no_matches">Nincs egyező névjegy</string>
+    <string name="show_matches">Egyező névjegyek megjelenítése</string>
+    <string name="delete_digit">Törlés</string>
+    <string name="call_number">Hívja ezt a számot</string>
+    <string name="calling">Hívás a telefonján…</string>
+    <string name="call_not_allowed">Állítsa be a MHW Phone alkalmazást a telefonján telefonalkalmazásnak, és engedélyezze a hívásokat</string>
+    <string name="choose_sim">Válasszon SIM-et</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

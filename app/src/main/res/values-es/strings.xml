@@ -131,4 +131,7 @@
     <string name="feedback_low">Bajo</string>
     <string name="feedback_medium">Medio</string>
     <string name="feedback_high">Alto</string>
+    <string name="not_in_contacts">No está en contactos</string>
+    <string name="widget_favorites_stack_title">Favoritos (pila)</string>
+    <string name="widget_favorites_stack_description">Un favorito a la vez en una sola fila: desliza hacia arriba o abajo para ver el siguiente</string>
 </resources>

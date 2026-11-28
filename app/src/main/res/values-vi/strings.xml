@@ -129,4 +129,7 @@
     <string name="feedback_low">Thấp</string>
     <string name="feedback_medium">Trung bình</string>
     <string name="feedback_high">Cao</string>
+    <string name="not_in_contacts">Không có trong danh bạ</string>
+    <string name="widget_favorites_stack_title">Yêu thích (ngăn xếp)</string>
+    <string name="widget_favorites_stack_description">Mỗi lần một mục yêu thích trong một hàng: vuốt lên hoặc xuống để xem mục tiếp theo</string>
 </resources>

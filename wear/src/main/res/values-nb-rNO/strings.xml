@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">Favoritter</string>
+    <string name="recents">Siste samtaler</string>
+    <string name="keypad">Tastatur</string>
+    <string name="loading">Laster inn…</string>
+    <string name="phone_not_connected">Telefonen er ikke tilkoblet. Åpne MHW Phone på telefonen din og hold den i nærheten.</string>
+    <string name="no_favorites">Ingen favoritter ennå</string>
+    <string name="no_recents">Ingen siste samtaler</string>
+    <string name="no_matches">Ingen samsvarende kontakter</string>
+    <string name="show_matches">Vis samsvarende kontakter</string>
+    <string name="delete_digit">Slett</string>
+    <string name="call_number">Ring dette nummeret</string>
+    <string name="calling">Ringer på telefonen din…</string>
+    <string name="call_not_allowed">Angi MHW Phone som telefonapp på telefonen din og tillat samtaler</string>
+    <string name="choose_sim">Velg et SIM-kort</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

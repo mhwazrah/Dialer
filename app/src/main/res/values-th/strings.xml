@@ -129,4 +129,7 @@
     <string name="feedback_low">ต่ำ</string>
     <string name="feedback_medium">ปานกลาง</string>
     <string name="feedback_high">สูง</string>
+    <string name="not_in_contacts">ไม่อยู่ในรายชื่อติดต่อ</string>
+    <string name="widget_favorites_stack_title">รายการโปรด (สแต็ก)</string>
+    <string name="widget_favorites_stack_description">รายการโปรดทีละรายการในแถวเดียว: ปัดขึ้นหรือลงเพื่อดูรายการถัดไป</string>
 </resources>

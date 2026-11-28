@@ -58,4 +58,7 @@
     <string name="feedback_low">Aşağı</string>
     <string name="feedback_medium">Orta</string>
     <string name="feedback_high">Yüksək</string>
+    <string name="not_in_contacts">Kontaktlarda yoxdur</string>
+    <string name="widget_favorites_stack_title">Sevimlilər (yığın)</string>
+    <string name="widget_favorites_stack_description">Bir sırada bir sevimli: növbətisi üçün yuxarı və ya aşağı sürüşdürün</string>
 </resources>

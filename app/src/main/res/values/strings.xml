@@ -137,6 +137,8 @@
     <string name="widget_recents_title">Recent calls</string>
     <string name="widget_favorites_description">Call your favorite contacts in one tap</string>
     <string name="widget_recents_description">Your latest calls, one tap to call back</string>
+    <string name="widget_favorites_stack_title">Favorites (stack)</string>
+    <string name="widget_favorites_stack_description">One favorite at a time in a single row: swipe up or down for the next</string>
     <string name="widget_favorites_empty">No favorites yet. Open MHW Phone to add some, or to allow access to contacts.</string>
     <string name="widget_recents_empty">No recent calls. Open MHW Phone to allow access to the call log.</string>
     <string name="stats_vs_previous">%1$s vs previous period</string>
@@ -158,4 +160,6 @@
     <string name="feedback_low">Low</string>
     <string name="feedback_medium">Medium</string>
     <string name="feedback_high">High</string>
+    <!-- Dialpad quick connect: the typed number has no contact -->
+    <string name="not_in_contacts">Not in contacts</string>
 </resources>

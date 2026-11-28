@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">Favorieten</string>
+    <string name="recents">Recente gesprekken</string>
+    <string name="keypad">Toetsenbord</string>
+    <string name="loading">Laden…</string>
+    <string name="phone_not_connected">Telefoon niet verbonden. Open MHW Phone op je telefoon en houd hem in de buurt.</string>
+    <string name="no_favorites">Nog geen favorieten</string>
+    <string name="no_recents">Geen recente gesprekken</string>
+    <string name="no_matches">Geen overeenkomende contacten</string>
+    <string name="show_matches">Overeenkomende contacten tonen</string>
+    <string name="delete_digit">Verwijderen</string>
+    <string name="call_number">Dit nummer bellen</string>
+    <string name="calling">Bellen op je telefoon…</string>
+    <string name="call_not_allowed">Stel MHW Phone in als telefoon-app op je telefoon en sta gesprekken toe</string>
+    <string name="choose_sim">Kies een SIM</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

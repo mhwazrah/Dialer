@@ -132,4 +132,7 @@
     <string name="feedback_low">Низький</string>
     <string name="feedback_medium">Середній</string>
     <string name="feedback_high">Високий</string>
+    <string name="not_in_contacts">Немає в контактах</string>
+    <string name="widget_favorites_stack_title">Обране (стос)</string>
+    <string name="widget_favorites_stack_description">Одне обране за раз в одному рядку: проведіть угору або вниз, щоб побачити наступне</string>
 </resources>

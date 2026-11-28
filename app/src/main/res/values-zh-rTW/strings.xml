@@ -129,4 +129,7 @@
     <string name="feedback_low">低</string>
     <string name="feedback_medium">中</string>
     <string name="feedback_high">高</string>
+    <string name="not_in_contacts">不在聯絡人中</string>
+    <string name="widget_favorites_stack_title">我的最愛 (堆疊)</string>
+    <string name="widget_favorites_stack_description">單列每次顯示一個我的最愛：上下滑動查看下一個</string>
 </resources>

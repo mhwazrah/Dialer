@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">รายการโปรด</string>
+    <string name="recents">การโทรล่าสุด</string>
+    <string name="keypad">แป้นตัวเลข</string>
+    <string name="loading">กำลังโหลด…</string>
+    <string name="phone_not_connected">ไม่ได้เชื่อมต่อกับโทรศัพท์ เปิด MHW Phone บนโทรศัพท์ของคุณและวางไว้ใกล้ ๆ</string>
+    <string name="no_favorites">ยังไม่มีรายการโปรด</string>
+    <string name="no_recents">ไม่มีการโทรล่าสุด</string>
+    <string name="no_matches">ไม่พบรายชื่อที่ตรงกัน</string>
+    <string name="show_matches">แสดงรายชื่อที่ตรงกัน</string>
+    <string name="delete_digit">ลบ</string>
+    <string name="call_number">โทรหมายเลขนี้</string>
+    <string name="calling">กำลังโทรบนโทรศัพท์ของคุณ…</string>
+    <string name="call_not_allowed">ตั้งค่า MHW Phone เป็นแอปโทรศัพท์บนโทรศัพท์ของคุณและอนุญาตการโทร</string>
+    <string name="choose_sim">เลือกซิม</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

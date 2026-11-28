@@ -131,4 +131,7 @@
     <string name="feedback_low">Ниска</string>
     <string name="feedback_medium">Средња</string>
     <string name="feedback_high">Висока</string>
+    <string name="not_in_contacts">Није у контактима</string>
+    <string name="widget_favorites_stack_title">Омиљени (гомила)</string>
+    <string name="widget_favorites_stack_description">Један омиљени контакт у реду: превуците нагоре или надоле за следећи</string>
 </resources>

@@ -69,4 +69,7 @@
     <string name="feedback_low">Zems</string>
     <string name="feedback_medium">Vidējs</string>
     <string name="feedback_high">Augsts</string>
+    <string name="not_in_contacts">Nav kontaktpersonu sarakstā</string>
+    <string name="widget_favorites_stack_title">Izlase (kaudze)</string>
+    <string name="widget_favorites_stack_description">Viena izlases kontaktpersona vienā rindā: velciet uz augšu vai leju, lai redzētu nākamo</string>
 </resources>

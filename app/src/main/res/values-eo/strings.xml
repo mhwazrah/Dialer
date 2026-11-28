@@ -130,4 +130,7 @@
     <string name="feedback_low">Malalta</string>
     <string name="feedback_medium">Meza</string>
     <string name="feedback_high">Alta</string>
+    <string name="not_in_contacts">Ne en kontaktoj</string>
+    <string name="widget_favorites_stack_title">Ŝatataj (stako)</string>
+    <string name="widget_favorites_stack_description">Unu ŝatataĵo samtempe en unu vico: ŝovu supren aŭ malsupren por la sekva</string>
 </resources>

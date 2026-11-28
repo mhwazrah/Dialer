@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">Favorite</string>
+    <string name="recents">Apeluri recente</string>
+    <string name="keypad">Tastatură</string>
+    <string name="loading">Se încarcă…</string>
+    <string name="phone_not_connected">Telefonul nu este conectat. Deschideți MHW Phone pe telefon și țineți-l aproape.</string>
+    <string name="no_favorites">Încă nu există favorite</string>
+    <string name="no_recents">Niciun apel recent</string>
+    <string name="no_matches">Niciun contact potrivit</string>
+    <string name="show_matches">Afișează contactele potrivite</string>
+    <string name="delete_digit">Șterge</string>
+    <string name="call_number">Apelează acest număr</string>
+    <string name="calling">Se apelează de pe telefon…</string>
+    <string name="call_not_allowed">Setați MHW Phone ca aplicație de telefon pe telefonul dvs. și permiteți apelurile</string>
+    <string name="choose_sim">Alegeți un SIM</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">Priljubljeni</string>
+    <string name="recents">Nedavni klici</string>
+    <string name="keypad">Tipkovnica</string>
+    <string name="loading">Nalaganje…</string>
+    <string name="phone_not_connected">Telefon ni povezan. Odprite MHW Phone v telefonu in ga imejte v bližini.</string>
+    <string name="no_favorites">Še ni priljubljenih</string>
+    <string name="no_recents">Ni nedavnih klicev</string>
+    <string name="no_matches">Ni ujemajočih se stikov</string>
+    <string name="show_matches">Pokaži ujemajoče se stike</string>
+    <string name="delete_digit">Izbriši</string>
+    <string name="call_number">Pokliči to številko</string>
+    <string name="calling">Klicanje v telefonu…</string>
+    <string name="call_not_allowed">Nastavite MHW Phone kot telefonsko aplikacijo v telefonu in dovolite klice</string>
+    <string name="choose_sim">Izberite SIM</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

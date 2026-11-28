@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">প্রিয়</string>
+    <string name="recents">সাম্প্রতিক কল</string>
+    <string name="keypad">কিপ্যাড</string>
+    <string name="loading">লোড হচ্ছে…</string>
+    <string name="phone_not_connected">ফোন সংযুক্ত নেই। আপনার ফোনে MHW Phone খুলুন এবং কাছাকাছি রাখুন।</string>
+    <string name="no_favorites">এখনও কোনো প্রিয় নেই</string>
+    <string name="no_recents">কোনো সাম্প্রতিক কল নেই</string>
+    <string name="no_matches">কোনো মিলে যাওয়া পরিচিতি নেই</string>
+    <string name="show_matches">মিলে যাওয়া পরিচিতি দেখান</string>
+    <string name="delete_digit">মুছুন</string>
+    <string name="call_number">এই নম্বরে কল করুন</string>
+    <string name="calling">আপনার ফোনে কল হচ্ছে…</string>
+    <string name="call_not_allowed">আপনার ফোনে MHW Phone কে ফোন অ্যাপ হিসেবে সেট করুন এবং কল করার অনুমতি দিন</string>
+    <string name="choose_sim">একটি SIM বেছে নিন</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

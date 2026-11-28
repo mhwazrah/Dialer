@@ -131,4 +131,7 @@
     <string name="feedback_low">Niska</string>
     <string name="feedback_medium">Srednja</string>
     <string name="feedback_high">Visoka</string>
+    <string name="not_in_contacts">Nije u kontaktima</string>
+    <string name="widget_favorites_stack_title">Favoriti (snop)</string>
+    <string name="widget_favorites_stack_description">Jedan favorit po retku: prijeđite prstom gore ili dolje za sljedeći</string>
 </resources>

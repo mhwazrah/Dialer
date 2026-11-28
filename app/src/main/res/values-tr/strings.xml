@@ -130,4 +130,7 @@
     <string name="feedback_low">Düşük</string>
     <string name="feedback_medium">Orta</string>
     <string name="feedback_high">Yüksek</string>
+    <string name="not_in_contacts">Kişilerde yok</string>
+    <string name="widget_favorites_stack_title">Favoriler (yığın)</string>
+    <string name="widget_favorites_stack_description">Tek satırda her seferinde bir favori: sonraki için yukarı veya aşağı kaydırın</string>
 </resources>

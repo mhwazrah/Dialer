@@ -130,4 +130,7 @@
     <string name="feedback_low">Laag</string>
     <string name="feedback_medium">Gemiddeld</string>
     <string name="feedback_high">Hoog</string>
+    <string name="not_in_contacts">Niet in contacten</string>
+    <string name="widget_favorites_stack_title">Favorieten (stapel)</string>
+    <string name="widget_favorites_stack_description">Eén favoriet tegelijk in één rij: veeg omhoog of omlaag voor de volgende</string>
 </resources>

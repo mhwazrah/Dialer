@@ -130,4 +130,7 @@
     <string name="feedback_low">Madal</string>
     <string name="feedback_medium">Keskmine</string>
     <string name="feedback_high">Kõrge</string>
+    <string name="not_in_contacts">Pole kontaktides</string>
+    <string name="widget_favorites_stack_title">Lemmikud (virn)</string>
+    <string name="widget_favorites_stack_description">Üks lemmik korraga ühes reas: järgmise nägemiseks pühkige üles või alla</string>
 </resources>

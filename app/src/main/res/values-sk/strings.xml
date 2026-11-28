@@ -129,4 +129,7 @@
     <string name="feedback_low">Nízka</string>
     <string name="feedback_medium">Stredná</string>
     <string name="feedback_high">Vysoká</string>
+    <string name="not_in_contacts">Nie je v kontaktoch</string>
+    <string name="widget_favorites_stack_title">Obľúbené (zásobník)</string>
+    <string name="widget_favorites_stack_description">Jeden obľúbený naraz v jednom riadku: ďalší zobrazíte potiahnutím nahor alebo nadol</string>
 </resources>

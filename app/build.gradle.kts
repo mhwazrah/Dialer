@@ -183,6 +183,8 @@ dependencies {
     implementation(libs.rx.java)
     implementation(libs.swipe.action)
     implementation(libs.liquid.glass)
+    // Watch app link (every flavour, so the GitHub FOSS build works with the watch)
+    implementation(libs.play.services.wearable)
     //timer
     implementation(libs.bundles.lifecycle)
     testImplementation(libs.junit)

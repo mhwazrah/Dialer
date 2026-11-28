@@ -133,4 +133,7 @@
     <string name="feedback_low">Íseal</string>
     <string name="feedback_medium">Meánach</string>
     <string name="feedback_high">Ard</string>
+    <string name="not_in_contacts">Níl sna teagmhálaithe</string>
+    <string name="widget_favorites_stack_title">Ceanáin (cruach)</string>
+    <string name="widget_favorites_stack_description">Ceann amháin ag an am i sraith amháin: svaidhpeáil suas nó síos don chéad cheann eile</string>
 </resources>

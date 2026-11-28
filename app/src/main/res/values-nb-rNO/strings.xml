@@ -96,4 +96,7 @@
     <string name="feedback_low">Lav</string>
     <string name="feedback_medium">Middels</string>
     <string name="feedback_high">Høy</string>
+    <string name="not_in_contacts">Ikke i kontakter</string>
+    <string name="widget_favorites_stack_title">Favoritter (stabel)</string>
+    <string name="widget_favorites_stack_description">Én favoritt om gangen på én rad: sveip opp eller ned for neste</string>
 </resources>

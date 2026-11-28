@@ -129,4 +129,7 @@
     <string name="feedback_low">低</string>
     <string name="feedback_medium">中</string>
     <string name="feedback_high">高</string>
+    <string name="not_in_contacts">不在通讯录中</string>
+    <string name="widget_favorites_stack_title">收藏 (堆叠)</string>
+    <string name="widget_favorites_stack_description">单行每次显示一个收藏：上下滑动查看下一个</string>
 </resources>

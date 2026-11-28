@@ -122,4 +122,7 @@
     <string name="feedback_low">کم</string>
     <string name="feedback_medium">متوسط</string>
     <string name="feedback_high">زیاد</string>
+    <string name="not_in_contacts">در مخاطبین نیست</string>
+    <string name="widget_favorites_stack_title">علاقه‌مندی‌ها (پشته)</string>
+    <string name="widget_favorites_stack_description">هر بار یک علاقه‌مندی در یک ردیف: برای مورد بعدی به بالا یا پایین بکشید</string>
 </resources>

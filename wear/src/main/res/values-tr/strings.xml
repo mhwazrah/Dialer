@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">Favoriler</string>
+    <string name="recents">Son aramalar</string>
+    <string name="keypad">Tuş takımı</string>
+    <string name="loading">Yükleniyor…</string>
+    <string name="phone_not_connected">Telefon bağlı değil. Telefonunuzda MHW Phone\'u açın ve yakında tutun.</string>
+    <string name="no_favorites">Henüz favori yok</string>
+    <string name="no_recents">Son arama yok</string>
+    <string name="no_matches">Eşleşen kişi yok</string>
+    <string name="show_matches">Eşleşen kişileri göster</string>
+    <string name="delete_digit">Sil</string>
+    <string name="call_number">Bu numarayı ara</string>
+    <string name="calling">Telefonunuzda aranıyor…</string>
+    <string name="call_not_allowed">MHW Phone\'u telefonunuzda telefon uygulaması olarak ayarlayın ve aramalara izin verin</string>
+    <string name="choose_sim">SIM seçin</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

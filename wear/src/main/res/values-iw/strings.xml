@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">מועדפים</string>
+    <string name="recents">שיחות אחרונות</string>
+    <string name="keypad">לוח מספרים</string>
+    <string name="loading">טוען…</string>
+    <string name="phone_not_connected">הטלפון לא מחובר. פתחו את MHW Phone בטלפון ושמרו אותו קרוב.</string>
+    <string name="no_favorites">אין מועדפים עדיין</string>
+    <string name="no_recents">אין שיחות אחרונות</string>
+    <string name="no_matches">אין אנשי קשר תואמים</string>
+    <string name="show_matches">הצג אנשי קשר תואמים</string>
+    <string name="delete_digit">מחק</string>
+    <string name="call_number">חייג למספר הזה</string>
+    <string name="calling">מתקשר בטלפון שלך…</string>
+    <string name="call_not_allowed">הגדירו את MHW Phone כאפליקציית הטלפון בטלפון ואשרו שיחות</string>
+    <string name="choose_sim">בחר SIM</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

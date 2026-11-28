@@ -126,4 +126,7 @@
     <string name="feedback_low">Rendah</string>
     <string name="feedback_medium">Sedang</string>
     <string name="feedback_high">Tinggi</string>
+    <string name="not_in_contacts">Tidak ada di kontak</string>
+    <string name="widget_favorites_stack_title">Favorit (tumpukan)</string>
+    <string name="widget_favorites_stack_description">Satu favorit sekaligus dalam satu baris: geser ke atas atau bawah untuk berikutnya</string>
 </resources>

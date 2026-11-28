@@ -135,4 +135,7 @@
     <string name="feedback_low">कम</string>
     <string name="feedback_medium">मध्यम</string>
     <string name="feedback_high">अधिक</string>
+    <string name="not_in_contacts">संपर्कों में नहीं</string>
+    <string name="widget_favorites_stack_title">पसंदीदा (स्टैक)</string>
+    <string name="widget_favorites_stack_description">एक पंक्ति में एक बार में एक पसंदीदा: अगले के लिए ऊपर या नीचे स्वाइप करें</string>
 </resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">Lemmikud</string>
+    <string name="recents">Viimased kõned</string>
+    <string name="keypad">Klahvistik</string>
+    <string name="loading">Laadimine…</string>
+    <string name="phone_not_connected">Telefon pole ühendatud. Avage telefonis MHW Phone ja hoidke see läheduses.</string>
+    <string name="no_favorites">Lemmikuid pole veel</string>
+    <string name="no_recents">Viimaseid kõnesid pole</string>
+    <string name="no_matches">Sobivaid kontakte pole</string>
+    <string name="show_matches">Kuva sobivad kontaktid</string>
+    <string name="delete_digit">Kustuta</string>
+    <string name="call_number">Helista sellele numbrile</string>
+    <string name="calling">Helistamine telefonis…</string>
+    <string name="call_not_allowed">Määrake MHW Phone telefonis telefonirakenduseks ja lubage kõned</string>
+    <string name="choose_sim">Valige SIM-kaart</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

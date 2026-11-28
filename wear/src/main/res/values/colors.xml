@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="surface">#FF202124</color>
+    <color name="text_secondary">#FFA8ACB3</color>
+    <color name="accent">#FF8AB4F8</color>
+    <color name="call_green">#FF1DB954</color>
+</resources>

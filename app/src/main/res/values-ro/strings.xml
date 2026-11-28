@@ -123,4 +123,7 @@
     <string name="feedback_low">Scăzut</string>
     <string name="feedback_medium">Mediu</string>
     <string name="feedback_high">Ridicat</string>
+    <string name="not_in_contacts">Nu este în contacte</string>
+    <string name="widget_favorites_stack_title">Favorite (stivă)</string>
+    <string name="widget_favorites_stack_description">Un favorit pe rând, într-un singur rând: glisați în sus sau în jos pentru următorul</string>
 </resources>

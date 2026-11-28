@@ -110,4 +110,7 @@
     <string name="feedback_low">Žemas</string>
     <string name="feedback_medium">Vidutinis</string>
     <string name="feedback_high">Aukštas</string>
+    <string name="not_in_contacts">Nėra kontaktuose</string>
+    <string name="widget_favorites_stack_title">Mėgstamiausi (krūva)</string>
+    <string name="widget_favorites_stack_description">Po vieną mėgstamiausią eilutėje: braukite aukštyn ar žemyn, kad pamatytumėte kitą</string>
 </resources>

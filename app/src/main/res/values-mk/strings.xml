@@ -54,4 +54,7 @@
     <string name="feedback_low">Ниско</string>
     <string name="feedback_medium">Средно</string>
     <string name="feedback_high">Високо</string>
+    <string name="not_in_contacts">Не е во контакти</string>
+    <string name="widget_favorites_stack_title">Омилени (купче)</string>
+    <string name="widget_favorites_stack_description">Еден омилен по еден во еден ред: повлечете нагоре или надолу за следниот</string>
 </resources>

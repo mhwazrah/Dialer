@@ -63,4 +63,7 @@
     <string name="feedback_low">گھٹ</string>
     <string name="feedback_medium">درمیانہ</string>
     <string name="feedback_high">ودھ</string>
+    <string name="not_in_contacts">رابطوں وچ نہیں</string>
+    <string name="widget_favorites_stack_title">پسندیدہ (سٹیک)</string>
+    <string name="widget_favorites_stack_description">اک قطار وچ اک وار اک پسندیدہ: اگلے لئی اتے یا تھلے سوائپ کرو</string>
 </resources>

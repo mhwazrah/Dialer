@@ -127,4 +127,7 @@
     <string name="feedback_low">Alacsony</string>
     <string name="feedback_medium">Közepes</string>
     <string name="feedback_high">Magas</string>
+    <string name="not_in_contacts">Nincs a névjegyek között</string>
+    <string name="widget_favorites_stack_title">Kedvencek (köteg)</string>
+    <string name="widget_favorites_stack_description">Egyszerre egy kedvenc egy sorban: lapozzon fel vagy le a következőhöz</string>
 </resources>

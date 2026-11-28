@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">Preferits</string>
+    <string name="recents">Trucades recents</string>
+    <string name="keypad">Teclat</string>
+    <string name="loading">S\'està carregant…</string>
+    <string name="phone_not_connected">El telèfon no està connectat. Obre MHW Phone al telèfon i tingues-lo a prop.</string>
+    <string name="no_favorites">Encara no hi ha preferits</string>
+    <string name="no_recents">Cap trucada recent</string>
+    <string name="no_matches">Cap contacte coincident</string>
+    <string name="show_matches">Mostra els contactes coincidents</string>
+    <string name="delete_digit">Suprimeix</string>
+    <string name="call_number">Truca a aquest número</string>
+    <string name="calling">S\'està trucant des del telèfon…</string>
+    <string name="call_not_allowed">Defineix MHW Phone com a aplicació de telèfon al telèfon i permet les trucades</string>
+    <string name="choose_sim">Tria una SIM</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

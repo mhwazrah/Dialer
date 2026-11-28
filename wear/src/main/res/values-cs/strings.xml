@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">Oblíbené</string>
+    <string name="recents">Poslední hovory</string>
+    <string name="keypad">Číselník</string>
+    <string name="loading">Načítání…</string>
+    <string name="phone_not_connected">Telefon není připojen. Otevřete MHW Phone v telefonu a mějte ho nablízku.</string>
+    <string name="no_favorites">Zatím žádné oblíbené</string>
+    <string name="no_recents">Žádné nedávné hovory</string>
+    <string name="no_matches">Žádné odpovídající kontakty</string>
+    <string name="show_matches">Zobrazit odpovídající kontakty</string>
+    <string name="delete_digit">Smazat</string>
+    <string name="call_number">Zavolat na toto číslo</string>
+    <string name="calling">Volání z telefonu…</string>
+    <string name="call_not_allowed">Nastavte MHW Phone v telefonu jako aplikaci pro telefon a povolte hovory</string>
+    <string name="choose_sim">Vyberte SIM</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

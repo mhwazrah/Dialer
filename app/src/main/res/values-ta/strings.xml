@@ -122,4 +122,7 @@
     <string name="feedback_low">குறைவு</string>
     <string name="feedback_medium">நடுத்தரம்</string>
     <string name="feedback_high">அதிகம்</string>
+    <string name="not_in_contacts">தொடர்புகளில் இல்லை</string>
+    <string name="widget_favorites_stack_title">பிடித்தவை (அடுக்கு)</string>
+    <string name="widget_favorites_stack_description">ஒரு வரிசையில் ஒரு நேரத்தில் ஒரு பிடித்தது: அடுத்ததற்கு மேலே அல்லது கீழே ஸ்வைப் செய்யவும்</string>
 </resources>

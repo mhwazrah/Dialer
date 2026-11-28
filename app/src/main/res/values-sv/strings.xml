@@ -130,4 +130,7 @@
     <string name="feedback_low">Låg</string>
     <string name="feedback_medium">Medel</string>
     <string name="feedback_high">Hög</string>
+    <string name="not_in_contacts">Inte i kontakter</string>
+    <string name="widget_favorites_stack_title">Favoriter (stapel)</string>
+    <string name="widget_favorites_stack_description">En favorit i taget på en rad: svep uppåt eller nedåt för nästa</string>
 </resources>

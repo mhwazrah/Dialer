@@ -132,4 +132,7 @@
     <string name="feedback_low">Низкий</string>
     <string name="feedback_medium">Средний</string>
     <string name="feedback_high">Высокий</string>
+    <string name="not_in_contacts">Нет в контактах</string>
+    <string name="widget_favorites_stack_title">Избранное (стопка)</string>
+    <string name="widget_favorites_stack_description">Одно избранное за раз в одной строке: проведите вверх или вниз для следующего</string>
 </resources>

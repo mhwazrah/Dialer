@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">즐겨찾기</string>
+    <string name="recents">최근 통화</string>
+    <string name="keypad">키패드</string>
+    <string name="loading">로드 중…</string>
+    <string name="phone_not_connected">휴대전화에 연결되지 않았습니다. 휴대전화에서 MHW Phone을 열고 가까이 두세요.</string>
+    <string name="no_favorites">즐겨찾기가 아직 없습니다</string>
+    <string name="no_recents">최근 통화 없음</string>
+    <string name="no_matches">일치하는 연락처 없음</string>
+    <string name="show_matches">일치하는 연락처 보기</string>
+    <string name="delete_digit">삭제</string>
+    <string name="call_number">이 번호로 전화</string>
+    <string name="calling">휴대전화에서 전화 거는 중…</string>
+    <string name="call_not_allowed">휴대전화에서 MHW Phone을 기본 전화 앱으로 설정하고 통화를 허용하세요</string>
+    <string name="choose_sim">SIM 선택</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

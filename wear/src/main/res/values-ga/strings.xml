@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">Ceanáin</string>
+    <string name="recents">Glaonna le déanaí</string>
+    <string name="keypad">Eochaircheap</string>
+    <string name="loading">Ag luchtú…</string>
+    <string name="phone_not_connected">Níl an fón ceangailte. Oscail MHW Phone ar do ghuthán agus coinnigh in aice leat é.</string>
+    <string name="no_favorites">Gan ceanán ar bith go fóill</string>
+    <string name="no_recents">Gan glaonna le déanaí</string>
+    <string name="no_matches">Gan teagmhálaithe oiriúnacha</string>
+    <string name="show_matches">Taispeáin teagmhálaithe oiriúnacha</string>
+    <string name="delete_digit">Scrios</string>
+    <string name="call_number">Glaoigh ar an uimhir seo</string>
+    <string name="calling">Ag glaoch ar do ghuthán…</string>
+    <string name="call_not_allowed">Socraigh MHW Phone mar aip an ghutháin ar do ghuthán agus ceadaigh glaonna</string>
+    <string name="choose_sim">Roghnaigh SIM</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

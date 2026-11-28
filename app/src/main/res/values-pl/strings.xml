@@ -132,4 +132,7 @@
     <string name="feedback_low">Niska</string>
     <string name="feedback_medium">Średnia</string>
     <string name="feedback_high">Wysoka</string>
+    <string name="not_in_contacts">Nie ma w kontaktach</string>
+    <string name="widget_favorites_stack_title">Ulubione (stos)</string>
+    <string name="widget_favorites_stack_description">Jeden ulubiony naraz w jednym wierszu: przesuń w górę lub w dół, aby zobaczyć następny</string>
 </resources>

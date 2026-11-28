@@ -129,4 +129,7 @@
     <string name="feedback_low">弱</string>
     <string name="feedback_medium">中</string>
     <string name="feedback_high">強</string>
+    <string name="not_in_contacts">連絡先にありません</string>
+    <string name="widget_favorites_stack_title">お気に入り (スタック)</string>
+    <string name="widget_favorites_stack_description">1 行に 1 件ずつお気に入りを表示: 上下にスワイプして次へ</string>
 </resources>

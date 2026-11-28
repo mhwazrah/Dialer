@@ -26,6 +26,10 @@ rxJava3 = "3.1.12"
 room = "2.8.5"
 swipeToActionLayout = "94ab9268eb"
 liquidGlass = "v2.0.11"
+#Wear OS
+playServicesWearable = "20.0.1"
+androidxWear = "1.4.0"
+androidxRecyclerview = "1.4.0"
 #Test
 junit = "4.13.2"
 robolectric = "4.17"
@@ -63,6 +67,10 @@ rx-animation = { module = "com.mikhaellopez:rxanimation", version.ref = "rxAnima
 rx-java = { module = "io.reactivex.rxjava3:rxjava", version.ref = "rxJava3" }
 swipe-action = { module = "com.github.Goodwy:SwipeActionView", version.ref = "swipeToActionLayout" }
 liquid-glass = { module = "com.github.QWEA0:liquidglass", version.ref = "liquidGlass" }
+#Wear OS
+play-services-wearable = { module = "com.google.android.gms:play-services-wearable", version.ref = "playServicesWearable" }
+androidx-wear = { module = "androidx.wear:wear", version.ref = "androidxWear" }
+androidx-recyclerview = { module = "androidx.recyclerview:recyclerview", version.ref = "androidxRecyclerview" }
 #Test
 junit = { module = "junit:junit", version.ref = "junit" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">Favoris</string>
+    <string name="recents">Appels récents</string>
+    <string name="keypad">Clavier</string>
+    <string name="loading">Chargement…</string>
+    <string name="phone_not_connected">Téléphone non connecté. Ouvrez MHW Phone sur votre téléphone et gardez-le à proximité.</string>
+    <string name="no_favorites">Aucun favori pour le moment</string>
+    <string name="no_recents">Aucun appel récent</string>
+    <string name="no_matches">Aucun contact correspondant</string>
+    <string name="show_matches">Afficher les contacts correspondants</string>
+    <string name="delete_digit">Effacer</string>
+    <string name="call_number">Appeler ce numéro</string>
+    <string name="calling">Appel en cours sur votre téléphone…</string>
+    <string name="call_not_allowed">Définissez MHW Phone comme application Téléphone sur votre téléphone et autorisez les appels</string>
+    <string name="choose_sim">Choisir une SIM</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

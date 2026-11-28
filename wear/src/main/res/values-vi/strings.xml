@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">Yêu thích</string>
+    <string name="recents">Cuộc gọi gần đây</string>
+    <string name="keypad">Bàn phím</string>
+    <string name="loading">Đang tải…</string>
+    <string name="phone_not_connected">Điện thoại chưa kết nối. Hãy mở MHW Phone trên điện thoại và để gần đồng hồ.</string>
+    <string name="no_favorites">Chưa có mục yêu thích</string>
+    <string name="no_recents">Không có cuộc gọi gần đây</string>
+    <string name="no_matches">Không có liên hệ phù hợp</string>
+    <string name="show_matches">Hiện liên hệ phù hợp</string>
+    <string name="delete_digit">Xóa</string>
+    <string name="call_number">Gọi số này</string>
+    <string name="calling">Đang gọi trên điện thoại…</string>
+    <string name="call_not_allowed">Đặt MHW Phone làm ứng dụng điện thoại trên điện thoại của bạn và cho phép gọi</string>
+    <string name="choose_sim">Chọn SIM</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

@@ -135,4 +135,7 @@
     <string name="feedback_low">منخفض</string>
     <string name="feedback_medium">متوسط</string>
     <string name="feedback_high">مرتفع</string>
+    <string name="not_in_contacts">غير موجود في جهات الاتصال</string>
+    <string name="widget_favorites_stack_title">المفضلة (مكدّس)</string>
+    <string name="widget_favorites_stack_description">عنصر مفضل واحد في كل مرة في صف واحد: مرّر للأعلى أو للأسفل للتالي</string>
 </resources>

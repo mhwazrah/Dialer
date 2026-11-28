@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">我的最愛</string>
+    <string name="recents">最近通話</string>
+    <string name="keypad">撥號鍵盤</string>
+    <string name="loading">載入中…</string>
+    <string name="phone_not_connected">手機未連線。請在手機上開啟 MHW Phone 並放在附近。</string>
+    <string name="no_favorites">尚無我的最愛</string>
+    <string name="no_recents">沒有最近通話</string>
+    <string name="no_matches">沒有相符的聯絡人</string>
+    <string name="show_matches">顯示相符的聯絡人</string>
+    <string name="delete_digit">刪除</string>
+    <string name="call_number">撥打此號碼</string>
+    <string name="calling">正在手機上撥號…</string>
+    <string name="call_not_allowed">請在手機上將 MHW Phone 設為電話應用程式並允許通話</string>
+    <string name="choose_sim">選擇 SIM 卡</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

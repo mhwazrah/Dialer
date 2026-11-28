@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">Ŝatataj</string>
+    <string name="recents">Lastaj vokoj</string>
+    <string name="keypad">Ciferklavaro</string>
+    <string name="loading">Ŝargante…</string>
+    <string name="phone_not_connected">Telefono ne konektita. Malfermu MHW Phone en via telefono kaj tenu ĝin proksime.</string>
+    <string name="no_favorites">Ankoraŭ neniuj ŝatataj</string>
+    <string name="no_recents">Neniuj lastaj vokoj</string>
+    <string name="no_matches">Neniuj kongruaj kontaktoj</string>
+    <string name="show_matches">Montri kongruajn kontaktojn</string>
+    <string name="delete_digit">Forigi</string>
+    <string name="call_number">Voki ĉi tiun numeron</string>
+    <string name="calling">Vokante per via telefono…</string>
+    <string name="call_not_allowed">Agordu MHW Phone kiel la telefonan aplikaĵon en via telefono kaj permesu vokojn</string>
+    <string name="choose_sim">Elektu SIM-karton</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

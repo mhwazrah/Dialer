@@ -130,4 +130,7 @@
     <string name="feedback_low">Niedrig</string>
     <string name="feedback_medium">Mittel</string>
     <string name="feedback_high">Hoch</string>
+    <string name="not_in_contacts">Nicht in Kontakten</string>
+    <string name="widget_favorites_stack_title">Favoriten (Stapel)</string>
+    <string name="widget_favorites_stack_description">Ein Favorit nach dem anderen in einer Zeile: zum nächsten nach oben oder unten wischen</string>
 </resources>

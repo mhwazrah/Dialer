@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">Αγαπημένα</string>
+    <string name="recents">Πρόσφατες κλήσεις</string>
+    <string name="keypad">Πληκτρολόγιο</string>
+    <string name="loading">Φόρτωση…</string>
+    <string name="phone_not_connected">Το τηλέφωνο δεν είναι συνδεδεμένο. Ανοίξτε το MHW Phone στο τηλέφωνό σας και κρατήστε το κοντά.</string>
+    <string name="no_favorites">Δεν υπάρχουν αγαπημένα ακόμα</string>
+    <string name="no_recents">Δεν υπάρχουν πρόσφατες κλήσεις</string>
+    <string name="no_matches">Δεν βρέθηκαν επαφές</string>
+    <string name="show_matches">Εμφάνιση επαφών που ταιριάζουν</string>
+    <string name="delete_digit">Διαγραφή</string>
+    <string name="call_number">Κλήση σε αυτόν τον αριθμό</string>
+    <string name="calling">Κλήση από το τηλέφωνό σας…</string>
+    <string name="call_not_allowed">Ορίστε το MHW Phone ως εφαρμογή τηλεφώνου στο τηλέφωνό σας και επιτρέψτε τις κλήσεις</string>
+    <string name="choose_sim">Επιλέξτε SIM</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

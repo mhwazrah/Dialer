@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">お気に入り</string>
+    <string name="recents">最近の通話</string>
+    <string name="keypad">キーパッド</string>
+    <string name="loading">読み込み中…</string>
+    <string name="phone_not_connected">スマートフォンに接続されていません。スマートフォンで MHW Phone を開き、近くに置いてください。</string>
+    <string name="no_favorites">お気に入りはまだありません</string>
+    <string name="no_recents">最近の通話はありません</string>
+    <string name="no_matches">一致する連絡先がありません</string>
+    <string name="show_matches">一致する連絡先を表示</string>
+    <string name="delete_digit">削除</string>
+    <string name="call_number">この番号に発信</string>
+    <string name="calling">スマートフォンで発信中…</string>
+    <string name="call_not_allowed">スマートフォンで MHW Phone を電話アプリに設定し、通話を許可してください</string>
+    <string name="choose_sim">SIM を選択</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

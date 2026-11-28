@@ -124,4 +124,7 @@
     <string name="feedback_low">Nizka</string>
     <string name="feedback_medium">Srednja</string>
     <string name="feedback_high">Visoka</string>
+    <string name="not_in_contacts">Ni v stikih</string>
+    <string name="widget_favorites_stack_title">Priljubljeni (sklad)</string>
+    <string name="widget_favorites_stack_description">Eden priljubljen stik naenkrat v eni vrstici: povlecite navzgor ali navzdol za naslednjega</string>
 </resources>

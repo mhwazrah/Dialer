@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">Suosikit</string>
+    <string name="recents">Viimeisimmät puhelut</string>
+    <string name="keypad">Näppäimistö</string>
+    <string name="loading">Ladataan…</string>
+    <string name="phone_not_connected">Puhelin ei ole yhdistetty. Avaa MHW Phone puhelimessasi ja pidä se lähellä.</string>
+    <string name="no_favorites">Ei vielä suosikkeja</string>
+    <string name="no_recents">Ei viimeisimpiä puheluita</string>
+    <string name="no_matches">Ei vastaavia yhteystietoja</string>
+    <string name="show_matches">Näytä vastaavat yhteystiedot</string>
+    <string name="delete_digit">Poista</string>
+    <string name="call_number">Soita tähän numeroon</string>
+    <string name="calling">Soitetaan puhelimellasi…</string>
+    <string name="call_not_allowed">Aseta MHW Phone puhelimesi puhelinsovellukseksi ja salli puhelut</string>
+    <string name="choose_sim">Valitse SIM</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

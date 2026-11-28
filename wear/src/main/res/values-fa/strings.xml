@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">علاقه‌مندی‌ها</string>
+    <string name="recents">تماس‌های اخیر</string>
+    <string name="keypad">صفحه‌کلید</string>
+    <string name="loading">در حال بارگذاری…</string>
+    <string name="phone_not_connected">تلفن متصل نیست. MHW Phone را در تلفن خود باز کنید و آن را نزدیک نگه دارید.</string>
+    <string name="no_favorites">هنوز علاقه‌مندی‌ای وجود ندارد</string>
+    <string name="no_recents">تماس اخیری وجود ندارد</string>
+    <string name="no_matches">مخاطب منطبقی یافت نشد</string>
+    <string name="show_matches">نمایش مخاطبین منطبق</string>
+    <string name="delete_digit">حذف</string>
+    <string name="call_number">تماس با این شماره</string>
+    <string name="calling">در حال تماس با تلفن شما…</string>
+    <string name="call_not_allowed">MHW Phone را برنامه تلفن در تلفن خود قرار دهید و تماس‌ها را مجاز کنید</string>
+    <string name="choose_sim">یک سیم‌کارت انتخاب کنید</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

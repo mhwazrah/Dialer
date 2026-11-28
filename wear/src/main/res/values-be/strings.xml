@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">Абранае</string>
+    <string name="recents">Апошнія выклікі</string>
+    <string name="keypad">Клавіятура</string>
+    <string name="loading">Загрузка…</string>
+    <string name="phone_not_connected">Тэлефон не падключаны. Адкрыйце MHW Phone на тэлефоне і трымайце яго паблізу.</string>
+    <string name="no_favorites">Абраных пакуль няма</string>
+    <string name="no_recents">Няма нядаўніх выклікаў</string>
+    <string name="no_matches">Няма адпаведных кантактаў</string>
+    <string name="show_matches">Паказаць адпаведныя кантакты</string>
+    <string name="delete_digit">Выдаліць</string>
+    <string name="call_number">Патэлефанаваць на гэты нумар</string>
+    <string name="calling">Выклік на тэлефоне…</string>
+    <string name="call_not_allowed">Прызначце MHW Phone праграмай для званкоў на тэлефоне і дазвольце выклікі</string>
+    <string name="choose_sim">Выберыце SIM</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

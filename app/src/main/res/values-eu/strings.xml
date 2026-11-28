@@ -130,4 +130,7 @@
     <string name="feedback_low">Baxua</string>
     <string name="feedback_medium">Ertaina</string>
     <string name="feedback_high">Altua</string>
+    <string name="not_in_contacts">Ez dago kontaktuetan</string>
+    <string name="widget_favorites_stack_title">Gogokoak (pila)</string>
+    <string name="widget_favorites_stack_description">Gogokoa banan-banan errenkada batean: pasatu hatza gora edo behera hurrengoa ikusteko</string>
 </resources>

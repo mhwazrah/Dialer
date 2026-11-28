@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">பிடித்தவை</string>
+    <string name="recents">சமீபத்திய அழைப்புகள்</string>
+    <string name="keypad">கீபேட்</string>
+    <string name="loading">ஏற்றுகிறது…</string>
+    <string name="phone_not_connected">தொலைபேசி இணைக்கப்படவில்லை. உங்கள் தொலைபேசியில் MHW Phone ஐத் திறந்து அருகில் வைத்திருக்கவும்.</string>
+    <string name="no_favorites">இன்னும் பிடித்தவை இல்லை</string>
+    <string name="no_recents">சமீபத்திய அழைப்புகள் இல்லை</string>
+    <string name="no_matches">பொருந்தும் தொடர்புகள் இல்லை</string>
+    <string name="show_matches">பொருந்தும் தொடர்புகளைக் காட்டு</string>
+    <string name="delete_digit">நீக்கு</string>
+    <string name="call_number">இந்த எண்ணை அழை</string>
+    <string name="calling">உங்கள் தொலைபேசியில் அழைக்கிறது…</string>
+    <string name="call_not_allowed">உங்கள் தொலைபேசியில் MHW Phone ஐ தொலைபேசி ஆப்ஸாக அமைத்து அழைப்புகளை அனுமதிக்கவும்</string>
+    <string name="choose_sim">SIM ஐத் தேர்வுசெய்யவும்</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

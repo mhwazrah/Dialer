@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">Mėgstamiausi</string>
+    <string name="recents">Naujausi skambučiai</string>
+    <string name="keypad">Klaviatūra</string>
+    <string name="loading">Įkeliama…</string>
+    <string name="phone_not_connected">Telefonas neprijungtas. Atidarykite MHW Phone telefone ir laikykite jį netoliese.</string>
+    <string name="no_favorites">Mėgstamiausių dar nėra</string>
+    <string name="no_recents">Naujausių skambučių nėra</string>
+    <string name="no_matches">Nėra tinkamų kontaktų</string>
+    <string name="show_matches">Rodyti tinkamus kontaktus</string>
+    <string name="delete_digit">Ištrinti</string>
+    <string name="call_number">Skambinti šiuo numeriu</string>
+    <string name="calling">Skambinama telefonu…</string>
+    <string name="call_not_allowed">Nustatykite MHW Phone kaip telefono programą savo telefone ir leiskite skambučius</string>
+    <string name="choose_sim">Pasirinkite SIM</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

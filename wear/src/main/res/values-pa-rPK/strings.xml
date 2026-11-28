@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">پسندیدہ</string>
+    <string name="recents">حالیہ کالاں</string>
+    <string name="keypad">کیپیڈ</string>
+    <string name="loading">لوڈ ہو رہیا اے…</string>
+    <string name="phone_not_connected">فون جڑیا نہیں ہویا۔ اپنے فون تے MHW Phone کھولو تے اینوں نیڑے رکھو۔</string>
+    <string name="no_favorites">ہالے کوئی پسندیدہ نہیں</string>
+    <string name="no_recents">کوئی حالیہ کال نہیں</string>
+    <string name="no_matches">کوئی ملدا رابطہ نہیں</string>
+    <string name="show_matches">ملدے رابطے وکھاؤ</string>
+    <string name="delete_digit">مٹاؤ</string>
+    <string name="call_number">اس نمبر تے کال کرو</string>
+    <string name="calling">تہاڈے فون تے کال ہو رہی اے…</string>
+    <string name="call_not_allowed">اپنے فون تے MHW Phone نوں فون ایپ بناؤ تے کالاں دی اجازت دیو</string>
+    <string name="choose_sim">SIM چنو</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

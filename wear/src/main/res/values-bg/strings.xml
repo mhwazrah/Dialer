@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">Любими</string>
+    <string name="recents">Скорошни обаждания</string>
+    <string name="keypad">Клавиатура</string>
+    <string name="loading">Зареждане…</string>
+    <string name="phone_not_connected">Телефонът не е свързан. Отворете MHW Phone на телефона си и го дръжте наблизо.</string>
+    <string name="no_favorites">Все още няма любими</string>
+    <string name="no_recents">Няма скорошни обаждания</string>
+    <string name="no_matches">Няма съвпадащи контакти</string>
+    <string name="show_matches">Показване на съвпадащите контакти</string>
+    <string name="delete_digit">Изтриване</string>
+    <string name="call_number">Обаждане на този номер</string>
+    <string name="calling">Обаждане от телефона ви…</string>
+    <string name="call_not_allowed">Задайте MHW Phone като приложение за телефон на устройството си и разрешете обажданията</string>
+    <string name="choose_sim">Изберете SIM</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

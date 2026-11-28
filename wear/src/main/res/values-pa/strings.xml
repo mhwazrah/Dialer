@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">ਮਨਪਸੰਦ</string>
+    <string name="recents">ਹਾਲੀਆ ਕਾਲਾਂ</string>
+    <string name="keypad">ਕੀਪੈਡ</string>
+    <string name="loading">ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…</string>
+    <string name="phone_not_connected">ਫ਼ੋਨ ਕਨੈਕਟ ਨਹੀਂ ਹੈ। ਆਪਣੇ ਫ਼ੋਨ \'ਤੇ MHW Phone ਖੋਲ੍ਹੋ ਅਤੇ ਇਸਨੂੰ ਨੇੜੇ ਰੱਖੋ।</string>
+    <string name="no_favorites">ਹਾਲੇ ਕੋਈ ਮਨਪਸੰਦ ਨਹੀਂ</string>
+    <string name="no_recents">ਕੋਈ ਹਾਲੀਆ ਕਾਲ ਨਹੀਂ</string>
+    <string name="no_matches">ਕੋਈ ਮੇਲ ਖਾਂਦਾ ਸੰਪਰਕ ਨਹੀਂ</string>
+    <string name="show_matches">ਮੇਲ ਖਾਂਦੇ ਸੰਪਰਕ ਦਿਖਾਓ</string>
+    <string name="delete_digit">ਮਿਟਾਓ</string>
+    <string name="call_number">ਇਸ ਨੰਬਰ \'ਤੇ ਕਾਲ ਕਰੋ</string>
+    <string name="calling">ਤੁਹਾਡੇ ਫ਼ੋਨ \'ਤੇ ਕਾਲ ਹੋ ਰਹੀ ਹੈ…</string>
+    <string name="call_not_allowed">ਆਪਣੇ ਫ਼ੋਨ \'ਤੇ MHW Phone ਨੂੰ ਫ਼ੋਨ ਐਪ ਵਜੋਂ ਸੈੱਟ ਕਰੋ ਅਤੇ ਕਾਲਾਂ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ</string>
+    <string name="choose_sim">SIM ਚੁਣੋ</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>

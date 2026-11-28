@@ -131,4 +131,7 @@
     <string name="feedback_low">נמוך</string>
     <string name="feedback_medium">בינוני</string>
     <string name="feedback_high">גבוה</string>
+    <string name="not_in_contacts">לא באנשי הקשר</string>
+    <string name="widget_favorites_stack_title">מועדפים (ערימה)</string>
+    <string name="widget_favorites_stack_description">מועדף אחד בכל פעם בשורה אחת: החליקו למעלה או למטה לבא</string>
 </resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites">Favorit</string>
+    <string name="recents">Panggilan terbaru</string>
+    <string name="keypad">Tombol angka</string>
+    <string name="loading">Memuat…</string>
+    <string name="phone_not_connected">Ponsel tidak terhubung. Buka MHW Phone di ponsel Anda dan letakkan di dekat Anda.</string>
+    <string name="no_favorites">Belum ada favorit</string>
+    <string name="no_recents">Tidak ada panggilan terbaru</string>
+    <string name="no_matches">Tidak ada kontak yang cocok</string>
+    <string name="show_matches">Tampilkan kontak yang cocok</string>
+    <string name="delete_digit">Hapus</string>
+    <string name="call_number">Panggil nomor ini</string>
+    <string name="calling">Memanggil di ponsel Anda…</string>
+    <string name="call_not_allowed">Setel MHW Phone sebagai aplikasi telepon di ponsel Anda dan izinkan panggilan</string>
+    <string name="choose_sim">Pilih SIM</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+</resources>
