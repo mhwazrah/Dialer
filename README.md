@@ -6,7 +6,7 @@
 
 **A calm, glass-styled phone app for Android: dialer, contacts and call history, built on [Right Dialer](https://github.com/Goodwy/Dialer).**
 
-![Version](https://img.shields.io/badge/version-2.0.0-0b2545?style=flat-square)
+![Version](https://img.shields.io/badge/version-2.1.0-0b2545?style=flat-square)
 ![Android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square&logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-7f52ff?style=flat-square&logo=kotlin&logoColor=white)
 ![License](https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square)
