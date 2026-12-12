@@ -124,6 +124,12 @@
     <string name="feedback_medium">Mediu</string>
     <string name="feedback_high">Ridicat</string>
     <string name="not_in_contacts">Nu este în contacte</string>
+    <string name="whatsapp_sim_1_app">WhatsApp (aplicația SIM 1)</string>
+    <string name="whatsapp_sim_2_app">WhatsApp (aplicația SIM 2)</string>
+    <string name="whatsapp_app_for_sim_1">Aplicația WhatsApp pentru SIM 1</string>
+    <string name="whatsapp_app_for_sim_2">Aplicația WhatsApp pentru SIM 2</string>
+    <string name="whatsapp_app_automatic">Automat</string>
+    <string name="whatsapp_app_ask">Lasă Android să întrebe</string>
     <string name="widget_favorites_stack_title">Favorite (stivă)</string>
     <string name="widget_favorites_stack_description">Un favorit pe rând, într-un singur rând: glisați în sus sau în jos pentru următorul</string>
 </resources>

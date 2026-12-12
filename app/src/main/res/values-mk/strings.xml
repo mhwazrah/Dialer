@@ -55,6 +55,12 @@
     <string name="feedback_medium">Средно</string>
     <string name="feedback_high">Високо</string>
     <string name="not_in_contacts">Не е во контакти</string>
+    <string name="whatsapp_sim_1_app">WhatsApp (апликација за SIM 1)</string>
+    <string name="whatsapp_sim_2_app">WhatsApp (апликација за SIM 2)</string>
+    <string name="whatsapp_app_for_sim_1">Апликација WhatsApp за SIM 1</string>
+    <string name="whatsapp_app_for_sim_2">Апликација WhatsApp за SIM 2</string>
+    <string name="whatsapp_app_automatic">Автоматски</string>
+    <string name="whatsapp_app_ask">Android да праша</string>
     <string name="widget_favorites_stack_title">Омилени (купче)</string>
     <string name="widget_favorites_stack_description">Еден омилен по еден во еден ред: повлечете нагоре или надолу за следниот</string>
 </resources>

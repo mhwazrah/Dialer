@@ -131,6 +131,12 @@
     <string name="feedback_medium">Ertaina</string>
     <string name="feedback_high">Altua</string>
     <string name="not_in_contacts">Ez dago kontaktuetan</string>
+    <string name="whatsapp_sim_1_app">WhatsApp (SIM 1 aplikazioa)</string>
+    <string name="whatsapp_sim_2_app">WhatsApp (SIM 2 aplikazioa)</string>
+    <string name="whatsapp_app_for_sim_1">WhatsApp aplikazioa (SIM 1)</string>
+    <string name="whatsapp_app_for_sim_2">WhatsApp aplikazioa (SIM 2)</string>
+    <string name="whatsapp_app_automatic">Automatikoa</string>
+    <string name="whatsapp_app_ask">Utzi Android-i galdetzen</string>
     <string name="widget_favorites_stack_title">Gogokoak (pila)</string>
     <string name="widget_favorites_stack_description">Gogokoa banan-banan errenkada batean: pasatu hatza gora edo behera hurrengoa ikusteko</string>
 </resources>

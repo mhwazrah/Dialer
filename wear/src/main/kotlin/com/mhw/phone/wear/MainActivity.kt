@@ -34,7 +34,7 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        link = PhoneLink(this)
+        link = PhoneLink(applicationContext) // the clients must not hold the activity
 
         binding.list.layoutManager = LinearLayoutManager(this)
         binding.list.adapter = adapter

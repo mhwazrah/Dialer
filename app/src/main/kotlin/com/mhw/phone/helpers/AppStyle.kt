@@ -58,7 +58,7 @@ fun Context.applyPinnedSettings() {
     pin(c.topAppBarColorIcon, false) { c.topAppBarColorIcon = it }
     pin(c.topAppBarColorTitle, false) { c.topAppBarColorTitle = it }
     pin(c.overflowIcon, OVERFLOW_ICON_VERTICAL) { c.overflowIcon = it }
-    pin(c.useColoredContacts, false) { c.useColoredContacts = it }
+    pin(c.useColoredContacts, true) { c.useColoredContacts = it }
     pin(c.fontSize, FONT_SIZE_MEDIUM) { c.fontSize = it }
     pin(c.useEnglish, false) { c.useEnglish = it }
     pin(c.useSpeechToText, true) { c.useSpeechToText = it }

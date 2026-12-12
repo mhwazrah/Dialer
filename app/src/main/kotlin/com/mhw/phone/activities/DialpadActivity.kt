@@ -36,6 +36,7 @@ import com.mhw.phone.R
 import com.mhw.phone.adapters.ContactsAdapter
 import com.mhw.phone.adapters.RecentCallsAdapter
 import com.mhw.phone.databinding.ActivityDialpadBinding
+import com.mhw.phone.extensions.getAvailableSIMCardLabels
 import com.mhw.phone.extensions.*
 import com.mhw.phone.helpers.*
 import com.mhw.phone.models.RecentCall
@@ -100,6 +101,7 @@ class DialpadActivity : SimpleActivity() {
     private var storedBackgroundColor = 0
     private var storedDisplaySettings = ""
     private var hasMultipleSims = false
+    private val dialpadSims by lazy { getAvailableSIMCardLabels().sortedBy { it.id } } // telecom queries: once per screen
     private var storedToneVolume = 0
     private var recentsAdapter: RecentCallsAdapter? = null
     private var recentsHelper = RecentsHelper(this)
@@ -1263,6 +1265,11 @@ class DialpadActivity : SimpleActivity() {
         }
     }
 
+    // A tap on the card adds the contact when swipes are on, so the link above it is redundant while the card shows
+    // (checked on each keystroke too, so the link does not flash before the search hides it again)
+    private fun showAddNumberLink(hasInput: Boolean) =
+        binding.dialpadAddNumber.beVisibleIf(hasInput && !(config.useSwipeToAction && binding.dialpadQuickConnect.root.isVisible))
+
     private fun dialpadValueChanged(textFormat: String) {
         val len = textFormat.length
         val view = dialpadView()
@@ -1293,7 +1300,7 @@ class DialpadActivity : SimpleActivity() {
         (binding.dialpadRecentsList.adapter as? RecentCallsAdapter)?.finishActMode()
 
         val hasInput = binding.dialpadInput.value.isNotEmpty()
-        binding.dialpadAddNumber.beVisibleIf(hasInput)
+        showAddNumberLink(hasInput)
         binding.dialpadAddNumber.setTextColor(getProperPrimaryColor())
         if (!hasInput) {
             binding.dialpadList.beGone()
@@ -1406,6 +1413,7 @@ class DialpadActivity : SimpleActivity() {
                 profileIconClick = {
                     startContactDetailsIntent(it as Contact)
                 }).apply {
+                pickerSims = dialpadSims
                 binding.dialpadList.adapter = this
             }
         }
@@ -1423,7 +1431,8 @@ class DialpadActivity : SimpleActivity() {
         )
         // The typed number as a card of its own when no contact has it
         val showQuickConnect = hasInput && filtered.isNullOrEmpty() && text.any { it.isDigit() }
-        if (showQuickConnect) quickConnect.show(binding.dialpadInput.value, text, result.location, hasMultipleSims) else quickConnect.hide()
+        if (showQuickConnect) quickConnect.show(binding.dialpadInput.value, text, result.location) else quickConnect.hide()
+        showAddNumberLink(hasInput)
         binding.dialpadPlaceholder.beVisibleIf(!showQuickConnect && (
             (!hasContacts && config.searchContactsInDialpad && !config.showRecentCallsOnDialpad)
                 || (!hasRecents && config.showRecentCallsOnDialpad && !config.searchContactsInDialpad)

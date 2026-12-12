@@ -132,6 +132,12 @@
     <string name="feedback_medium">Mitjà</string>
     <string name="feedback_high">Alt</string>
     <string name="not_in_contacts">No és als contactes</string>
+    <string name="whatsapp_sim_1_app">WhatsApp (aplicació de SIM 1)</string>
+    <string name="whatsapp_sim_2_app">WhatsApp (aplicació de SIM 2)</string>
+    <string name="whatsapp_app_for_sim_1">Aplicació de WhatsApp per a SIM 1</string>
+    <string name="whatsapp_app_for_sim_2">Aplicació de WhatsApp per a SIM 2</string>
+    <string name="whatsapp_app_automatic">Automàtic</string>
+    <string name="whatsapp_app_ask">Deixa que Android pregunti</string>
     <string name="widget_favorites_stack_title">Preferits (pila)</string>
     <string name="widget_favorites_stack_description">Un preferit cada vegada en una fila: llisca amunt o avall per al següent</string>
 </resources>

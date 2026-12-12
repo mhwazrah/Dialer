@@ -162,4 +162,11 @@
     <string name="feedback_high">High</string>
     <!-- Dialpad quick connect: the typed number has no contact -->
     <string name="not_in_contacts">Not in contacts</string>
+    <!-- WhatsApp app per SIM (swipe actions) -->
+    <string name="whatsapp_sim_1_app">WhatsApp (SIM 1 app)</string>
+    <string name="whatsapp_sim_2_app">WhatsApp (SIM 2 app)</string>
+    <string name="whatsapp_app_for_sim_1">WhatsApp app for SIM 1</string>
+    <string name="whatsapp_app_for_sim_2">WhatsApp app for SIM 2</string>
+    <string name="whatsapp_app_automatic">Automatic</string>
+    <string name="whatsapp_app_ask">Let Android ask</string>
 </resources>

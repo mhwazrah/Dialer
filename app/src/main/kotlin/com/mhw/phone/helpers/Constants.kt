@@ -151,6 +151,12 @@ const val SWIPE_ACTION_MESSAGE = 6
 const val SWIPE_ACTION_EDIT = 7
 const val SWIPE_ACTION_WHATSAPP = 8
 const val SWIPE_ACTION_OPEN = 9
+// SWIPE_ACTION_WHATSAPP opens SIM 1's WhatsApp app; this one SIM 2's (see WHATSAPP_APP_SIM_1 / _2)
+const val SWIPE_ACTION_WHATSAPP_SIM_2 = 10
+// WhatsApp app per SIM for the WhatsApp swipes: a package name, WHATSAPP_APP_ASK, or "" for the automatic choice
+const val WHATSAPP_APP_SIM_1 = "whatsapp_app_sim_1"
+const val WHATSAPP_APP_SIM_2 = "whatsapp_app_sim_2"
+const val WHATSAPP_APP_ASK = "ask"
 const val SWIPE_VIBRATION = "swipe_vibration"
 const val SWIPE_RIPPLE = "swipe_ripple"
 const val CONTACTS_FAVORITES_EXPANDED = "contacts_favorites_expanded"

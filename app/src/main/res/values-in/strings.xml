@@ -127,6 +127,12 @@
     <string name="feedback_medium">Sedang</string>
     <string name="feedback_high">Tinggi</string>
     <string name="not_in_contacts">Tidak ada di kontak</string>
+    <string name="whatsapp_sim_1_app">WhatsApp (aplikasi SIM 1)</string>
+    <string name="whatsapp_sim_2_app">WhatsApp (aplikasi SIM 2)</string>
+    <string name="whatsapp_app_for_sim_1">Aplikasi WhatsApp untuk SIM 1</string>
+    <string name="whatsapp_app_for_sim_2">Aplikasi WhatsApp untuk SIM 2</string>
+    <string name="whatsapp_app_automatic">Otomatis</string>
+    <string name="whatsapp_app_ask">Biarkan Android bertanya</string>
     <string name="widget_favorites_stack_title">Favorit (tumpukan)</string>
     <string name="widget_favorites_stack_description">Satu favorit sekaligus dalam satu baris: geser ke atas atau bawah untuk berikutnya</string>
 </resources>

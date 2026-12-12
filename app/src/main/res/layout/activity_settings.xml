@@ -350,6 +350,50 @@
                             tools:text="@string/delete" />
                     </RelativeLayout>
 
+                    <RelativeLayout
+                        android:id="@+id/settingsWhatsAppSim1Holder"
+                        style="@style/SettingsHolderSwitchStyle"
+                        android:visibility="gone"
+                        tools:visibility="visible">
+
+                        <com.goodwy.commons.views.MyTextView
+                            android:id="@+id/settingsWhatsAppSim1Label"
+                            style="@style/SettingsTextLabelStyle"
+                            android:layout_alignParentStart="true"
+                            android:layout_centerVertical="true"
+                            android:layout_toStartOf="@+id/settingsWhatsAppSim1"
+                            android:text="@string/whatsapp_app_for_sim_1" />
+
+                        <com.goodwy.commons.views.MyTextView
+                            android:id="@+id/settingsWhatsAppSim1"
+                            style="@style/SettingsTextValueStyle"
+                            android:layout_alignParentEnd="true"
+                            android:layout_marginEnd="@dimen/settings_margin"
+                            tools:text="@string/whatsapp_app_automatic" />
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/settingsWhatsAppSim2Holder"
+                        style="@style/SettingsHolderSwitchStyle"
+                        android:visibility="gone"
+                        tools:visibility="visible">
+
+                        <com.goodwy.commons.views.MyTextView
+                            android:id="@+id/settingsWhatsAppSim2Label"
+                            style="@style/SettingsTextLabelStyle"
+                            android:layout_alignParentStart="true"
+                            android:layout_centerVertical="true"
+                            android:layout_toStartOf="@+id/settingsWhatsAppSim2"
+                            android:text="@string/whatsapp_app_for_sim_2" />
+
+                        <com.goodwy.commons.views.MyTextView
+                            android:id="@+id/settingsWhatsAppSim2"
+                            style="@style/SettingsTextValueStyle"
+                            android:layout_alignParentEnd="true"
+                            android:layout_marginEnd="@dimen/settings_margin"
+                            tools:text="@string/whatsapp_app_automatic" />
+                    </RelativeLayout>
+
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 

@@ -100,7 +100,8 @@ class MainActivity : SimpleActivity() {
     // The list-affecting settings the fragments were last refreshed for (see listSettingsKey).
     private var storedListSettings = ""
     private var glassSearchLight = false
-    private var glassSearchBackgroundState: Drawable.ConstantState? = null
+    // The exact drawable styleGlassSearchField set: its constant state is no gate, a tinted view mutates it
+    private var glassSearchBackground: Drawable? = null
     private var mainMenuPaintCleared = false
     private var appliedListInsets: ListInsets? = null
     private var appliedColorsKey: List<Int>? = null
@@ -831,12 +832,11 @@ class MainActivity : SimpleActivity() {
     private fun styleGlassSearchField() {
         val light = isLiquidLightTheme()
         val holder = binding.mainMenu.binding.topToolbarSearchHolder
-        // Cheap gate for the per-frame call: the glass background's shared state is cached per theme
-        val appliedState = glassSearchBackgroundState
-        if (appliedState != null && glassSearchLight == light && holder.background?.constantState === appliedState) return
+        // Cheap gate for the per-frame call: still our drawable means nothing repainted the holder. Re-applying when
+        // nothing changed would invalidate every frame and keep the screen redrawing while idle.
+        if (glassSearchBackground != null && glassSearchLight == light && holder.background === glassSearchBackground) return
         val glassBackground = getDrawable(if (light) R.drawable.bg_glass_search_light else R.drawable.bg_glass_search_dark)
         glassSearchLight = light
-        glassSearchBackgroundState = glassBackground?.constantState
 
         fun color(light_: Int, dark: Int) = getColor(if (light) light_ else dark)
         val iconColor = color(R.color.glass_search_icon_light, R.color.glass_search_icon_dark)
@@ -844,6 +844,7 @@ class MainActivity : SimpleActivity() {
 
         holder.backgroundTintList = null
         holder.background = glassBackground
+        glassSearchBackground = holder.background
         binding.mainMenu.binding.apply {
             topToolbarSearch.setColors(color(R.color.glass_search_text_light, R.color.glass_search_text_dark), cursorColor, cursorColor)
             topToolbarSearch.setHintTextColor(color(R.color.glass_search_hint_light, R.color.glass_search_hint_dark))

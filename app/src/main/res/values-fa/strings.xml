@@ -123,6 +123,12 @@
     <string name="feedback_medium">متوسط</string>
     <string name="feedback_high">زیاد</string>
     <string name="not_in_contacts">در مخاطبین نیست</string>
+    <string name="whatsapp_sim_1_app">WhatsApp (برنامهٔ سیم‌کارت 1)</string>
+    <string name="whatsapp_sim_2_app">WhatsApp (برنامهٔ سیم‌کارت 2)</string>
+    <string name="whatsapp_app_for_sim_1">برنامه WhatsApp برای سیم‌کارت 1</string>
+    <string name="whatsapp_app_for_sim_2">برنامه WhatsApp برای سیم‌کارت 2</string>
+    <string name="whatsapp_app_automatic">خودکار</string>
+    <string name="whatsapp_app_ask">اندروید بپرسد</string>
     <string name="widget_favorites_stack_title">علاقه‌مندی‌ها (پشته)</string>
     <string name="widget_favorites_stack_description">هر بار یک علاقه‌مندی در یک ردیف: برای مورد بعدی به بالا یا پایین بکشید</string>
 </resources>

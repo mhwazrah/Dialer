@@ -130,6 +130,12 @@
     <string name="feedback_medium">ปานกลาง</string>
     <string name="feedback_high">สูง</string>
     <string name="not_in_contacts">ไม่อยู่ในรายชื่อติดต่อ</string>
+    <string name="whatsapp_sim_1_app">WhatsApp (แอปของซิม 1)</string>
+    <string name="whatsapp_sim_2_app">WhatsApp (แอปของซิม 2)</string>
+    <string name="whatsapp_app_for_sim_1">แอป WhatsApp สำหรับซิม 1</string>
+    <string name="whatsapp_app_for_sim_2">แอป WhatsApp สำหรับซิม 2</string>
+    <string name="whatsapp_app_automatic">อัตโนมัติ</string>
+    <string name="whatsapp_app_ask">ให้ Android ถาม</string>
     <string name="widget_favorites_stack_title">รายการโปรด (สแต็ก)</string>
     <string name="widget_favorites_stack_description">รายการโปรดทีละรายการในแถวเดียว: ปัดขึ้นหรือลงเพื่อดูรายการถัดไป</string>
 </resources>

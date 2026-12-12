@@ -1,21 +1,21 @@
 [versions]
 #jetbrains
-geocoderVersion = "3.44"
-kotlin = "2.4.21"
+geocoderVersion = "3.45"
+kotlin = "2.5.0"
 kotlinxSerializationJson = "1.13.0"
 #KSP
-ksp = "2.3.14"
+ksp = "2.3.15"
 #Detekt
 detekt = "1.23.8"
-detektCompose = "0.6.8"
+detektCompose = "0.7.0"
 #Eventbus
 eventbus = "3.3.1"
 #Gradle
-gradlePlugins-agp = "9.5.1"
+gradlePlugins-agp = "9.5.3"
 #Other
 indicatorFastScroll = "fe6ddbc316"
 autofitTextView = "0.2.1"
-libphonenumberVersion = "9.0.44"
+libphonenumberVersion = "9.0.45"
 #Goodwy
 right-commons = "7712ef3eff"
 badger = "1.1.22"
@@ -32,8 +32,8 @@ androidxWear = "1.4.0"
 androidxRecyclerview = "1.4.0"
 #Test
 junit = "4.13.2"
-robolectric = "4.17"
-androidxTestCore = "1.6.1"
+robolectric = "4.18.1"
+androidxTestCore = "1.7.0"
 #build
 app-build-compileSDKVersion = "37"
 app-build-targetSDK = "36"

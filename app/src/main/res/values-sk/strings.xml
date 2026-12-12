@@ -130,6 +130,12 @@
     <string name="feedback_medium">Stredná</string>
     <string name="feedback_high">Vysoká</string>
     <string name="not_in_contacts">Nie je v kontaktoch</string>
+    <string name="whatsapp_sim_1_app">WhatsApp (aplikácia pre SIM 1)</string>
+    <string name="whatsapp_sim_2_app">WhatsApp (aplikácia pre SIM 2)</string>
+    <string name="whatsapp_app_for_sim_1">Aplikácia WhatsApp pre SIM 1</string>
+    <string name="whatsapp_app_for_sim_2">Aplikácia WhatsApp pre SIM 2</string>
+    <string name="whatsapp_app_automatic">Automaticky</string>
+    <string name="whatsapp_app_ask">Nechať sa opýtať Android</string>
     <string name="widget_favorites_stack_title">Obľúbené (zásobník)</string>
     <string name="widget_favorites_stack_description">Jeden obľúbený naraz v jednom riadku: ďalší zobrazíte potiahnutím nahor alebo nadol</string>
 </resources>

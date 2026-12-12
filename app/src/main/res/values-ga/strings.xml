@@ -134,6 +134,12 @@
     <string name="feedback_medium">Meánach</string>
     <string name="feedback_high">Ard</string>
     <string name="not_in_contacts">Níl sna teagmhálaithe</string>
+    <string name="whatsapp_sim_1_app">WhatsApp (aip SIM 1)</string>
+    <string name="whatsapp_sim_2_app">WhatsApp (aip SIM 2)</string>
+    <string name="whatsapp_app_for_sim_1">Aip WhatsApp do SIM 1</string>
+    <string name="whatsapp_app_for_sim_2">Aip WhatsApp do SIM 2</string>
+    <string name="whatsapp_app_automatic">Uathoibríoch</string>
+    <string name="whatsapp_app_ask">Lig d\'Android fiafraí</string>
     <string name="widget_favorites_stack_title">Ceanáin (cruach)</string>
     <string name="widget_favorites_stack_description">Ceann amháin ag an am i sraith amháin: svaidhpeáil suas nó síos don chéad cheann eile</string>
 </resources>

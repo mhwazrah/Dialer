@@ -92,7 +92,7 @@
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toTopOf="@+id/item_contact_number"
                 app:layout_constraintStart_toEndOf="@+id/item_contact_image"
-                app:layout_constraintEnd_toStartOf="@+id/item_contact_info_holder" />
+                app:layout_constraintEnd_toStartOf="@+id/item_contact_end_barrier" />
 
             <TextView
                 android:id="@+id/item_contact_number"
@@ -106,7 +106,7 @@
                 android:textDirection="firstStrongLtr"
                 android:textAlignment="viewStart"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toStartOf="@+id/item_contact_info_holder"
+                app:layout_constraintEnd_toStartOf="@+id/item_contact_end_barrier"
                 app:layout_constraintStart_toEndOf="@+id/item_contact_image"
                 app:layout_constraintTop_toBottomOf="@+id/item_contact_name"
                 tools:text="0123 456 789" />
@@ -131,6 +131,25 @@
                     android:layout_marginEnd="@dimen/medium_margin"
                     android:src="@drawable/ic_info" />
             </FrameLayout>
+
+            <!-- Dialpad matches only (ContactsAdapter.showSimPicker): replaces the info icon, as on the Recents rows -->
+            <include
+                android:id="@+id/item_contact_sim_picker"
+                layout="@layout/view_sim_picker"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/medium_margin"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.constraintlayout.widget.Barrier
+                android:id="@+id/item_contact_end_barrier"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:barrierDirection="start"
+                app:constraint_referenced_ids="item_contact_info_holder,item_contact_sim_picker" />
 
             <ImageView
                 android:id="@+id/drag_handle_icon"

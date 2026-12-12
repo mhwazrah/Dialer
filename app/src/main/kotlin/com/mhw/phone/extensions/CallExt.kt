@@ -106,18 +106,20 @@ fun BaseSimpleActivity.callContactWithSim(
 }
 
 /**
- * SIM a recent call is called back with: the number's saved SIM, else the call's own SIM when "call using the same SIM"
- * is on, else the default outgoing SIM. Null means none applies and the user is asked.
+ * SIM [number] is called with: its saved SIM, else (for a recent call, with "call using the same SIM" on) the call's
+ * own SIM [callSimId], else the default outgoing SIM. Null means none applies and the user is asked.
  */
-fun Context.recentCallSim(call: RecentCall, sims: List<SIMAccount>): SIMAccount? {
-    config.getCustomSIM(call.phoneNumber)?.let { saved -> sims.firstOrNull { it.handle == saved }?.let { return it } }
-    if (config.callUsingSameSim && call.simID > 0) sims.firstOrNull { it.id == call.simID }?.let { return it }
-    val defaultHandle = try {
-        telecomManager.getDefaultOutgoingPhoneAccount(PhoneAccount.SCHEME_TEL)
-    } catch (_: SecurityException) {
-        null
+fun Context.numberSim(number: String, sims: List<SIMAccount>, callSimId: Int = 0): SIMAccount? {
+    val saved = config.getCustomSIM(number)?.let { handle -> sims.firstOrNull { it.handle == handle } }
+    val sameAsCall = if (config.callUsingSameSim && callSimId > 0) sims.firstOrNull { it.id == callSimId } else null
+    return saved ?: sameAsCall ?: run {
+        val defaultHandle = try {
+            telecomManager.getDefaultOutgoingPhoneAccount(PhoneAccount.SCHEME_TEL)
+        } catch (_: SecurityException) {
+            null
+        }
+        sims.firstOrNull { it.handle == defaultHandle }
     }
-    return sims.firstOrNull { it.handle == defaultHandle }
 }
 
 fun BaseSimpleActivity.callContactWithSimWithConfirmationCheck(

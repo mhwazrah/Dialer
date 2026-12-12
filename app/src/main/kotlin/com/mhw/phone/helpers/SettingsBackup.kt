@@ -26,6 +26,8 @@ object SettingsBackup {
         "default_tab" to Type.INT,
         SWIPE_RIGHT_ACTION to Type.INT,
         SWIPE_LEFT_ACTION to Type.INT,
+        WHATSAPP_APP_SIM_1 to Type.STRING,
+        WHATSAPP_APP_SIM_2 to Type.STRING,
         "flash_for_alerts" to Type.BOOLEAN,
         SHOW_INCOMING_CALLS_FULL_SCREEN to Type.BOOLEAN,
         QUICK_ANSWERS to Type.STRING,

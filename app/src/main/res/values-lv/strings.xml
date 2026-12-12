@@ -70,6 +70,12 @@
     <string name="feedback_medium">Vidējs</string>
     <string name="feedback_high">Augsts</string>
     <string name="not_in_contacts">Nav kontaktpersonu sarakstā</string>
+    <string name="whatsapp_sim_1_app">WhatsApp (SIM 1 lietotne)</string>
+    <string name="whatsapp_sim_2_app">WhatsApp (SIM 2 lietotne)</string>
+    <string name="whatsapp_app_for_sim_1">WhatsApp lietotne: SIM 1</string>
+    <string name="whatsapp_app_for_sim_2">WhatsApp lietotne: SIM 2</string>
+    <string name="whatsapp_app_automatic">Automātiski</string>
+    <string name="whatsapp_app_ask">Ļaut Android jautāt</string>
     <string name="widget_favorites_stack_title">Izlase (kaudze)</string>
     <string name="widget_favorites_stack_description">Viena izlases kontaktpersona vienā rindā: velciet uz augšu vai leju, lai redzētu nākamo</string>
 </resources>

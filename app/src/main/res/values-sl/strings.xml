@@ -125,6 +125,12 @@
     <string name="feedback_medium">Srednja</string>
     <string name="feedback_high">Visoka</string>
     <string name="not_in_contacts">Ni v stikih</string>
+    <string name="whatsapp_sim_1_app">WhatsApp (aplikacija za SIM 1)</string>
+    <string name="whatsapp_sim_2_app">WhatsApp (aplikacija za SIM 2)</string>
+    <string name="whatsapp_app_for_sim_1">Aplikacija WhatsApp za SIM 1</string>
+    <string name="whatsapp_app_for_sim_2">Aplikacija WhatsApp za SIM 2</string>
+    <string name="whatsapp_app_automatic">Samodejno</string>
+    <string name="whatsapp_app_ask">Naj vpraša Android</string>
     <string name="widget_favorites_stack_title">Priljubljeni (sklad)</string>
     <string name="widget_favorites_stack_description">Eden priljubljen stik naenkrat v eni vrstici: povlecite navzgor ali navzdol za naslednjega</string>
 </resources>

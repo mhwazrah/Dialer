@@ -20,6 +20,7 @@ import android.view.View
 import android.widget.ImageView
 import androidx.core.graphics.createBitmap
 import com.goodwy.commons.extensions.baseConfig
+import com.goodwy.commons.extensions.getLetterBackgroundColors
 import com.goodwy.commons.extensions.getNameLetter
 import com.goodwy.commons.extensions.getProperPrimaryColor
 import com.goodwy.commons.helpers.SimpleContactsHelper
@@ -30,6 +31,7 @@ import com.example.liquidglass.GlassMaterial
 import com.example.liquidglass.LiquidGlassView
 import com.goodwy.commons.extensions.getProperBackgroundColor
 import com.mhw.phone.R
+import kotlin.math.abs
 
 // Single source of truth for the app's Liquid Glass look: every screen paints the same
 // backdrop and every glass panel is configured here, so the style can be tuned in one place.
@@ -72,7 +74,7 @@ fun View.applyGlassSurface(topCornerRadiusDp: Float = 28f) {
  */
 fun ImageView.loadBrandedContactImage(photoUri: String, name: String) {
     val helper = SimpleContactsHelper(context)
-    if (photoUri.isNotEmpty() || context.baseConfig.useColoredContacts || name.isEmpty()) {
+    if (photoUri.isNotEmpty() || name.isEmpty()) {
         helper.loadContactImage(photoUri, this, name)
         return
     }
@@ -82,9 +84,7 @@ fun ImageView.loadBrandedContactImage(photoUri: String, name: String) {
 }
 
 /** Letter-avatar bitmap (e.g. for notifications), same rules as [loadBrandedContactImage]. */
-fun Context.contactLetterBitmap(name: String): Bitmap =
-    if (baseConfig.useColoredContacts) SimpleContactsHelper(this).getContactLetterIcon(name)
-    else brandedLetterAvatar(name)
+fun Context.contactLetterBitmap(name: String): Bitmap = brandedLetterAvatar(name)
 
 private data class LetterAvatarKey(val letter: String, val color: Int, val size: Int)
 
@@ -93,7 +93,12 @@ private val letterAvatarCache = LruCache<LetterAvatarKey, Bitmap>(64)
 
 private fun Context.brandedLetterAvatar(name: String): Bitmap {
     val size = resources.getDimension(com.goodwy.commons.R.dimen.contact_photo_big_size).toInt()
-    val primary = getProperPrimaryColor()
+    // Coloured contacts: the commons palette colour for this name (same pick as the rows), else the theme primary
+    val primary = if (baseConfig.useColoredContacts) {
+        getLetterBackgroundColors().let { it[abs(name.hashCode()) % it.size].toInt() }
+    } else {
+        getProperPrimaryColor()
+    }
     val letter = name.getNameLetter()
     val key = LetterAvatarKey(letter, primary, size)
     letterAvatarCache.get(key)?.let { return it }

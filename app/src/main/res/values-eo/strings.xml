@@ -131,6 +131,12 @@
     <string name="feedback_medium">Meza</string>
     <string name="feedback_high">Alta</string>
     <string name="not_in_contacts">Ne en kontaktoj</string>
+    <string name="whatsapp_sim_1_app">WhatsApp (aplikaĵo de SIM 1)</string>
+    <string name="whatsapp_sim_2_app">WhatsApp (aplikaĵo de SIM 2)</string>
+    <string name="whatsapp_app_for_sim_1">WhatsApp-aplikaĵo por SIM 1</string>
+    <string name="whatsapp_app_for_sim_2">WhatsApp-aplikaĵo por SIM 2</string>
+    <string name="whatsapp_app_automatic">Aŭtomata</string>
+    <string name="whatsapp_app_ask">Lasu Android demandi</string>
     <string name="widget_favorites_stack_title">Ŝatataj (stako)</string>
     <string name="widget_favorites_stack_description">Unu ŝatataĵo samtempe en unu vico: ŝovu supren aŭ malsupren por la sekva</string>
 </resources>

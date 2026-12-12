@@ -94,7 +94,7 @@ import com.mhw.phone.databinding.ItemRecentCallSwipeBinding
 import com.mhw.phone.databinding.ItemRecentsDateBinding
 import com.mhw.phone.extensions.areMultipleSIMsAvailable
 import com.mhw.phone.extensions.getAvailableSIMCardLabels
-import com.mhw.phone.extensions.recentCallSim
+import com.mhw.phone.extensions.numberSim
 import com.mhw.phone.extensions.callContactWithSimWithConfirmationCheck
 import com.mhw.phone.extensions.config
 import com.mhw.phone.extensions.getCountryByNumber
@@ -120,6 +120,9 @@ import com.mhw.phone.helpers.SWIPE_ACTION_DELETE
 import com.mhw.phone.helpers.SWIPE_ACTION_MESSAGE
 import com.mhw.phone.helpers.SWIPE_ACTION_NONE
 import com.mhw.phone.helpers.SWIPE_ACTION_WHATSAPP
+import com.mhw.phone.helpers.SWIPE_ACTION_WHATSAPP_SIM_2
+import com.mhw.phone.helpers.whatsAppSwipeIcon
+import com.mhw.phone.helpers.whatsAppSwipeSim
 import com.mhw.phone.interfaces.RefreshItemsListener
 import com.mhw.phone.models.CallLogItem
 import com.mhw.phone.models.RecentCall
@@ -1049,7 +1052,11 @@ class RecentCallsAdapter(
                 val swipeRightAction = if (isRTL) activity.config.swipeLeftAction else activity.config.swipeRightAction
                 // Resolved once per bind, and only when a swipe can call: it drives the picker, the call colour and the call.
                 val swipeCalls = swipeActionCalls(swipeLeftAction) || swipeActionCalls(swipeRightAction)
-                val callSim = if (areMultipleSIMsAvailable && swipeCalls) activity.recentCallSim(call, simAccounts) else null
+                val callSim = if (areMultipleSIMsAvailable && swipeCalls) {
+                    activity.numberSim(call.phoneNumber, simAccounts, call.simID)
+                } else {
+                    null
+                }
                 // When a swipe can call, the call button is redundant: two SIMs get the SIM picker in its place, one SIM
                 // gets nothing. Without a calling swipe the call button stays, as it is then the only way to call.
                 val replaceCallButton = showCallIcon && showOverflowMenu && swipeCalls && !call.isUnknownNumber
@@ -1203,7 +1210,8 @@ class RecentCallsAdapter(
         return when (swipeAction) {
             SWIPE_ACTION_DELETE -> com.goodwy.commons.R.drawable.ic_delete_outline
             SWIPE_ACTION_MESSAGE -> R.drawable.ic_messages
-            SWIPE_ACTION_WHATSAPP -> R.drawable.ic_whatsapp_mono_vector
+            SWIPE_ACTION_WHATSAPP, SWIPE_ACTION_WHATSAPP_SIM_2 ->
+                whatsAppSwipeIcon(whatsAppSwipeSim(swipeAction)!!, areMultipleSIMsAvailable)
             SWIPE_ACTION_BLOCK -> R.drawable.ic_block_vector
             else -> R.drawable.ic_phone_vector
         }
@@ -1211,7 +1219,10 @@ class RecentCallsAdapter(
 
     // Mirrors swipeAction(): anything but these actions calls.
     private fun swipeActionCalls(swipeAction: Int): Boolean = swipeAction !in
-        listOf(SWIPE_ACTION_NONE, SWIPE_ACTION_DELETE, SWIPE_ACTION_MESSAGE, SWIPE_ACTION_WHATSAPP, SWIPE_ACTION_BLOCK)
+        listOf(
+            SWIPE_ACTION_NONE, SWIPE_ACTION_DELETE, SWIPE_ACTION_MESSAGE, SWIPE_ACTION_WHATSAPP, SWIPE_ACTION_WHATSAPP_SIM_2,
+            SWIPE_ACTION_BLOCK
+        )
 
     private fun swipeActionColor(call: RecentCall, swipeAction: Int, callSim: SIMAccount?): Int {
         val defaultSim = if (activity.config.currentSIMCardIndex == 0) 1 else 2
@@ -1222,7 +1233,7 @@ class RecentCallsAdapter(
         return when (swipeAction) {
             SWIPE_ACTION_DELETE -> resources.getColor(R.color.red_call, activity.theme)
             SWIPE_ACTION_MESSAGE -> resources.getColor(R.color.ic_messages, activity.theme)
-            SWIPE_ACTION_WHATSAPP -> resources.getColor(R.color.whatsapp_green, activity.theme)
+            SWIPE_ACTION_WHATSAPP, SWIPE_ACTION_WHATSAPP_SIM_2 -> resources.getColor(R.color.whatsapp_green, activity.theme)
             SWIPE_ACTION_BLOCK -> resources.getColor(R.color.swipe_purple, activity.theme)
             else -> simColor
         }
@@ -1232,7 +1243,7 @@ class RecentCallsAdapter(
         when (swipeAction) {
             SWIPE_ACTION_DELETE -> swipedDelete(call)
             SWIPE_ACTION_MESSAGE -> swipedSMS(call)
-            SWIPE_ACTION_WHATSAPP -> swipedWhatsApp(call)
+            SWIPE_ACTION_WHATSAPP, SWIPE_ACTION_WHATSAPP_SIM_2 -> swipedWhatsApp(call, whatsAppSwipeSim(swipeAction)!!)
             SWIPE_ACTION_BLOCK -> swipedBlock(call)
             else -> swipedCall(call)
         }
@@ -1247,8 +1258,8 @@ class RecentCallsAdapter(
         activity.launchSendSMSIntent(call.phoneNumber)
     }
 
-    private fun swipedWhatsApp(call: RecentCall) {
-        activity.launchSendWhatsAppIntent(call.phoneNumber)
+    private fun swipedWhatsApp(call: RecentCall, sim: Int) {
+        activity.launchSendWhatsAppIntent(call.phoneNumber, sim)
     }
 
     private fun swipedBlock(call: RecentCall) {
@@ -1274,7 +1285,7 @@ class RecentCallsAdapter(
         }
         // Same resolver as the dialpad SIM picker's highlight, so a swipe calls with the highlighted SIM.
         activity.handlePermission(PERMISSION_READ_PHONE_STATE) { granted ->
-            val handle = if (granted) activity.recentCallSim(recentCall, simAccounts)?.handle else null
+            val handle = if (granted) activity.numberSim(recentCall.phoneNumber, simAccounts, recentCall.simID)?.handle else null
             activity.placeCall(recentCall.phoneNumber, handle)
         }
     }

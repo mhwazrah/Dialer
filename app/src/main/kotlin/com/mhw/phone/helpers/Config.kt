@@ -410,6 +410,14 @@ class Config private constructor(context: Context) : BaseConfig(context) {
         get() = prefs.getBoolean(SWIPE_RIPPLE, false)
         set(swipeRipple) = prefs.edit { putBoolean(SWIPE_RIPPLE, swipeRipple) }
 
+    var whatsAppAppSim1: String
+        get() = prefs.getString(WHATSAPP_APP_SIM_1, "")!!
+        set(whatsAppAppSim1) = prefs.edit { putString(WHATSAPP_APP_SIM_1, whatsAppAppSim1) }
+
+    var whatsAppAppSim2: String
+        get() = prefs.getString(WHATSAPP_APP_SIM_2, "")!!
+        set(whatsAppAppSim2) = prefs.edit { putString(WHATSAPP_APP_SIM_2, whatsAppAppSim2) }
+
     var contactsFavoritesExpanded: Boolean
         get() = prefs.getBoolean(CONTACTS_FAVORITES_EXPANDED, true)
         set(expanded) = prefs.edit { putBoolean(CONTACTS_FAVORITES_EXPANDED, expanded) }

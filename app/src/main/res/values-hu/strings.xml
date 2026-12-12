@@ -128,6 +128,12 @@
     <string name="feedback_medium">Közepes</string>
     <string name="feedback_high">Magas</string>
     <string name="not_in_contacts">Nincs a névjegyek között</string>
+    <string name="whatsapp_sim_1_app">WhatsApp (SIM 1 alkalmazás)</string>
+    <string name="whatsapp_sim_2_app">WhatsApp (SIM 2 alkalmazás)</string>
+    <string name="whatsapp_app_for_sim_1">WhatsApp-alkalmazás a következőhöz: SIM 1</string>
+    <string name="whatsapp_app_for_sim_2">WhatsApp-alkalmazás a következőhöz: SIM 2</string>
+    <string name="whatsapp_app_automatic">Automatikus</string>
+    <string name="whatsapp_app_ask">Android kérdezzen</string>
     <string name="widget_favorites_stack_title">Kedvencek (köteg)</string>
     <string name="widget_favorites_stack_description">Egyszerre egy kedvenc egy sorban: lapozzon fel vagy le a következőhöz</string>
 </resources>

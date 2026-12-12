@@ -55,6 +55,12 @@
     <string name="feedback_medium">ਦਰਮਿਆਨਾ</string>
     <string name="feedback_high">ਵੱਧ</string>
     <string name="not_in_contacts">ਸੰਪਰਕਾਂ ਵਿੱਚ ਨਹੀਂ</string>
+    <string name="whatsapp_sim_1_app">WhatsApp (ਸਿਮ 1 ਐਪ)</string>
+    <string name="whatsapp_sim_2_app">WhatsApp (ਸਿਮ 2 ਐਪ)</string>
+    <string name="whatsapp_app_for_sim_1">ਸਿਮ 1 ਲਈ WhatsApp ਐਪ</string>
+    <string name="whatsapp_app_for_sim_2">ਸਿਮ 2 ਲਈ WhatsApp ਐਪ</string>
+    <string name="whatsapp_app_automatic">ਆਟੋਮੈਟਿਕ</string>
+    <string name="whatsapp_app_ask">Android ਨੂੰ ਪੁੱਛਣ ਦਿਓ</string>
     <string name="widget_favorites_stack_title">ਮਨਪਸੰਦ (ਸਟੈਕ)</string>
     <string name="widget_favorites_stack_description">ਇੱਕ ਕਤਾਰ ਵਿੱਚ ਇੱਕ ਵੇਲੇ ਇੱਕ ਮਨਪਸੰਦ: ਅਗਲੇ ਲਈ ਉੱਪਰ ਜਾਂ ਹੇਠਾਂ ਸਵਾਈਪ ਕਰੋ</string>
 </resources>

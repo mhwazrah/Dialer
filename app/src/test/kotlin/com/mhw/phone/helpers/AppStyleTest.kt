@@ -116,7 +116,7 @@ class AppStyleTest {
         c.groupAllCalls = true
         c.queryLimitRecent = QUERY_LIMIT_MEDIUM_VALUE + 1
         c.onRecentClick = SWIPE_ACTION_CALL
-        c.useColoredContacts = true
+        c.useColoredContacts = false
         context.applyPinnedSettings()
         assertEquals(ALL_TABS_MASK, c.showTabs)
         assertTrue(c.bottomNavigationBar)
@@ -129,7 +129,7 @@ class AppStyleTest {
         assertFalse(c.groupAllCalls)
         assertEquals(QUERY_LIMIT_MEDIUM_VALUE, c.queryLimitRecent)
         assertEquals(SWIPE_ACTION_OPEN, c.onRecentClick)
-        assertFalse(c.useColoredContacts)
+        assertTrue(c.useColoredContacts)
     }
 
     @Test
@@ -170,7 +170,7 @@ class AppStyleTest {
             Triple("topAppBarColorIcon", false, c.topAppBarColorIcon),
             Triple("topAppBarColorTitle", false, c.topAppBarColorTitle),
             Triple("overflowIcon", OVERFLOW_ICON_VERTICAL, c.overflowIcon),
-            Triple("useColoredContacts", false, c.useColoredContacts),
+            Triple("useColoredContacts", true, c.useColoredContacts),
             Triple("fontSize", FONT_SIZE_MEDIUM, c.fontSize),
             Triple("useEnglish", false, c.useEnglish),
             Triple("useSpeechToText", true, c.useSpeechToText),

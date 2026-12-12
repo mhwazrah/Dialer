@@ -17,8 +17,9 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 
 /**
- * recentCallSim is the only pure logic in CallExt.kt. The rest (startCallIntent, callContactWithSim, getHandleToUse,
- * showSelectSimDialog, handleFullScreenNotificationsPermission, ...) are SimpleActivity/BaseSimpleActivity
+ * numberSim (the SIM a recent call or typed number is called with) is the only pure logic in CallExt.kt. The rest
+ * (startCallIntent, callContactWithSim, getHandleToUse, showSelectSimDialog, handleFullScreenNotificationsPermission,
+ * ...) are SimpleActivity/BaseSimpleActivity
  * extensions that launch intents, request permissions or show dialogs; they need a real activity and are not covered.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -49,9 +50,12 @@ class CallExtTest {
         simID = simID, simColor = 0, specificNumber = "", specificType = "", isUnknownNumber = false, isVoiceMail = false
     )
 
+    // The SIM a recent call made on SIM [simID] is called back with, as the Recents rows ask for it
+    private fun Context.recentSim(simID: Int, sims: List<SIMAccount>) = call(simID).let { numberSim(it.phoneNumber, sims, it.simID) }
+
     @Test
     fun nothingAppliesMeansAskTheUser() {
-        assertNull(context.recentCallSim(call(simID = 1), sims))
+        assertNull(context.recentSim(1, sims))
     }
 
     @Test
@@ -59,59 +63,59 @@ class CallExtTest {
         context.config.saveCustomSIM(NUMBER, sim2.handle)
         context.config.callUsingSameSim = true
         shadowOf(telecom).setDefaultOutgoingPhoneAccount(PhoneAccount.SCHEME_TEL, sim1.handle)
-        assertSame(sim2, context.recentCallSim(call(simID = 1), sims))
+        assertSame(sim2, context.recentSim(1, sims))
     }
 
     @Test
     fun savedSimNoLongerPresentFallsThrough() {
         context.config.saveCustomSIM(NUMBER, handle("gone"))
         context.config.callUsingSameSim = true
-        assertSame(sim2, context.recentCallSim(call(simID = 2), sims))
+        assertSame(sim2, context.recentSim(2, sims))
     }
 
     @Test
     fun sameSimIsUsedOnlyWhenTheSettingIsOn() {
-        assertNull(context.recentCallSim(call(simID = 2), sims))
+        assertNull(context.recentSim(2, sims))
         context.config.callUsingSameSim = true
-        assertSame(sim2, context.recentCallSim(call(simID = 2), sims))
+        assertSame(sim2, context.recentSim(2, sims))
     }
 
     @Test
     fun sameSimIgnoresUnknownSimIds() {
         context.config.callUsingSameSim = true
-        assertNull(context.recentCallSim(call(simID = -1), sims))
-        assertNull(context.recentCallSim(call(simID = 0), sims))
-        assertNull(context.recentCallSim(call(simID = 7), sims))
+        assertNull(context.recentSim(-1, sims))
+        assertNull(context.recentSim(0, sims))
+        assertNull(context.recentSim(7, sims))
     }
 
     @Test
     fun defaultOutgoingSimIsTheLastResort() {
         shadowOf(telecom).setDefaultOutgoingPhoneAccount(PhoneAccount.SCHEME_TEL, sim1.handle)
-        assertSame(sim1, context.recentCallSim(call(simID = -1), sims))
+        assertSame(sim1, context.recentSim(-1, sims))
     }
 
     @Test
     fun sameSimBeatsTheDefault() {
         context.config.callUsingSameSim = true
         shadowOf(telecom).setDefaultOutgoingPhoneAccount(PhoneAccount.SCHEME_TEL, sim1.handle)
-        assertSame(sim2, context.recentCallSim(call(simID = 2), sims))
+        assertSame(sim2, context.recentSim(2, sims))
     }
 
     @Test
     fun defaultNotAmongTheSimsMeansAsk() {
         shadowOf(telecom).setDefaultOutgoingPhoneAccount(PhoneAccount.SCHEME_TEL, handle("other"))
-        assertNull(context.recentCallSim(call(simID = -1), sims))
+        assertNull(context.recentSim(-1, sims))
     }
 
     @Test
     fun noSimsMeansAsk() {
         context.config.saveCustomSIM(NUMBER, sim1.handle)
-        assertNull(context.recentCallSim(call(simID = 1), emptyList()))
+        assertNull(context.recentSim(1, emptyList()))
     }
 
     @Test
     fun savedSimIsPerNumber() {
         context.config.saveCustomSIM("0509999999", sim2.handle)
-        assertNull(context.recentCallSim(call(simID = 1), sims))
+        assertNull(context.recentSim(1, sims))
     }
 }

@@ -74,6 +74,12 @@
         <package android:name="com.whatsapp" />
         <package android:name="com.whatsapp.w4b" />
 
+        <!-- Apps that open WhatsApp chats (WhatsApp, Business and clones), for the WhatsApp app per SIM -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="whatsapp" />
+        </intent>
+
         <!-- Text-to-speech engine for announcing the caller's name -->
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />

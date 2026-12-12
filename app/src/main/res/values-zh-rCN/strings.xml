@@ -130,6 +130,12 @@
     <string name="feedback_medium">中</string>
     <string name="feedback_high">高</string>
     <string name="not_in_contacts">不在通讯录中</string>
+    <string name="whatsapp_sim_1_app">WhatsApp (SIM 1 应用)</string>
+    <string name="whatsapp_sim_2_app">WhatsApp (SIM 2 应用)</string>
+    <string name="whatsapp_app_for_sim_1">SIM 1 使用的 WhatsApp 应用</string>
+    <string name="whatsapp_app_for_sim_2">SIM 2 使用的 WhatsApp 应用</string>
+    <string name="whatsapp_app_automatic">自动</string>
+    <string name="whatsapp_app_ask">由 Android 询问</string>
     <string name="widget_favorites_stack_title">收藏 (堆叠)</string>
     <string name="widget_favorites_stack_description">单行每次显示一个收藏：上下滑动查看下一个</string>
 </resources>

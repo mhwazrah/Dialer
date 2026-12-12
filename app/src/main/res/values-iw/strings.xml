@@ -132,6 +132,12 @@
     <string name="feedback_medium">בינוני</string>
     <string name="feedback_high">גבוה</string>
     <string name="not_in_contacts">לא באנשי הקשר</string>
+    <string name="whatsapp_sim_1_app">WhatsApp (אפליקציית SIM 1)</string>
+    <string name="whatsapp_sim_2_app">WhatsApp (אפליקציית SIM 2)</string>
+    <string name="whatsapp_app_for_sim_1">אפליקציית WhatsApp עבור SIM 1</string>
+    <string name="whatsapp_app_for_sim_2">אפליקציית WhatsApp עבור SIM 2</string>
+    <string name="whatsapp_app_automatic">אוטומטי</string>
+    <string name="whatsapp_app_ask">תן ל-Android לשאול</string>
     <string name="widget_favorites_stack_title">מועדפים (ערימה)</string>
     <string name="widget_favorites_stack_description">מועדף אחד בכל פעם בשורה אחת: החליקו למעלה או למטה לבא</string>
 </resources>

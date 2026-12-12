@@ -97,24 +97,25 @@
                 android:textSize="@dimen/normal_text_size" />
         </LinearLayout>
 
+        <!-- Only when no swipe calls: then it is the card's way to call (as on the Recents rows) -->
         <ImageView
-            android:id="@+id/quickConnectSimOne"
+            android:id="@+id/quickConnectCall"
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:layout_marginStart="@dimen/small_margin"
             android:background="@drawable/bg_quick_connect_sim"
+            android:contentDescription="@string/call"
             android:padding="12dp"
-            android:src="@drawable/ic_phone_one_vector"
-            android:contentDescription="@string/call_from_sim_1" />
+            android:src="@drawable/ic_phone_vector"
+            android:visibility="gone" />
 
-        <ImageView
-            android:id="@+id/quickConnectSimTwo"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+        <!-- Same SIM picker as the Recents rows: a tap picks the SIM, a calling swipe uses it -->
+        <include
+            android:id="@+id/quickConnectSimPicker"
+            layout="@layout/view_sim_picker"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/small_margin"
-            android:background="@drawable/bg_quick_connect_sim"
-            android:padding="12dp"
-            android:src="@drawable/ic_phone_two_vector"
-            android:contentDescription="@string/call_from_sim_2" />
+            android:visibility="gone" />
     </LinearLayout>
 </me.thanel.swipeactionview.SwipeActionView>

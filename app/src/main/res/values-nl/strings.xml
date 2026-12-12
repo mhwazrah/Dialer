@@ -131,6 +131,12 @@
     <string name="feedback_medium">Gemiddeld</string>
     <string name="feedback_high">Hoog</string>
     <string name="not_in_contacts">Niet in contacten</string>
+    <string name="whatsapp_sim_1_app">WhatsApp (app voor SIM 1)</string>
+    <string name="whatsapp_sim_2_app">WhatsApp (app voor SIM 2)</string>
+    <string name="whatsapp_app_for_sim_1">WhatsApp-app voor SIM 1</string>
+    <string name="whatsapp_app_for_sim_2">WhatsApp-app voor SIM 2</string>
+    <string name="whatsapp_app_automatic">Automatisch</string>
+    <string name="whatsapp_app_ask">Android laten vragen</string>
     <string name="widget_favorites_stack_title">Favorieten (stapel)</string>
     <string name="widget_favorites_stack_description">Eén favoriet tegelijk in één rij: veeg omhoog of omlaag voor de volgende</string>
 </resources>

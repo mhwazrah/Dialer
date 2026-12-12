@@ -138,6 +138,12 @@
     <string name="feedback_medium">Middel</string>
     <string name="feedback_high">Høj</string>
     <string name="not_in_contacts">Ikke i kontakter</string>
+    <string name="whatsapp_sim_1_app">WhatsApp (app til SIM 1)</string>
+    <string name="whatsapp_sim_2_app">WhatsApp (app til SIM 2)</string>
+    <string name="whatsapp_app_for_sim_1">WhatsApp-app til SIM 1</string>
+    <string name="whatsapp_app_for_sim_2">WhatsApp-app til SIM 2</string>
+    <string name="whatsapp_app_automatic">Automatisk</string>
+    <string name="whatsapp_app_ask">Lad Android spørge</string>
     <string name="widget_favorites_stack_title">Favoritter (stak)</string>
     <string name="widget_favorites_stack_description">Ét favoritkontakt ad gangen i én række: stryg op eller ned for den næste</string>
 </resources>

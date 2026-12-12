@@ -135,6 +135,12 @@
     <string name="feedback_medium">보통</string>
     <string name="feedback_high">높음</string>
     <string name="not_in_contacts">연락처에 없음</string>
+    <string name="whatsapp_sim_1_app">WhatsApp (SIM 1 앱)</string>
+    <string name="whatsapp_sim_2_app">WhatsApp (SIM 2 앱)</string>
+    <string name="whatsapp_app_for_sim_1">SIM 1용 WhatsApp 앱</string>
+    <string name="whatsapp_app_for_sim_2">SIM 2용 WhatsApp 앱</string>
+    <string name="whatsapp_app_automatic">자동</string>
+    <string name="whatsapp_app_ask">Android에서 묻기</string>
     <string name="widget_favorites_stack_title">즐겨찾기 (스택)</string>
     <string name="widget_favorites_stack_description">한 줄에 즐겨찾기를 하나씩: 위나 아래로 스와이프하여 다음 항목 보기</string>
 </resources>

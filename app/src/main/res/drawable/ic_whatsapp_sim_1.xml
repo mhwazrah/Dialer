@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- WhatsApp swipe icon with a SIM 1 badge: the WhatsApp app chosen for SIM 1 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:bottom="5dp"
+        android:drawable="@drawable/ic_whatsapp_mono_vector"
+        android:end="5dp" />
+    <item
+        android:width="13dp"
+        android:height="13dp"
+        android:drawable="@drawable/ic_sim_one"
+        android:gravity="bottom|end" />
+</layer-list>

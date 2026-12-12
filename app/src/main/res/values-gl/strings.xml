@@ -131,6 +131,12 @@
     <string name="feedback_medium">Medio</string>
     <string name="feedback_high">Alto</string>
     <string name="not_in_contacts">Non está nos contactos</string>
+    <string name="whatsapp_sim_1_app">WhatsApp (aplicación de SIM 1)</string>
+    <string name="whatsapp_sim_2_app">WhatsApp (aplicación de SIM 2)</string>
+    <string name="whatsapp_app_for_sim_1">Aplicación de WhatsApp para SIM 1</string>
+    <string name="whatsapp_app_for_sim_2">Aplicación de WhatsApp para SIM 2</string>
+    <string name="whatsapp_app_automatic">Automática</string>
+    <string name="whatsapp_app_ask">Que Android pregunte</string>
     <string name="widget_favorites_stack_title">Favoritos (pila)</string>
     <string name="widget_favorites_stack_description">Un favorito á vez nunha soa fila: pasa o dedo cara arriba ou abaixo para ver o seguinte</string>
 </resources>

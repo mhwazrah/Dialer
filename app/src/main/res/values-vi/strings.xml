@@ -130,6 +130,12 @@
     <string name="feedback_medium">Trung bình</string>
     <string name="feedback_high">Cao</string>
     <string name="not_in_contacts">Không có trong danh bạ</string>
+    <string name="whatsapp_sim_1_app">WhatsApp (ứng dụng SIM 1)</string>
+    <string name="whatsapp_sim_2_app">WhatsApp (ứng dụng SIM 2)</string>
+    <string name="whatsapp_app_for_sim_1">Ứng dụng WhatsApp cho SIM 1</string>
+    <string name="whatsapp_app_for_sim_2">Ứng dụng WhatsApp cho SIM 2</string>
+    <string name="whatsapp_app_automatic">Tự động</string>
+    <string name="whatsapp_app_ask">Để Android hỏi</string>
     <string name="widget_favorites_stack_title">Yêu thích (ngăn xếp)</string>
     <string name="widget_favorites_stack_description">Mỗi lần một mục yêu thích trong một hàng: vuốt lên hoặc xuống để xem mục tiếp theo</string>
 </resources>

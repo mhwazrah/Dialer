@@ -59,6 +59,12 @@
     <string name="feedback_medium">Orta</string>
     <string name="feedback_high">Yüksək</string>
     <string name="not_in_contacts">Kontaktlarda yoxdur</string>
+    <string name="whatsapp_sim_1_app">WhatsApp (SIM 1 tətbiqi)</string>
+    <string name="whatsapp_sim_2_app">WhatsApp (SIM 2 tətbiqi)</string>
+    <string name="whatsapp_app_for_sim_1">SIM 1 üçün WhatsApp tətbiqi</string>
+    <string name="whatsapp_app_for_sim_2">SIM 2 üçün WhatsApp tətbiqi</string>
+    <string name="whatsapp_app_automatic">Avtomatik</string>
+    <string name="whatsapp_app_ask">Android soruşsun</string>
     <string name="widget_favorites_stack_title">Sevimlilər (yığın)</string>
     <string name="widget_favorites_stack_description">Bir sırada bir sevimli: növbətisi üçün yuxarı və ya aşağı sürüşdürün</string>
 </resources>

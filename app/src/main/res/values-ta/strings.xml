@@ -123,6 +123,12 @@
     <string name="feedback_medium">நடுத்தரம்</string>
     <string name="feedback_high">அதிகம்</string>
     <string name="not_in_contacts">தொடர்புகளில் இல்லை</string>
+    <string name="whatsapp_sim_1_app">WhatsApp (சிம் 1 ஆப்)</string>
+    <string name="whatsapp_sim_2_app">WhatsApp (சிம் 2 ஆப்)</string>
+    <string name="whatsapp_app_for_sim_1">WhatsApp ஆப் (சிம் 1)</string>
+    <string name="whatsapp_app_for_sim_2">WhatsApp ஆப் (சிம் 2)</string>
+    <string name="whatsapp_app_automatic">தானியங்கி</string>
+    <string name="whatsapp_app_ask">Android கேட்கட்டும்</string>
     <string name="widget_favorites_stack_title">பிடித்தவை (அடுக்கு)</string>
     <string name="widget_favorites_stack_description">ஒரு வரிசையில் ஒரு நேரத்தில் ஒரு பிடித்தது: அடுத்ததற்கு மேலே அல்லது கீழே ஸ்வைப் செய்யவும்</string>
 </resources>

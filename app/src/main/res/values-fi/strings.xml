@@ -131,6 +131,12 @@
     <string name="feedback_medium">Keskitaso</string>
     <string name="feedback_high">Korkea</string>
     <string name="not_in_contacts">Ei yhteystiedoissa</string>
+    <string name="whatsapp_sim_1_app">WhatsApp (SIM 1-sovellus)</string>
+    <string name="whatsapp_sim_2_app">WhatsApp (SIM 2-sovellus)</string>
+    <string name="whatsapp_app_for_sim_1">WhatsApp-sovellus: SIM 1</string>
+    <string name="whatsapp_app_for_sim_2">WhatsApp-sovellus: SIM 2</string>
+    <string name="whatsapp_app_automatic">Automaattinen</string>
+    <string name="whatsapp_app_ask">Anna Androidin kysyä</string>
     <string name="widget_favorites_stack_title">Suosikit (pino)</string>
     <string name="widget_favorites_stack_description">Yksi suosikki kerrallaan yhdellä rivillä: pyyhkäise ylös tai alas nähdäksesi seuraavan</string>
 </resources>

@@ -106,6 +106,7 @@ class SettingsActivity : SimpleActivity() {
 
         setupSwipeRightAction()
         setupSwipeLeftAction()
+        setupWhatsAppApps()
 
         setupManageSpeedDial()
         setupDialpadPreferences()
@@ -550,9 +551,8 @@ class SettingsActivity : SimpleActivity() {
                 RadioItem(SWIPE_ACTION_BLOCK, getString(R.string.block_number), icon = R.drawable.ic_block_vector),
                 RadioItem(SWIPE_ACTION_CALL, getString(R.string.call), icon = R.drawable.ic_phone_vector),
                 RadioItem(SWIPE_ACTION_MESSAGE, getString(R.string.send_sms), icon = R.drawable.ic_messages),
-                RadioItem(SWIPE_ACTION_WHATSAPP, getString(R.string.send_whatsapp), icon = R.drawable.ic_whatsapp_mono_vector),
                 RadioItem(SWIPE_ACTION_NONE, getString(com.goodwy.commons.R.string.nothing)),
-            )
+            ).apply { addAll(size - 1, whatsAppSwipeItems()) }
 
             val title =
                 if (isRTLLayout) R.string.swipe_left_action else R.string.swipe_right_action
@@ -582,9 +582,8 @@ class SettingsActivity : SimpleActivity() {
                     RadioItem(SWIPE_ACTION_BLOCK, getString(R.string.block_number), icon = R.drawable.ic_block_vector),
                     RadioItem(SWIPE_ACTION_CALL, getString(R.string.call), icon = R.drawable.ic_phone_vector),
                     RadioItem(SWIPE_ACTION_MESSAGE, getString(R.string.send_sms), icon = R.drawable.ic_messages),
-                    RadioItem(SWIPE_ACTION_WHATSAPP, getString(R.string.send_whatsapp), icon = R.drawable.ic_whatsapp_mono_vector),
                     RadioItem(SWIPE_ACTION_NONE, getString(com.goodwy.commons.R.string.nothing)),
-                )
+                ).apply { addAll(size - 1, whatsAppSwipeItems()) }
 
                 val title =
                     if (isRTLLayout) R.string.swipe_right_action else R.string.swipe_left_action
@@ -608,10 +607,57 @@ class SettingsActivity : SimpleActivity() {
             SWIPE_ACTION_BLOCK -> R.string.block_number
             SWIPE_ACTION_CALL -> R.string.call
             SWIPE_ACTION_MESSAGE -> R.string.send_sms
-            SWIPE_ACTION_WHATSAPP -> R.string.send_whatsapp
+            SWIPE_ACTION_WHATSAPP -> if (areMultipleSIMsAvailable()) R.string.whatsapp_sim_1_app else R.string.send_whatsapp
+            SWIPE_ACTION_WHATSAPP_SIM_2 -> if (areMultipleSIMsAvailable()) R.string.whatsapp_sim_2_app else R.string.send_whatsapp
             else -> com.goodwy.commons.R.string.nothing
         }
     )
+
+    /** WhatsApp swipe choices: one per SIM's app with two SIMs, else the single WhatsApp action. */
+    private fun whatsAppSwipeItems(): List<RadioItem> = if (areMultipleSIMsAvailable()) {
+        listOf(
+            RadioItem(SWIPE_ACTION_WHATSAPP, getString(R.string.whatsapp_sim_1_app), icon = R.drawable.ic_whatsapp_sim_1),
+            RadioItem(SWIPE_ACTION_WHATSAPP_SIM_2, getString(R.string.whatsapp_sim_2_app), icon = R.drawable.ic_whatsapp_sim_2),
+        )
+    } else {
+        listOf(RadioItem(SWIPE_ACTION_WHATSAPP, getString(R.string.send_whatsapp), icon = R.drawable.ic_whatsapp_mono_vector))
+    }
+
+    // The WhatsApp app for each SIM's swipe: only with two SIMs (with one, WhatsApp opens as before)
+    private fun setupWhatsAppApps() = binding.apply {
+        val multipleSims = areMultipleSIMsAvailable()
+        settingsWhatsAppSim1Holder.beVisibleIf(multipleSims)
+        settingsWhatsAppSim2Holder.beVisibleIf(multipleSims)
+        if (!multipleSims) return@apply
+        settingsWhatsAppSim1.text = whatsAppAppName(config.whatsAppAppSim1)
+        settingsWhatsAppSim2.text = whatsAppAppName(config.whatsAppAppSim2)
+        settingsWhatsAppSim1Holder.setOnClickListener {
+            pickWhatsAppApp(R.string.whatsapp_app_for_sim_1, config.whatsAppAppSim1) {
+                config.whatsAppAppSim1 = it
+                settingsWhatsAppSim1.text = whatsAppAppName(it)
+            }
+        }
+        settingsWhatsAppSim2Holder.setOnClickListener {
+            pickWhatsAppApp(R.string.whatsapp_app_for_sim_2, config.whatsAppAppSim2) {
+                config.whatsAppAppSim2 = it
+                settingsWhatsAppSim2.text = whatsAppAppName(it)
+            }
+        }
+    }
+
+    private fun pickWhatsAppApp(title: Int, current: String, onPicked: (String) -> Unit) {
+        val choices = listOf("" to getString(R.string.whatsapp_app_automatic)) + whatsAppApps() +
+            (WHATSAPP_APP_ASK to getString(R.string.whatsapp_app_ask))
+        val items = ArrayList(choices.mapIndexed { index, (_, label) -> RadioItem(index, label) })
+        val selected = choices.indexOfFirst { it.first == current }.coerceAtLeast(0)
+        RadioGroupDialog(this, items, selected, title) { onPicked(choices[it as Int].first) }
+    }
+
+    private fun whatsAppAppName(chosen: String): String = when (chosen) {
+        "" -> getString(R.string.whatsapp_app_automatic)
+        WHATSAPP_APP_ASK -> getString(R.string.whatsapp_app_ask)
+        else -> whatsAppApps().firstOrNull { it.first == chosen }?.second ?: getString(R.string.whatsapp_app_automatic)
+    }
 
     private fun setupAbout() = binding.apply {
         val flavorName = BuildConfig.FLAVOR

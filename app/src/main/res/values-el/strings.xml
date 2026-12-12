@@ -122,6 +122,12 @@
     <string name="feedback_medium">Μεσαία</string>
     <string name="feedback_high">Υψηλή</string>
     <string name="not_in_contacts">Δεν είναι στις επαφές</string>
+    <string name="whatsapp_sim_1_app">WhatsApp (εφαρμογή SIM 1)</string>
+    <string name="whatsapp_sim_2_app">WhatsApp (εφαρμογή SIM 2)</string>
+    <string name="whatsapp_app_for_sim_1">Εφαρμογή WhatsApp για SIM 1</string>
+    <string name="whatsapp_app_for_sim_2">Εφαρμογή WhatsApp για SIM 2</string>
+    <string name="whatsapp_app_automatic">Αυτόματα</string>
+    <string name="whatsapp_app_ask">Να ρωτά το Android</string>
     <string name="widget_favorites_stack_title">Αγαπημένα (στοίβα)</string>
     <string name="widget_favorites_stack_description">Ένα αγαπημένο τη φορά σε μία σειρά: σύρετε πάνω ή κάτω για το επόμενο</string>
 </resources>

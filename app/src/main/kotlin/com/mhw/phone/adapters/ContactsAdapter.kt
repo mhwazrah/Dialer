@@ -47,6 +47,8 @@ import com.mhw.phone.activities.SimpleActivity
 import com.mhw.phone.helpers.PlaceholderDrawableCache
 import com.mhw.phone.databinding.ItemContactWithNumberGridSwipeBinding
 import com.mhw.phone.databinding.ItemContactWithNumberInfoSwipeBinding
+import com.mhw.phone.databinding.ViewSimPickerBinding
+import com.mhw.phone.models.SIMAccount
 import com.mhw.phone.extensions.*
 import com.mhw.phone.helpers.*
 import com.mhw.phone.interfaces.RefreshItemsListener
@@ -82,6 +84,14 @@ class ContactsAdapter(
     private val bindings = WeakHashMap<View, ItemViewBinding>()
     private val placeholderDrawables = PlaceholderDrawableCache(activity)
     private val letterBackgroundColors by lazy { activity.getLetterBackgroundColors() }
+    // A telecom query: once, not per row (the dialpad passes its SIMs, a new adapter is made per keystroke)
+    private val multipleSims by lazy { if (showSimPicker) pickerSims.size > 1 else activity.areMultipleSIMsAvailable() }
+    /**
+     * Dialpad matches: the active SIMs, read once by the dialpad. Set, the rows show the Recents SIM picker in place of
+     * the info icon (when a swipe calls and two SIMs are active) and swipes act on the row's number.
+     */
+    var pickerSims: List<SIMAccount> = emptyList()
+    private val showSimPicker get() = pickerSims.isNotEmpty()
     var fontSize: Float = activity.getTextSize()
     private var touchHelper: ItemTouchHelper? = null
     private var startReorderDragListener: StartReorderDragListener? = null
@@ -466,6 +476,7 @@ class ContactsAdapter(
 
     @SuppressLint("ClickableViewAccessibility")
     private fun setupView(binding: ItemViewBinding, contact: Contact, holder: ViewHolder) {
+        var rowNumber = ""
         binding.apply {
             root.setupViewBackground(activity)
             itemContactFrame.isSelected = selectedKeys.contains(contact.rawId)
@@ -512,7 +523,11 @@ class ContactsAdapter(
                 } else {
                     contact.phoneNumbers.firstOrNull { it.value.contains(textToHighlight) } ?: contact.phoneNumbers.firstOrNull()
                 }
-                val numberText = phoneNumberToUse?.value ?: ""
+                val rawNumber = phoneNumberToUse?.value ?: ""
+                rowNumber = rawNumber
+                // Formatted in plain lists; search results keep the raw digits, which the match highlight is drawn on
+                val format = activity.config.formatPhoneNumbers && textToHighlight.isEmpty()
+                val numberText = if (format) rawNumber.formatPhoneNumber() else rawNumber
                 text = if (textToHighlight.isEmpty()) numberText else numberText.highlightTextPart(
                     textToHighlight, properPrimaryColor,
                     highlightAll = false,
@@ -520,8 +535,9 @@ class ContactsAdapter(
                 )
             }
             itemContactInfo?.applyColorFilter(accentColor)
+            val rowSim = bindSimPicker(this, rowNumber, holder)
             itemContactInfoHolder?.apply {
-                beVisibleIf(showIcon && selectedKeys.isEmpty())
+                beVisibleIf(showIcon && selectedKeys.isEmpty() && simPicker?.root?.visibility != View.VISIBLE)
                 setOnClickListener {
                     viewContactInfo(contact)
                 }
@@ -580,20 +596,20 @@ class ContactsAdapter(
                 val swipeLeftAction = if (isRTL) activity.config.swipeRightAction else activity.config.swipeLeftAction
                 swipeLeftIcon!!.setImageResource(swipeActionImageResource(swipeLeftAction))
                 swipeLeftIcon!!.setColorFilter(properPrimaryColor.getContrastColor())
-                swipeLeftIconHolder!!.backgroundTintList = ColorStateList.valueOf(swipeActionColor(swipeLeftAction))
+                swipeLeftIconHolder!!.backgroundTintList = ColorStateList.valueOf(swipeActionColor(swipeLeftAction, rowSim))
 
                 val swipeRightAction = if (isRTL) activity.config.swipeLeftAction else activity.config.swipeRightAction
                 swipeRightIcon!!.setImageResource(swipeActionImageResource(swipeRightAction))
                 swipeRightIcon!!.setColorFilter(properPrimaryColor.getContrastColor())
-                swipeRightIconHolder!!.backgroundTintList = ColorStateList.valueOf(swipeActionColor(swipeRightAction))
+                swipeRightIconHolder!!.backgroundTintList = ColorStateList.valueOf(swipeActionColor(swipeRightAction, rowSim))
 
                 itemContactSwipe!!.setDirectionEnabled(SwipeDirection.Left, swipeLeftAction != SWIPE_ACTION_NONE)
                 itemContactSwipe!!.setDirectionEnabled(SwipeDirection.Right, swipeRightAction != SWIPE_ACTION_NONE)
                 itemContactSwipe!!.showSwipeActionsOnlyWhileSwiping(itemContactFrame!!, swipeLeftIconHolder!!, swipeRightIconHolder!!)
 
                 if (activity.config.swipeRipple) {
-                    itemContactSwipe!!.setRippleColor(SwipeDirection.Left, swipeActionColor(swipeLeftAction))
-                    itemContactSwipe!!.setRippleColor(SwipeDirection.Right, swipeActionColor(swipeRightAction))
+                    itemContactSwipe!!.setRippleColor(SwipeDirection.Left, swipeActionColor(swipeLeftAction, rowSim))
+                    itemContactSwipe!!.setRippleColor(SwipeDirection.Right, swipeActionColor(swipeRightAction, rowSim))
                 }
 
                 val contactsGridColumnCount = activity.config.contactsGridColumnCount
@@ -617,7 +633,7 @@ class ContactsAdapter(
                         finishActMode()
                         val swipeLeftOrRightAction =
                             if (activity.isRTLLayout) activity.config.swipeRightAction else activity.config.swipeLeftAction
-                        swipeAction(swipeLeftOrRightAction, contact)
+                        swipeAction(swipeLeftOrRightAction, contact, swipeNumber(rowNumber))
                         swipeLeftIcon!!.slideLeftReturn(swipeLeftIconHolder!!)
                         return true
                     }
@@ -626,7 +642,7 @@ class ContactsAdapter(
                         finishActMode()
                         val swipeRightOrLeftAction =
                             if (activity.isRTLLayout) activity.config.swipeLeftAction else activity.config.swipeRightAction
-                        swipeAction(swipeRightOrLeftAction, contact)
+                        swipeAction(swipeRightOrLeftAction, contact, swipeNumber(rowNumber))
                         swipeRightIcon!!.slideRightReturn(swipeRightIconHolder!!)
                         return true
                     }
@@ -767,6 +783,7 @@ class ContactsAdapter(
         val swipeRightIconHolder: RelativeLayout?
         val swipeLeftIcon: ImageView?
         val swipeRightIcon: ImageView?
+        val simPicker: ViewSimPickerBinding? get() = null
     }
 
     private class ItemContactGridBindingAdapter(val binding: ItemContactWithNumberGridBinding) : ItemViewBinding {
@@ -841,6 +858,7 @@ class ContactsAdapter(
         override val swipeRightIconHolder = binding.swipeRightIconHolder
         override val swipeLeftIcon = binding.swipeLeftIcon
         override val swipeRightIcon = binding.swipeRightIcon
+        override val simPicker = binding.itemContactSimPicker
 
         override fun getRoot(): View = binding.root
     }
@@ -852,32 +870,70 @@ class ContactsAdapter(
         return when (swipeAction) {
             SWIPE_ACTION_DELETE -> com.goodwy.commons.R.drawable.ic_delete_outline
             SWIPE_ACTION_MESSAGE -> R.drawable.ic_messages
-            SWIPE_ACTION_WHATSAPP -> R.drawable.ic_whatsapp_mono_vector
+            SWIPE_ACTION_WHATSAPP, SWIPE_ACTION_WHATSAPP_SIM_2 ->
+                whatsAppSwipeIcon(whatsAppSwipeSim(swipeAction)!!, multipleSims)
             SWIPE_ACTION_BLOCK -> R.drawable.ic_block_vector
             else -> R.drawable.ic_phone_vector
         }
     }
 
-    private fun swipeActionColor(swipeAction: Int): Int {
+    // rowSim: the SIM picked on a dialpad match, whose colour a calling swipe shows
+    private fun swipeActionColor(swipeAction: Int, rowSim: SIMAccount? = null): Int {
         val oneSim = activity.config.currentSIMCardIndex == 0
-        val simColor = if (oneSim) activity.config.simIconsColors[1] else activity.config.simIconsColors[2]
+        val simColor = rowSim?.color ?: if (oneSim) activity.config.simIconsColors[1] else activity.config.simIconsColors[2]
         return when (swipeAction) {
             SWIPE_ACTION_DELETE -> resources.getColor(R.color.red_call, activity.theme)
             SWIPE_ACTION_MESSAGE -> resources.getColor(R.color.ic_messages, activity.theme)
-            SWIPE_ACTION_WHATSAPP -> resources.getColor(R.color.whatsapp_green, activity.theme)
+            SWIPE_ACTION_WHATSAPP, SWIPE_ACTION_WHATSAPP_SIM_2 -> resources.getColor(R.color.whatsapp_green, activity.theme)
             SWIPE_ACTION_BLOCK -> resources.getColor(R.color.swipe_purple, activity.theme)
             else -> simColor
         }
     }
 
-    private fun swipeAction(swipeAction: Int, contact: Contact) {
+    /**
+     * Dialpad matches: shows the SIM picker for [number] when a swipe calls and two SIMs are active, and returns the
+     * SIM it shows (the number's saved SIM, else the default). A tap saves the SIM for the number, as on the Recents
+     * rows, so the calling swipe uses it. Null, and the picker hidden, otherwise.
+     */
+    private fun bindSimPicker(binding: ItemViewBinding, number: String, holder: ViewHolder): SIMAccount? {
+        val config = activity.config
+        val swipeCalls = config.useSwipeToAction && (swipeActionCalls(config.swipeLeftAction) || swipeActionCalls(config.swipeRightAction))
+        val show = showSimPicker && swipeCalls && pickerSims.size > 1 && number.isNotEmpty() && selectedKeys.isEmpty()
+        binding.simPicker?.root?.beVisibleIf(show)
+        return binding.simPicker?.takeIf { show }?.let { picker ->
+            activity.numberSim(number, pickerSims).also { selected ->
+                picker.bindSims(pickerSims, selected, textColor) { sim ->
+                    config.saveCustomSIM(number, sim.handle)
+                    notifyItemChanged(holder.bindingAdapterPosition)
+                }
+            }
+        }
+    }
+
+    // Mirrors swipeAction(): anything but these actions calls
+    private fun swipeActionCalls(action: Int) = action != SWIPE_ACTION_NONE && action != SWIPE_ACTION_DELETE &&
+        action != SWIPE_ACTION_MESSAGE && action != SWIPE_ACTION_BLOCK && whatsAppSwipeSim(action) == null
+
+    /**
+     * Dialpad matches act on the number the row shows (the one that matched the typed digits, and the one its SIM
+     * picker saved a SIM for), not on the contact's primary number. Null elsewhere: the contact's usual number choice.
+     */
+    private fun swipeNumber(rowNumber: String): String? = rowNumber.takeIf { showSimPicker && it.isNotEmpty() }
+
+    private fun swipeAction(swipeAction: Int, contact: Contact, number: String? = null) {
         when (swipeAction) {
             SWIPE_ACTION_DELETE -> swipedDelete(contact)
-            SWIPE_ACTION_MESSAGE -> swipedSMS(contact)
-            SWIPE_ACTION_WHATSAPP -> swipedWhatsApp(contact)
+            SWIPE_ACTION_MESSAGE -> withNumber(contact, number) { activity.launchSendSMSIntent(it) }
+            SWIPE_ACTION_WHATSAPP, SWIPE_ACTION_WHATSAPP_SIM_2 ->
+                withNumber(contact, number) { activity.launchSendWhatsAppIntent(it, whatsAppSwipeSim(swipeAction)!!) }
             SWIPE_ACTION_BLOCK -> swipedBlock(contact)
-            else -> swipedCall(contact)
+            else -> swipedCall(contact, number)
         }
+    }
+
+    // The given number, else the contact's own choice (its primary number, or a dialog when it has several)
+    private fun withNumber(contact: Contact, number: String?, action: (String) -> Unit) {
+        if (number != null) action(number) else activity.initiateCall(contact, action)
     }
 
     private fun swipedDelete(contact: Contact) {
@@ -885,30 +941,18 @@ class ContactsAdapter(
         if (activity.config.skipDeleteConfirmation) deleteContactsWithPermission() else askConfirmDelete()
     }
 
-    private fun swipedSMS(contact: Contact) {
-        activity.initiateCall(contact) { activity.launchSendSMSIntent(it) }
-    }
-
-    private fun swipedWhatsApp(contact: Contact) {
-        activity.initiateCall(contact) { activity.launchSendWhatsAppIntent(it) }
-    }
-
     private fun swipedBlock(contact: Contact) {
         selectedKeys.add(contact.rawId)
         tryBlockingUnblocking(true)
     }
 
-    private fun swipedCall(contact: Contact) {
+    private fun swipedCall(contact: Contact, number: String?) {
         if (activity.config.showCallConfirmation) {
-            CallConfirmDialog(activity, contact.getNameToDisplay(), contact.primaryNumber(), contact.photoUri) {
-                activity.apply {
-                    initiateCall(contact) { placeCall(it) }
-                }
+            CallConfirmDialog(activity, contact.getNameToDisplay(), number ?: contact.primaryNumber(), contact.photoUri) {
+                withNumber(contact, number) { activity.placeCall(it) }
             }
         } else {
-            activity.apply {
-                initiateCall(contact) { placeCall(it) }
-            }
+            withNumber(contact, number) { activity.placeCall(it) }
         }
     }
 }

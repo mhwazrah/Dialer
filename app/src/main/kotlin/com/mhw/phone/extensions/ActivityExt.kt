@@ -3,12 +3,15 @@ package com.mhw.phone.extensions
 import android.app.Activity
 import android.content.Intent
 import com.mhw.phone.helpers.CURRENT_RECENT_CALL
+import com.mhw.phone.helpers.WHATSAPP_APP_ASK
+import com.mhw.phone.helpers.whatsAppPackage
 import com.mhw.phone.models.RecentCall
 import com.mhw.phone.activities.CallHistoryActivity
 import android.net.Uri
 import android.provider.ContactsContract
 import android.telephony.PhoneNumberUtils
 import android.util.TypedValue
+import androidx.core.net.toUri
 import com.goodwy.commons.extensions.getContactPublicUri
 import com.goodwy.commons.extensions.isPackageInstalled
 import com.goodwy.commons.extensions.launchActivityIntent
@@ -123,16 +126,27 @@ fun SimpleActivity.launchAbout() {
     startActivity(Intent(this, AboutActivity::class.java))
 }
 
-fun Activity.launchSendWhatsAppIntent(phoneNumber: String) {
+/** Opens a WhatsApp chat with [phoneNumber] in the app chosen for [sim] (0 or 1; with one SIM, the automatic choice). */
+fun Activity.launchSendWhatsAppIntent(phoneNumber: String, sim: Int = 0) {
     // wa.me wants the international number without the "+"
     val digits = PhoneNumberUtils.formatNumberToE164(phoneNumber, config.regionHint())?.drop(1)
     if (digits.isNullOrEmpty()) {
         toast(R.string.no_app_found)
         return
     }
-    val pkg = listOf("com.whatsapp", "com.whatsapp.w4b").firstOrNull { isPackageInstalled(it) }
-    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/$digits"))
-    if (pkg != null) intent.setPackage(pkg)
+    val chosen = when {
+        !areMultipleSIMsAvailable() -> ""
+        sim == 1 -> config.whatsAppAppSim2
+        else -> config.whatsAppAppSim1
+    }
+    val pkg = whatsAppPackage(chosen) { isPackageInstalled(it) }
+    val intent = if (chosen == WHATSAPP_APP_ASK) {
+        // A wa.me link opens the default WhatsApp straight away; the whatsapp: link only matches WhatsApp-type apps
+        // (no browsers), and the chooser always asks which one
+        Intent.createChooser(Intent(Intent.ACTION_VIEW, "whatsapp://send?phone=$digits".toUri()), getString(R.string.send_whatsapp))
+    } else {
+        Intent(Intent.ACTION_VIEW, "https://wa.me/$digits".toUri()).apply { if (pkg != null) setPackage(pkg) }
+    }
     try {
         startActivity(intent)
     } catch (_: android.content.ActivityNotFoundException) {

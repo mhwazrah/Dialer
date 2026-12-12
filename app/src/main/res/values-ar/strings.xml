@@ -136,6 +136,12 @@
     <string name="feedback_medium">متوسط</string>
     <string name="feedback_high">مرتفع</string>
     <string name="not_in_contacts">غير موجود في جهات الاتصال</string>
+    <string name="whatsapp_sim_1_app">WhatsApp (تطبيق SIM 1)</string>
+    <string name="whatsapp_sim_2_app">WhatsApp (تطبيق SIM 2)</string>
+    <string name="whatsapp_app_for_sim_1">تطبيق WhatsApp لـ SIM 1</string>
+    <string name="whatsapp_app_for_sim_2">تطبيق WhatsApp لـ SIM 2</string>
+    <string name="whatsapp_app_automatic">تلقائي</string>
+    <string name="whatsapp_app_ask">دع Android يسأل</string>
     <string name="widget_favorites_stack_title">المفضلة (مكدّس)</string>
     <string name="widget_favorites_stack_description">عنصر مفضل واحد في كل مرة في صف واحد: مرّر للأعلى أو للأسفل للتالي</string>
 </resources>

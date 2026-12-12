@@ -130,6 +130,12 @@
     <string name="feedback_medium">中</string>
     <string name="feedback_high">強</string>
     <string name="not_in_contacts">連絡先にありません</string>
+    <string name="whatsapp_sim_1_app">WhatsApp (SIM 1 のアプリ)</string>
+    <string name="whatsapp_sim_2_app">WhatsApp (SIM 2 のアプリ)</string>
+    <string name="whatsapp_app_for_sim_1">SIM 1 用の WhatsApp アプリ</string>
+    <string name="whatsapp_app_for_sim_2">SIM 2 用の WhatsApp アプリ</string>
+    <string name="whatsapp_app_automatic">自動</string>
+    <string name="whatsapp_app_ask">Android に確認させる</string>
     <string name="widget_favorites_stack_title">お気に入り (スタック)</string>
     <string name="widget_favorites_stack_description">1 行に 1 件ずつお気に入りを表示: 上下にスワイプして次へ</string>
 </resources>

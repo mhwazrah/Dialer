@@ -113,6 +113,12 @@
     <string name="feedback_medium">Сярэдні</string>
     <string name="feedback_high">Высокі</string>
     <string name="not_in_contacts">Не ў кантактах</string>
+    <string name="whatsapp_sim_1_app">WhatsApp (праграма для SIM 1)</string>
+    <string name="whatsapp_sim_2_app">WhatsApp (праграма для SIM 2)</string>
+    <string name="whatsapp_app_for_sim_1">Праграма WhatsApp для SIM 1</string>
+    <string name="whatsapp_app_for_sim_2">Праграма WhatsApp для SIM 2</string>
+    <string name="whatsapp_app_automatic">Аўтаматычна</string>
+    <string name="whatsapp_app_ask">Хай Android спытае</string>
     <string name="widget_favorites_stack_title">Абранае (стос)</string>
     <string name="widget_favorites_stack_description">Адно абранае за раз у адным радку: правядзіце ўверх або ўніз для наступнага</string>
 </resources>

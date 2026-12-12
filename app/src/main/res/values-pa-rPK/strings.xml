@@ -64,6 +64,12 @@
     <string name="feedback_medium">درمیانہ</string>
     <string name="feedback_high">ودھ</string>
     <string name="not_in_contacts">رابطوں وچ نہیں</string>
+    <string name="whatsapp_sim_1_app">WhatsApp (SIM 1 ایپ)</string>
+    <string name="whatsapp_sim_2_app">WhatsApp (SIM 2 ایپ)</string>
+    <string name="whatsapp_app_for_sim_1">SIM 1 لئی WhatsApp ایپ</string>
+    <string name="whatsapp_app_for_sim_2">SIM 2 لئی WhatsApp ایپ</string>
+    <string name="whatsapp_app_automatic">خودکار</string>
+    <string name="whatsapp_app_ask">اینڈرائیڈ نوں پچھن دیو</string>
     <string name="widget_favorites_stack_title">پسندیدہ (سٹیک)</string>
     <string name="widget_favorites_stack_description">اک قطار وچ اک وار اک پسندیدہ: اگلے لئی اتے یا تھلے سوائپ کرو</string>
 </resources>

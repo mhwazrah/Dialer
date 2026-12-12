@@ -110,6 +110,12 @@
     <string name="feedback_medium">ഇടത്തരം</string>
     <string name="feedback_high">കൂടുതൽ</string>
     <string name="not_in_contacts">കോൺടാക്റ്റുകളിൽ ഇല്ല</string>
+    <string name="whatsapp_sim_1_app">WhatsApp (സിം 1 ആപ്പ്)</string>
+    <string name="whatsapp_sim_2_app">WhatsApp (സിം 2 ആപ്പ്)</string>
+    <string name="whatsapp_app_for_sim_1">സിം 1-നുള്ള WhatsApp ആപ്പ്</string>
+    <string name="whatsapp_app_for_sim_2">സിം 2-നുള്ള WhatsApp ആപ്പ്</string>
+    <string name="whatsapp_app_automatic">സ്വയമേവ</string>
+    <string name="whatsapp_app_ask">Android-നെ ചോദിക്കാൻ അനുവദിക്കുക</string>
     <string name="widget_favorites_stack_title">പ്രിയപ്പെട്ടവ (സ്റ്റാക്ക്)</string>
     <string name="widget_favorites_stack_description">ഒരു വരിയിൽ ഒരു സമയം ഒരു പ്രിയപ്പെട്ടത്: അടുത്തതിന് മുകളിലേക്കോ താഴേക്കോ സ്വൈപ്പ് ചെയ്യുക</string>
 </resources>
