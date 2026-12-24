@@ -74,7 +74,7 @@ class MissedCallReceiver : BroadcastReceiver() {
         val bitmap = context.getNotificationBitmap(contact?.photoUri.orEmpty()) ?: when {
             contact == null -> SimpleContactsHelper(context).getColoredContactIcon(name).convertToBitmap()
             company.isNotEmpty() && name.contains(company) -> SimpleContactsHelper(context).getColoredCompanyIcon(name).convertToBitmap()
-            else -> context.contactLetterBitmap(name)
+            else -> context.contactLetterBitmap(name, round = true) // matches getNotificationBitmap's round photos
         }
 
         // Isolated, so an Arabic name followed by an English label ("Mobile") is not reordered in the notification

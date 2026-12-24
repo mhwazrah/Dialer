@@ -21,6 +21,7 @@ import com.goodwy.commons.helpers.ensureBackgroundThread
 import com.goodwy.commons.models.contacts.Contact
 import com.google.android.material.button.MaterialButton
 import com.mhw.phone.R
+import com.mhw.phone.views.applySquircle
 import com.mhw.phone.databinding.ActivityStatisticsBinding
 import com.mhw.phone.extensions.loadPrivateContacts
 import com.mhw.phone.helpers.ContactsRepository
@@ -75,6 +76,7 @@ class StatisticsActivity : SimpleActivity() {
 
     private fun updatePeriodButtons() {
         val primary = getProperPrimaryColor()
+        periodButtons().forEach { (button, _) -> button.applySquircle() }
         val text = getProperTextColor()
         periodButtons().forEach { (button, days) ->
             val selected = days == periodDays

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Static squircle glass panel, light (SquircleGlass): opaque frost, never see-through -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item>
+        <drawable class="com.mhw.phone.views.SquircleDrawable"
+            app:squircleColor="#FFF7FAFD" />
+    </item>
+    <item>
+        <drawable class="com.mhw.phone.views.SquircleDrawable"
+            app:squircleStartColor="#66FFFFFF"
+            app:squircleCenterColor="#00FFFFFF"
+            app:squircleEndColor="#00FFFFFF"
+            app:squircleCenterY="0.35"
+            app:squircleStrokeColor="#8CFFFFFF"
+            app:squircleStrokeWidth="1dp" />
+    </item>
+</layer-list>

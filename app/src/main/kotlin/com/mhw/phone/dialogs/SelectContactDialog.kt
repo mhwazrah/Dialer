@@ -39,7 +39,6 @@ class SelectContactDialog(val activity: SimpleActivity, val contacts: List<Conta
                 activity = activity,
                 contacts = contacts.toMutableList(),
                 recyclerView = selectContactList,
-                showIcon = false,
                 allowLongClick = false,
                 itemClick = {
                     callback(it as Contact)

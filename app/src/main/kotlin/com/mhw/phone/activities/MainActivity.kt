@@ -244,6 +244,7 @@ class MainActivity : SimpleActivity() {
         val fabTint = ColorStateList.valueOf(properPrimaryColor)
         binding.mainDialpadButton.backgroundTintList = fabTint
         binding.mainCallButton.backgroundTintList = fabTint
+        binding.mainCallButton.imageTintList = ColorStateList.valueOf(properPrimaryColor.getContrastColor())
         setupTabColors()
         updatePageTitle()
         binding.mainMenu.updateColors(
@@ -307,8 +308,8 @@ class MainActivity : SimpleActivity() {
         val listsOutdated = binding.viewPager.adapter == null || repositoryChanged || privateContactsStale || permissionsChanged ||
             config.needUpdateRecents || listSettings != storedListSettings
         if (listsOutdated) {
-            if (binding.mainMenu.isSearchOpen || isSearchOpen) {
-                refreshPendingAfterSearch = true
+            if (isFiltering()) {
+                refreshDuringSearch() // calls made while away must reach Recents even with the last search still open
             } else {
                 storedListSettings = listSettings
                 refreshItems()
@@ -465,6 +466,7 @@ class MainActivity : SimpleActivity() {
                 onSearchTextChangedListener = { text ->
                     getCurrentFragment()?.onSearchQueryChanged(text)
                     clearSearch()
+                    if (text.isEmpty()) applyRefreshPendingAfterSearch() // cleared, not closed: the full lists show again
                 }
             } else setupSearch(requireToolbar().menu)
 
@@ -551,6 +553,7 @@ class MainActivity : SimpleActivity() {
                     if (isSearchOpen) {
                         searchQuery = newText
                         getCurrentFragment()?.onSearchQueryChanged(newText)
+                        if (newText.isEmpty()) applyRefreshPendingAfterSearch()
                     }
                     return true
                 }
@@ -1282,13 +1285,19 @@ class MainActivity : SimpleActivity() {
     private fun refreshAfterRepositoryChange() {
         seenRepositoryVersion = ContactsRepository.version
         config.needUpdateRecents = true
-        // An open search keeps its filtered contact lists; only the recents re-run their query.
-        if (binding.mainMenu.isSearchOpen || isSearchOpen) {
-            getRecentsFragment()?.refreshItems(needUpdate = true)
-            refreshPendingAfterSearch = true
-        } else {
-            refreshFragments()
-        }
+        if (isFiltering()) refreshDuringSearch() else refreshFragments()
+    }
+
+    // A search with text in it. An open but empty one (the Contacts tab focuses it on open) filters nothing, so the lists
+    // must not wait for it to be closed or cleared.
+    private fun isFiltering(): Boolean =
+        (binding.mainMenu.isSearchOpen && binding.mainMenu.getCurrentQuery().isNotEmpty()) || (isSearchOpen && searchQuery.isNotEmpty())
+
+    // An open search keeps its filtered contact lists; only the recents reload (and re-run the query). The rest is
+    // applied once the search is closed or cleared.
+    private fun refreshDuringSearch() {
+        getRecentsFragment()?.refreshItems(needUpdate = true)
+        refreshPendingAfterSearch = true
     }
 
     // A change that arrived during a search is applied once the search closes.

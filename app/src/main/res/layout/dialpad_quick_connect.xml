@@ -103,7 +103,7 @@
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:layout_marginStart="@dimen/small_margin"
-            android:background="@drawable/bg_quick_connect_sim"
+            android:background="@drawable/bg_squircle_fill"
             android:contentDescription="@string/call"
             android:padding="12dp"
             android:src="@drawable/ic_phone_vector"

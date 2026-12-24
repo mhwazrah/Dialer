@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="oval">
-
-    <solid
-        android:color="@android:color/white"/>
-
-    <size
-        android:width="@dimen/incoming_call_button_size"
-        android:height="@dimen/incoming_call_button_size"/>
-</shape>
+<!-- White full squircle behind call-screen and Settings 1:1 buttons, tinted in code -->
+<drawable xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    class="com.mhw.phone.views.SquircleDrawable"
+    app:squircleColor="@android:color/white" />

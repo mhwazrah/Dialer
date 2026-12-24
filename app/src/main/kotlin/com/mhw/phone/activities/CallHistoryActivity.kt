@@ -439,10 +439,15 @@ class CallHistoryActivity : SimpleActivity() {
     }
 
     private fun setupCallHistoryListCount(count: Int) {
+        val showCount = count > 6
         binding.callHistoryListCount.apply {
-            beVisibleIf(count > 6)
+            beVisibleIf(showCount)
             text = String.format(getString(R.string.total_g), count.toString())
         }
+        // The total sits inside the card, under the last call: reserve room for it below the list
+        val pad = resources.getDimensionPixelSize(com.goodwy.commons.R.dimen.small_margin)
+        val countRoom = resources.getDimensionPixelSize(com.goodwy.commons.R.dimen.normal_icon_size)
+        binding.callHistoryList.updatePaddingRelative(bottom = if (showCount) pad + countRoom else pad)
     }
 
     private fun initContact() {

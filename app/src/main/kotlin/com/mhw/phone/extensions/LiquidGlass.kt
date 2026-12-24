@@ -1,6 +1,10 @@
 package com.mhw.phone.extensions
 
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.engine.DiskCacheStrategy
+import androidx.core.graphics.drawable.toDrawable
+import com.mhw.phone.views.SquircleCrop
+import com.mhw.phone.views.squirclePath
 import android.content.Context
 import android.content.ContextWrapper
 import android.graphics.Bitmap
@@ -68,14 +72,23 @@ fun View.applyGlassSurface(topCornerRadiusDp: Float = 28f) {
 }
 
 /**
- * Contact avatar in the brand look: a photo when there is one, otherwise the name's letter on a
- * circle in the theme's primary colour (commons draws a fixed grey when coloured contacts are off,
+ * Contact avatar in the brand look, a One UI squircle: a photo when there is one, otherwise the name's letter on a
+ * squircle in the theme's primary colour (commons draws a fixed grey when coloured contacts are off,
  * and its palettes are hardcoded). With coloured contacts on, the commons palette is kept.
  */
 fun ImageView.loadBrandedContactImage(photoUri: String, name: String) {
-    val helper = SimpleContactsHelper(context)
-    if (photoUri.isNotEmpty() || name.isEmpty()) {
-        helper.loadContactImage(photoUri, this, name)
+    if (photoUri.isEmpty() && name.isEmpty()) {
+        SimpleContactsHelper(context).loadContactImage(photoUri, this, name)
+        return
+    }
+    if (photoUri.isNotEmpty()) {
+        // Our own load: commons' loadContactImage circle-crops; a failed photo falls back to the letter
+        Glide.with(context)
+            .load(photoUri)
+            .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
+            .transform(SquircleCrop())
+            .error(context.brandedLetterAvatar(name).toDrawable(resources))
+            .into(this)
         return
     }
     // Drop any in-flight photo load so it cannot land on top of the letter (views are recycled)
@@ -83,15 +96,15 @@ fun ImageView.loadBrandedContactImage(photoUri: String, name: String) {
     setImageBitmap(context.brandedLetterAvatar(name))
 }
 
-/** Letter-avatar bitmap (e.g. for notifications), same rules as [loadBrandedContactImage]. */
-fun Context.contactLetterBitmap(name: String): Bitmap = brandedLetterAvatar(name)
+/** Letter-avatar bitmap (e.g. for notifications), same rules as [loadBrandedContactImage]; [round] for the widgets. */
+fun Context.contactLetterBitmap(name: String, round: Boolean = false): Bitmap = brandedLetterAvatar(name, round)
 
-private data class LetterAvatarKey(val letter: String, val color: Int, val size: Int)
+private data class LetterAvatarKey(val letter: String, val color: Int, val size: Int, val round: Boolean)
 
 // Avatars are tiny and shared by every list row; the cache lives as long as the process.
 private val letterAvatarCache = LruCache<LetterAvatarKey, Bitmap>(64)
 
-private fun Context.brandedLetterAvatar(name: String): Bitmap {
+private fun Context.brandedLetterAvatar(name: String, round: Boolean = false): Bitmap {
     val size = resources.getDimension(com.goodwy.commons.R.dimen.contact_photo_big_size).toInt()
     // Coloured contacts: the commons palette colour for this name (same pick as the rows), else the theme primary
     val primary = if (baseConfig.useColoredContacts) {
@@ -100,13 +113,17 @@ private fun Context.brandedLetterAvatar(name: String): Bitmap {
         getProperPrimaryColor()
     }
     val letter = name.getNameLetter()
-    val key = LetterAvatarKey(letter, primary, size)
+    val key = LetterAvatarKey(letter, primary, size, round)
     letterAvatarCache.get(key)?.let { return it }
 
     val bitmap = createBitmap(size, size)
     val canvas = Canvas(bitmap)
     val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = primary }
-    canvas.drawCircle(size / 2f, size / 2f, size / 2f, fill)
+    if (round) {
+        canvas.drawCircle(size / 2f, size / 2f, size / 2f, fill)
+    } else {
+        canvas.drawPath(Path().also { squirclePath(it, RectF(0f, 0f, size.toFloat(), size.toFloat()), -1f) }, fill)
+    }
     val text = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         // Navy letter on light primaries (e.g. the dark-theme light blue), white on dark ones.
         color = if (ColorUtils.calculateLuminance(primary) > 0.3) 0xFF001123.toInt() else android.graphics.Color.WHITE

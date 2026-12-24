@@ -67,8 +67,10 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/mainTopTabsContainer"/>
 
-        <com.mhw.phone.views.GlassPanel
+        <com.mhw.phone.views.SquircleGlass
             android:id="@+id/mainDialpadGlass"
+            android:addStatesFromChildren="true"
+            android:stateListAnimator="@animator/squircle_press"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/bigger_margin"
@@ -76,20 +78,22 @@
             app:layout_constraintBottom_toTopOf="@+id/mainTabsContainer"
             app:layout_constraintEnd_toEndOf="parent">
 
-            <com.goodwy.commons.views.MyFloatingActionButton
+            <!-- A squircle-filled image, not a FAB: the Material FAB keeps a round fill whatever its shape -->
+            <ImageView
                 android:id="@+id/main_dialpad_button"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="@drawable/bg_squircle_fill"
+                android:backgroundTint="@color/color_primary"
+                android:foreground="@drawable/ripple_squircle"
+                android:clickable="true"
+                android:focusable="true"
                 android:contentDescription="@string/dialpad"
-                android:elevation="0dp"
                 android:padding="@dimen/activity_margin"
-                android:src="@drawable/ic_dialpad_vector"
-                app:backgroundTint="@color/color_primary"
-                app:elevation="0dp"
-                app:rippleColor="@color/pressed_item_foreground"/>
-        </com.mhw.phone.views.GlassPanel>
+                android:src="@drawable/ic_dialpad_vector"/>
+        </com.mhw.phone.views.SquircleGlass>
 
-        <com.mhw.phone.views.GlassPanel
+        <com.mhw.phone.views.SquircleGlass
             android:id="@+id/mainCallGlass"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -102,18 +106,20 @@
             app:layout_constraintEnd_toEndOf="parent"
             tools:alpha="1">
 
-            <com.goodwy.commons.views.MyFloatingActionButton
+            <!-- A squircle-filled image, not a FAB: the Material FAB keeps a round fill whatever its shape -->
+            <ImageView
                 android:id="@+id/mainCallButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="@drawable/bg_squircle_fill"
+                android:backgroundTint="@color/color_primary"
+                android:foreground="@drawable/ripple_squircle"
+                android:clickable="true"
+                android:focusable="true"
                 android:contentDescription="@string/dialpad"
-                android:elevation="0dp"
                 android:padding="@dimen/activity_margin"
-                android:src="@drawable/ic_phone_vector"
-                app:backgroundTint="@color/color_primary"
-                app:elevation="0dp"
-                app:rippleColor="@color/pressed_item_foreground"/>
-        </com.mhw.phone.views.GlassPanel>
+                android:src="@drawable/ic_phone_vector"/>
+        </com.mhw.phone.views.SquircleGlass>
 
         <FrameLayout
             android:id="@+id/mainTabsContainer"

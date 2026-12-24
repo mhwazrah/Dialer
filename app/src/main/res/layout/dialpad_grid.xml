@@ -198,6 +198,7 @@
 
             <RelativeLayout
                 android:id="@+id/dialpad_1_holder"
+        android:stateListAnimator="@animator/squircle_press"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:contentDescription="@string/one"
@@ -208,7 +209,8 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:layout_margin="@dimen/dialpad_pill_key_margin"
+                    android:layout_marginHorizontal="@dimen/dialpad_pill_key_margin_horizontal"
+                    android:layout_marginVertical="@dimen/dialpad_pill_key_margin"
                     android:importantForAccessibility="no"
                 android:background="@drawable/bg_glass_key_pill"/>
 
@@ -255,6 +257,7 @@
 
             <RelativeLayout
                 android:id="@+id/dialpad_2_holder"
+        android:stateListAnimator="@animator/squircle_press"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:contentDescription="@string/two"
@@ -265,7 +268,8 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:layout_margin="@dimen/dialpad_pill_key_margin"
+                    android:layout_marginHorizontal="@dimen/dialpad_pill_key_margin_horizontal"
+                    android:layout_marginVertical="@dimen/dialpad_pill_key_margin"
                     android:importantForAccessibility="no"
                 android:background="@drawable/bg_glass_key_pill"/>
 
@@ -301,6 +305,7 @@
 
             <RelativeLayout
                 android:id="@+id/dialpad_3_holder"
+        android:stateListAnimator="@animator/squircle_press"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:contentDescription="@string/three"
@@ -311,7 +316,8 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:layout_margin="@dimen/dialpad_pill_key_margin"
+                    android:layout_marginHorizontal="@dimen/dialpad_pill_key_margin_horizontal"
+                    android:layout_marginVertical="@dimen/dialpad_pill_key_margin"
                     android:importantForAccessibility="no"
                 android:background="@drawable/bg_glass_key_pill"/>
 
@@ -347,6 +353,7 @@
 
             <RelativeLayout
                 android:id="@+id/dialpad_4_holder"
+        android:stateListAnimator="@animator/squircle_press"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:contentDescription="@string/four"
@@ -357,7 +364,8 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:layout_margin="@dimen/dialpad_pill_key_margin"
+                    android:layout_marginHorizontal="@dimen/dialpad_pill_key_margin_horizontal"
+                    android:layout_marginVertical="@dimen/dialpad_pill_key_margin"
                     android:importantForAccessibility="no"
                 android:background="@drawable/bg_glass_key_pill"/>
 
@@ -393,6 +401,7 @@
 
             <RelativeLayout
                 android:id="@+id/dialpad_5_holder"
+        android:stateListAnimator="@animator/squircle_press"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:contentDescription="@string/five"
@@ -404,7 +413,8 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:layout_margin="@dimen/dialpad_pill_key_margin"
+                    android:layout_marginHorizontal="@dimen/dialpad_pill_key_margin_horizontal"
+                    android:layout_marginVertical="@dimen/dialpad_pill_key_margin"
                     android:importantForAccessibility="no"
                 android:background="@drawable/bg_glass_key_pill"/>
 
@@ -440,6 +450,7 @@
 
             <RelativeLayout
                 android:id="@+id/dialpad_6_holder"
+        android:stateListAnimator="@animator/squircle_press"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:contentDescription="@string/six"
@@ -450,7 +461,8 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:layout_margin="@dimen/dialpad_pill_key_margin"
+                    android:layout_marginHorizontal="@dimen/dialpad_pill_key_margin_horizontal"
+                    android:layout_marginVertical="@dimen/dialpad_pill_key_margin"
                     android:importantForAccessibility="no"
                 android:background="@drawable/bg_glass_key_pill"/>
 
@@ -486,6 +498,7 @@
 
             <RelativeLayout
                 android:id="@+id/dialpad_7_holder"
+        android:stateListAnimator="@animator/squircle_press"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:contentDescription="@string/seven"
@@ -496,7 +509,8 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:layout_margin="@dimen/dialpad_pill_key_margin"
+                    android:layout_marginHorizontal="@dimen/dialpad_pill_key_margin_horizontal"
+                    android:layout_marginVertical="@dimen/dialpad_pill_key_margin"
                     android:importantForAccessibility="no"
                 android:background="@drawable/bg_glass_key_pill"/>
 
@@ -532,6 +546,7 @@
 
             <RelativeLayout
                 android:id="@+id/dialpad_8_holder"
+        android:stateListAnimator="@animator/squircle_press"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:contentDescription="@string/eight"
@@ -543,7 +558,8 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:layout_margin="@dimen/dialpad_pill_key_margin"
+                    android:layout_marginHorizontal="@dimen/dialpad_pill_key_margin_horizontal"
+                    android:layout_marginVertical="@dimen/dialpad_pill_key_margin"
                     android:importantForAccessibility="no"
                 android:background="@drawable/bg_glass_key_pill"/>
 
@@ -579,6 +595,7 @@
 
             <RelativeLayout
                 android:id="@+id/dialpad_9_holder"
+        android:stateListAnimator="@animator/squircle_press"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:contentDescription="@string/nine"
@@ -589,7 +606,8 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:layout_margin="@dimen/dialpad_pill_key_margin"
+                    android:layout_marginHorizontal="@dimen/dialpad_pill_key_margin_horizontal"
+                    android:layout_marginVertical="@dimen/dialpad_pill_key_margin"
                     android:importantForAccessibility="no"
                 android:background="@drawable/bg_glass_key_pill"/>
 
@@ -625,6 +643,7 @@
 
             <RelativeLayout
                 android:id="@+id/dialpadAsteriskHolder"
+        android:stateListAnimator="@animator/squircle_press"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:contentDescription="@string/asterisk"
@@ -635,7 +654,8 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:layout_margin="@dimen/dialpad_pill_key_margin"
+                    android:layout_marginHorizontal="@dimen/dialpad_pill_key_margin_horizontal"
+                    android:layout_marginVertical="@dimen/dialpad_pill_key_margin"
                     android:importantForAccessibility="no"
                 android:background="@drawable/bg_glass_key_pill"/>
 
@@ -651,6 +671,7 @@
 
             <RelativeLayout
                 android:id="@+id/dialpad_0_holder"
+        android:stateListAnimator="@animator/squircle_press"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:contentDescription="@string/zero"
@@ -662,7 +683,8 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:layout_margin="@dimen/dialpad_pill_key_margin"
+                    android:layout_marginHorizontal="@dimen/dialpad_pill_key_margin_horizontal"
+                    android:layout_marginVertical="@dimen/dialpad_pill_key_margin"
                     android:importantForAccessibility="no"
                 android:background="@drawable/bg_glass_key_pill"/>
 
@@ -698,6 +720,7 @@
 
             <RelativeLayout
                 android:id="@+id/dialpadHashtagHolder"
+        android:stateListAnimator="@animator/squircle_press"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:contentDescription="@string/hashtag"
@@ -708,7 +731,8 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:layout_margin="@dimen/dialpad_pill_key_margin"
+                    android:layout_marginHorizontal="@dimen/dialpad_pill_key_margin_horizontal"
+                    android:layout_marginVertical="@dimen/dialpad_pill_key_margin"
                     android:importantForAccessibility="no"
                 android:background="@drawable/bg_glass_key_pill"/>
 
@@ -723,11 +747,12 @@
 
             <ImageView
                 android:id="@+id/dialpadCallTwoButton"
+                android:stateListAnimator="@animator/squircle_press"
                 android:layout_width="@dimen/dialpad_button_size_small"
                 android:layout_height="@dimen/dialpad_button_size_small"
-                android:background="@drawable/circle_background_accent"
+                android:background="@drawable/bg_squircle_fill"
                 android:contentDescription="@string/call_from_sim_2"
-                android:foreground="@drawable/button_round_pressed"
+                android:foreground="@drawable/ripple_squircle"
                 android:padding="@dimen/normal_margin"
                 app:layout_constraintBottom_toBottomOf="@+id/divider_horizontal_five"
                 app:layout_constraintEnd_toStartOf="@+id/divider_vertical_one"
@@ -737,9 +762,10 @@
 
             <ImageView
                 android:id="@+id/dialpadCallButton"
+                android:stateListAnimator="@animator/squircle_press"
                 android:layout_width="@dimen/dialpad_phone_button_size"
                 android:layout_height="@dimen/dialpad_phone_button_size"
-                android:background="@drawable/circle_background_accent"
+                android:background="@drawable/bg_squircle_fill"
                 android:contentDescription="@string/call_from_sim_1"
                 android:foreground="@drawable/fg_glass_call_button"
                 android:elevation="@dimen/one_dp"

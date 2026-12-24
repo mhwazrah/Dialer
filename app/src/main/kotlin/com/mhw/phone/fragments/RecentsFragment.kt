@@ -38,6 +38,7 @@ import com.goodwy.commons.helpers.ensureBackgroundThread
 import com.goodwy.commons.models.contacts.Contact
 import com.mhw.phone.BuildConfig
 import com.mhw.phone.R
+import com.mhw.phone.views.applySquircle
 import com.mhw.phone.activities.CallHistoryActivity
 import com.mhw.phone.activities.SimpleActivity
 import com.mhw.phone.adapters.RecentCallsAdapter
@@ -80,6 +81,8 @@ class RecentsFragment(
     private var recentsAdapter: RecentCallsAdapter? = null
 
     private var searchQuery: String? = null
+    // Bumped by every list post: a search result computed from an older list must not land over a newer one
+    private var listSeq = 0
     private var recentsHelper = RecentsHelper(context)
 
     // Drops results of a refresh that was overtaken by a newer one.
@@ -130,6 +133,7 @@ class RecentsFragment(
 
     private fun setupFilterButtons() {
         val typeface = FontHelper.getTypeface(context)
+        filterButtons().forEach { (chip, _) -> chip.applySquircle() }
         // SIM chips only with two SIMs, named like the SIMs; a saved SIM filter whose SIM is gone falls back to All
         val sims = context.getAvailableSIMCardLabels()
         val simChips = listOf(binding.recentsFilters.sim1Calls, binding.recentsFilters.sim2Calls)
@@ -276,6 +280,7 @@ class RecentsFragment(
 
     override fun onSearchClosed() {
         searchQuery = null
+        listSeq++ // the full list below replaces any search result still computing
         showOrHidePlaceholder(allRecentCalls.isEmpty())
         recentsAdapter?.updateItems(allRecentCalls)
     }
@@ -292,8 +297,10 @@ class RecentsFragment(
 
     @Suppress("UNCHECKED_CAST")
     private fun updateSearchResult() {
+        val seq = ++listSeq
+        val text = searchQuery ?: return
         ensureBackgroundThread {
-            val fixedText = searchQuery!!.toSearchQuery()
+            val fixedText = text.toSearchQuery()
             val query = fixedText.foldArabic()
             val recentCalls = allRecentCalls
                 .filterIsInstance<RecentCall>()
@@ -312,6 +319,7 @@ class RecentsFragment(
 
             prepareCallLog(recentCalls) {
                 activity?.runOnUiThread {
+                    if (seq != listSeq) return@runOnUiThread
                     showOrHidePlaceholder(recentCalls.isEmpty())
                     recentsAdapter?.updateItems(it, fixedText)
                 }
@@ -343,6 +351,7 @@ class RecentsFragment(
     }
 
     private fun gotRecents(recents: List<CallLogItem>) {
+        listSeq++ // a full list: any search result still computing is older
 //        binding.progressIndicator.hide()
         if (recents.isEmpty()) {
             binding.apply {

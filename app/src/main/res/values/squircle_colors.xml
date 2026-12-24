@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One UI squircle buttons in the brand colours (night: values-night/squircle_colors.xml) -->
+<resources>
+    <color name="squircle_primary">#FF001E3C</color>
+    <!-- 12% of the primary -->
+    <color name="squircle_tonal">#1F001E3C</color>
+    <color name="squircle_primary_ripple">#33001E3C</color>
+</resources>

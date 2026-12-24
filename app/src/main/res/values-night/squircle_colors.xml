@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="squircle_primary">#FF7FB2E5</color>
+    <color name="squircle_tonal">#1F7FB2E5</color>
+    <color name="squircle_primary_ripple">#337FB2E5</color>
+</resources>

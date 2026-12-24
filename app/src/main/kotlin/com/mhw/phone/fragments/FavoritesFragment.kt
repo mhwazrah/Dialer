@@ -17,6 +17,7 @@ import com.mhw.phone.adapters.ContactsAdapter
 import com.mhw.phone.databinding.FragmentFavoritesBinding
 import com.mhw.phone.databinding.FragmentLettersLayoutBinding
 import com.mhw.phone.extensions.config
+import com.mhw.phone.extensions.getAvailableSIMCardLabels
 import com.mhw.phone.extensions.listedContacts
 import com.mhw.phone.extensions.launchSendWhatsAppIntent
 import com.mhw.phone.extensions.setupWithContacts
@@ -131,7 +132,6 @@ class FavoritesFragment(context: Context, attributeSet: AttributeSet) : MyViewPa
                 contacts = allContacts,
                 recyclerView = binding.fragmentList,
                 refreshItemsListener = this,
-                showIcon = context.config.onFavoriteClick != SWIPE_ACTION_OPEN,
                 viewType = viewType,
                 showDeleteButton = false,
                 enableDrag = true,
@@ -142,6 +142,9 @@ class FavoritesFragment(context: Context, attributeSet: AttributeSet) : MyViewPa
                 profileIconClick = {
                     activity?.startContactDetailsIntent(it as Contact)
                 }).apply {
+                // The dialpad matches' SIM-picker card in place of the info icon: two SIMs, numbers shown (the SIM is saved per number)
+                pickerSims = context.getAvailableSIMCardLabels().sortedBy { it.id }
+                    .takeIf { it.size > 1 && context.baseConfig.showPhoneNumbers }.orEmpty() // one SIM: swipes unchanged
                 binding.fragmentList.adapter = this
 
                 onDragEndListener = {

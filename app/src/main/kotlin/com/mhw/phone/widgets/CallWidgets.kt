@@ -139,7 +139,7 @@ private class CallWidgetFactory(private val context: Context, private val kind: 
 
     // Photos are decoded once per refresh and per number, at notification-avatar size
     private fun photo(entry: WidgetEntry): Bitmap? = photos.getOrPut(entry.photoUri + entry.name) {
-        context.getNotificationBitmap(entry.photoUri) ?: context.contactLetterBitmap(entry.name)
+        context.getNotificationBitmap(entry.photoUri) ?: context.contactLetterBitmap(entry.name, round = true)
     }
 }
 

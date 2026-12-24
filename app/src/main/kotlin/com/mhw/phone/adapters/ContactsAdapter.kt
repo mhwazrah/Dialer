@@ -70,7 +70,6 @@ class ContactsAdapter(
     private val showDeleteButton: Boolean = true,
     private val enableDrag: Boolean = false,
     private val allowLongClick: Boolean = true,
-    private val showIcon: Boolean = true,
     private val showNumber: Boolean = false,
     itemClick: (Any) -> Unit,
     val profileIconClick: ((Any) -> Unit)? = null
@@ -534,14 +533,9 @@ class ContactsAdapter(
                     ignoreCharsBetweenDigits = true
                 )
             }
-            itemContactInfo?.applyColorFilter(accentColor)
             val rowSim = bindSimPicker(this, rowNumber, holder)
-            itemContactInfoHolder?.apply {
-                beVisibleIf(showIcon && selectedKeys.isEmpty() && simPicker?.root?.visibility != View.VISIBLE)
-                setOnClickListener {
-                    viewContactInfo(contact)
-                }
-            }
+            // No info icon: two SIMs show the SIM picker in its place, one SIM shows nothing (the avatar opens the contact)
+            itemContactInfoHolder?.beGone()
 
             if (enableDrag && textToHighlight.isEmpty()) {
                 dragHandleIcon.apply {
@@ -862,10 +856,6 @@ class ContactsAdapter(
 
         override fun getRoot(): View = binding.root
     }
-    private fun viewContactInfo(contact: Contact) {
-        activity.startContactDetailsIntent(contact)
-    }
-
     private fun swipeActionImageResource(swipeAction: Int): Int {
         return when (swipeAction) {
             SWIPE_ACTION_DELETE -> com.goodwy.commons.R.drawable.ic_delete_outline
@@ -916,7 +906,8 @@ class ContactsAdapter(
 
     /**
      * Dialpad matches act on the number the row shows (the one that matched the typed digits, and the one its SIM
-     * picker saved a SIM for), not on the contact's primary number. Null elsewhere: the contact's usual number choice.
+     * picker saved a SIM for), not on the contact's primary number; so do Contacts and Favorites rows with the picker
+     * (two SIMs). Null without a picker: the contact's usual number choice.
      */
     private fun swipeNumber(rowNumber: String): String? = rowNumber.takeIf { showSimPicker && it.isNotEmpty() }
 

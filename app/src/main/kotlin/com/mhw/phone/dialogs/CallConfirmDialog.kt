@@ -17,6 +17,7 @@ import com.goodwy.commons.extensions.setupDialogStuff
 import com.mhw.phone.R
 import com.goodwy.commons.activities.BaseSimpleActivity
 import com.mhw.phone.databinding.DialogCallConfirmBinding
+import com.mhw.phone.views.applySquircle
 import com.mhw.phone.extensions.areMultipleSIMsAvailable
 import com.mhw.phone.extensions.config
 import com.mhw.phone.extensions.getAvailableSIMCardLabels
@@ -67,6 +68,7 @@ class CallConfirmDialog(
             }
             callConfirmCancel.setTextColor(activity.getProperTextColor())
             callConfirmCancel.setOnClickListener { dialog?.dismiss() }
+            callConfirmCall.applySquircle(activity.resources.getDimension(R.dimen.squircle_button_radius))
             callConfirmCall.setOnClickListener {
                 confirmed = true
                 dialog?.dismiss()

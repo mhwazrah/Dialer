@@ -946,7 +946,7 @@ class RecentCallsAdapter(
                 beVisibleIf(showOverflowMenu)
                 if (showCallIcon) {
                     setImageResource(R.drawable.ic_phone_vector)
-                    setBackgroundResource(R.drawable.circle_background)
+                    setBackgroundResource(R.drawable.bg_squircle_fill)
                     if (activity.isDynamicTheme() && !activity.isSystemInDarkMode()) {
                         background.setTint(backgroundColor)
                     } else background.setTint(surfaceColor)

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tonal squircle button: 12% primary fill, primary label (DialogConfirmButton) -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:color="@color/squircle_primary_ripple">
+    <item>
+        <drawable class="com.mhw.phone.views.SquircleDrawable"
+            app:squircleRadius="@dimen/squircle_button_radius"
+            app:squircleColor="@color/squircle_tonal"
+            app:squircleFocusColor="@color/squircle_primary" />
+    </item>
+</ripple>

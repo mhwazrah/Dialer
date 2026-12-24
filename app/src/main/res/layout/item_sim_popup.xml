@@ -21,7 +21,7 @@
             android:id="@+id/simPopupIcon"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@drawable/circle_background"
+            android:background="@drawable/bg_squircle_fill"
             android:contentDescription="@null"
             android:paddingStart="7dp"
             android:paddingTop="8dp"

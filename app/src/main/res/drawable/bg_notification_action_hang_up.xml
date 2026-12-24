@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
-    <solid android:color="@color/red_call" />
-</shape>
+<!-- Call notification action, a One UI squircle (n = 4). A fixed vector, since notifications (RemoteViews) take no
+     custom drawables: only for these 1:1 buttons, as stretching would distort it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <path
+        android:fillColor="@color/red_call"
+        android:pathData="M100.0,50.0L99.8,68.1L99.1,75.4L98.1,80.9L96.5,85.4L94.5,89.0L92.0,92.0L89.0,94.5L85.4,96.5L80.9,98.1L75.4,99.1L68.1,99.8L50.0,100.0L31.9,99.8L24.6,99.1L19.1,98.1L14.6,96.5L11.0,94.5L8.0,92.0L5.5,89.0L3.5,85.4L1.9,80.9L0.9,75.4L0.2,68.1L0.0,50.0L0.2,31.9L0.9,24.6L1.9,19.1L3.5,14.6L5.5,11.0L8.0,8.0L11.0,5.5L14.6,3.5L19.1,1.9L24.6,0.9L31.9,0.2L50.0,0.0L68.1,0.2L75.4,0.9L80.9,1.9L85.4,3.5L89.0,5.5L92.0,8.0L94.5,11.0L96.5,14.6L98.1,19.1L99.1,24.6L99.8,31.9Z" />
+</vector>

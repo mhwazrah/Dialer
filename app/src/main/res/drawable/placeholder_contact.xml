@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shadows the commons placeholder_contact: a One UI squircle in place of its oval (same layer ids, so code that recolours the
+     background layer keeps working) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/placeholder_contact_background">
+        <drawable class="com.mhw.phone.views.SquircleDrawable"
+            app:squircleStartColor="#FFA4A8B5"
+            app:squircleCenterColor="#FF959AA4"
+            app:squircleEndColor="#FF878B94" />
+    </item>
+    <item
+        android:drawable="@drawable/ic_person"
+        android:height="@dimen/contact_photo_big_size"
+        android:width="@dimen/contact_photo_big_size" />
+</layer-list>

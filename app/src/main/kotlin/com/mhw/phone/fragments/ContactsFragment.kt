@@ -22,6 +22,7 @@ import com.mhw.phone.databinding.FragmentLettersLayoutBinding
 import com.mhw.phone.databinding.ItemFavoriteStripBinding
 import com.mhw.phone.extensions.isLiquidLightTheme
 import com.mhw.phone.extensions.config
+import com.mhw.phone.extensions.getAvailableSIMCardLabels
 import com.mhw.phone.extensions.listedContacts
 import com.mhw.phone.extensions.launchCreateNewContactIntent
 import com.mhw.phone.extensions.launchSendWhatsAppIntent
@@ -170,7 +171,6 @@ class ContactsFragment(context: Context, attributeSet: AttributeSet) : MyViewPag
                     contacts = contacts,
                     recyclerView = binding.fragmentList,
                     refreshItemsListener = this,
-                    showIcon = context.config.onContactClick != SWIPE_ACTION_OPEN,
                     showNumber = context.baseConfig.showPhoneNumbers,
                     itemClick = {
                         itemClickAction(context.config.onContactClick, it as Contact)
@@ -179,6 +179,9 @@ class ContactsFragment(context: Context, attributeSet: AttributeSet) : MyViewPag
                         activity?.startContactDetailsIntent(it as Contact)
                     }
                 ).apply {
+                    // The dialpad matches' SIM-picker card in place of the info icon: two SIMs, numbers shown (the SIM is saved per number)
+                    pickerSims = context.getAvailableSIMCardLabels().sortedBy { it.id }
+                    .takeIf { it.size > 1 && context.baseConfig.showPhoneNumbers }.orEmpty() // one SIM: swipes unchanged
                     binding.fragmentList.adapter = this
                 }
 

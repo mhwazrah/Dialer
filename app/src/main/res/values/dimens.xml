@@ -61,6 +61,8 @@
     <dimen name="dialpad_pill_text_size">28sp</dimen>
     <dimen name="dialpad_pill_grid_height">440dp</dimen>
     <dimen name="dialpad_pill_key_margin">3dp</dimen>
+    <!-- Narrower keys; the whole grid cell stays the tap target -->
+    <dimen name="dialpad_pill_key_margin_horizontal">14dp</dimen>
     <dimen name="dialpad_letters_top_margin">-6dp</dimen>
     <dimen name="dialpad_letter_rows_shift">2dp</dimen>
     <dimen name="dialpad_number_underline_lift">6dp</dimen>
@@ -77,4 +79,6 @@
     <dimen name="glass_bar_radius">28dp</dimen>
     <dimen name="call_sim_dropdown_width">32dp</dimen>
     <dimen name="favorites_arrow_size">24dp</dimen>
+    <!-- Corner of wide squircle buttons (text buttons, wide dialpad keys); 1:1 buttons use the full squircle -->
+    <dimen name="squircle_button_radius">22dp</dimen>
 </resources>

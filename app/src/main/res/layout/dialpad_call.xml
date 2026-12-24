@@ -13,10 +13,11 @@
 
     <RelativeLayout
         android:id="@+id/dialpad_1_holder"
+        android:stateListAnimator="@animator/squircle_press"
         android:layout_width="@dimen/call_button_size"
         android:layout_height="@dimen/call_button_size"
         android:layout_marginEnd="@dimen/margin_button_horizontal"
-        android:background="?attr/selectableItemBackgroundBorderless"
+        android:background="@drawable/ripple_squircle"
         android:foreground="@drawable/pulsing_background"
         android:contentDescription="@string/one"
         app:layout_constraintVertical_bias="0.05"
@@ -62,10 +63,11 @@
 
     <RelativeLayout
         android:id="@+id/dialpad_2_holder"
+        android:stateListAnimator="@animator/squircle_press"
         android:layout_width="@dimen/call_button_size"
         android:layout_height="@dimen/call_button_size"
         android:layout_marginBottom="@dimen/medium_margin"
-        android:background="?attr/selectableItemBackgroundBorderless"
+        android:background="@drawable/ripple_squircle"
         android:foreground="@drawable/pulsing_background"
         android:contentDescription="@string/two"
         app:layout_constraintHorizontal_bias="0.5"
@@ -111,10 +113,11 @@
 
     <RelativeLayout
         android:id="@+id/dialpad_3_holder"
+        android:stateListAnimator="@animator/squircle_press"
         android:layout_width="@dimen/call_button_size"
         android:layout_height="@dimen/call_button_size"
         android:layout_marginStart="@dimen/margin_button_horizontal"
-        android:background="?attr/selectableItemBackgroundBorderless"
+        android:background="@drawable/ripple_squircle"
         android:foreground="@drawable/pulsing_background"
         android:contentDescription="@string/three"
         app:layout_constraintVertical_bias="0.05"
@@ -159,10 +162,11 @@
 
     <RelativeLayout
         android:id="@+id/dialpad_4_holder"
+        android:stateListAnimator="@animator/squircle_press"
         android:layout_width="@dimen/call_button_size"
         android:layout_height="@dimen/call_button_size"
         android:layout_marginEnd="@dimen/margin_button_horizontal"
-        android:background="?attr/selectableItemBackgroundBorderless"
+        android:background="@drawable/ripple_squircle"
         android:foreground="@drawable/pulsing_background"
         android:contentDescription="@string/four"
         app:layout_constraintVertical_bias="0.35"
@@ -207,9 +211,10 @@
 
     <RelativeLayout
         android:id="@+id/dialpad_5_holder"
+        android:stateListAnimator="@animator/squircle_press"
         android:layout_width="@dimen/call_button_size"
         android:layout_height="@dimen/call_button_size"
-        android:background="?attr/selectableItemBackgroundBorderless"
+        android:background="@drawable/ripple_squircle"
         android:foreground="@drawable/pulsing_background"
         android:contentDescription="@string/five"
         app:layout_constraintHorizontal_bias="0.5"
@@ -255,10 +260,11 @@
 
     <RelativeLayout
         android:id="@+id/dialpad_6_holder"
+        android:stateListAnimator="@animator/squircle_press"
         android:layout_width="@dimen/call_button_size"
         android:layout_height="@dimen/call_button_size"
         android:layout_marginStart="@dimen/margin_button_horizontal"
-        android:background="?attr/selectableItemBackgroundBorderless"
+        android:background="@drawable/ripple_squircle"
         android:foreground="@drawable/pulsing_background"
         android:contentDescription="@string/six"
         app:layout_constraintVertical_bias="0.35"
@@ -303,10 +309,11 @@
 
     <RelativeLayout
         android:id="@+id/dialpad_7_holder"
+        android:stateListAnimator="@animator/squircle_press"
         android:layout_width="@dimen/call_button_size"
         android:layout_height="@dimen/call_button_size"
         android:layout_marginEnd="@dimen/margin_button_horizontal"
-        android:background="?attr/selectableItemBackgroundBorderless"
+        android:background="@drawable/ripple_squircle"
         android:foreground="@drawable/pulsing_background"
         android:contentDescription="@string/seven"
         app:layout_constraintVertical_bias="0.65"
@@ -351,9 +358,10 @@
 
     <RelativeLayout
         android:id="@+id/dialpad_8_holder"
+        android:stateListAnimator="@animator/squircle_press"
         android:layout_width="@dimen/call_button_size"
         android:layout_height="@dimen/call_button_size"
-        android:background="?attr/selectableItemBackgroundBorderless"
+        android:background="@drawable/ripple_squircle"
         android:foreground="@drawable/pulsing_background"
         android:contentDescription="@string/eight"
         app:layout_constraintHorizontal_bias="0.5"
@@ -399,10 +407,11 @@
 
     <RelativeLayout
         android:id="@+id/dialpad_9_holder"
+        android:stateListAnimator="@animator/squircle_press"
         android:layout_width="@dimen/call_button_size"
         android:layout_height="@dimen/call_button_size"
         android:layout_marginStart="@dimen/margin_button_horizontal"
-        android:background="?attr/selectableItemBackgroundBorderless"
+        android:background="@drawable/ripple_squircle"
         android:foreground="@drawable/pulsing_background"
         android:contentDescription="@string/nine"
         app:layout_constraintVertical_bias="0.65"
@@ -447,10 +456,11 @@
 
     <RelativeLayout
         android:id="@+id/dialpad_asterisk_holder"
+        android:stateListAnimator="@animator/squircle_press"
         android:layout_width="@dimen/call_button_size"
         android:layout_height="@dimen/call_button_size"
         android:layout_marginEnd="@dimen/margin_button_horizontal"
-        android:background="?attr/selectableItemBackgroundBorderless"
+        android:background="@drawable/ripple_squircle"
         android:foreground="@drawable/pulsing_background"
         android:contentDescription="@string/asterisk"
         app:layout_constraintVertical_bias="0.95"
@@ -475,9 +485,10 @@
 
     <RelativeLayout
         android:id="@+id/dialpad_0_holder"
+        android:stateListAnimator="@animator/squircle_press"
         android:layout_width="@dimen/call_button_size"
         android:layout_height="@dimen/call_button_size"
-        android:background="?attr/selectableItemBackgroundBorderless"
+        android:background="@drawable/ripple_squircle"
         android:foreground="@drawable/pulsing_background"
         android:contentDescription="@string/zero"
         app:layout_constraintHorizontal_bias="0.5"
@@ -516,10 +527,11 @@
 
     <RelativeLayout
         android:id="@+id/dialpad_hashtag_holder"
+        android:stateListAnimator="@animator/squircle_press"
         android:layout_width="@dimen/call_button_size"
         android:layout_height="@dimen/call_button_size"
         android:layout_marginStart="@dimen/margin_button_horizontal"
-        android:background="?attr/selectableItemBackgroundBorderless"
+        android:background="@drawable/ripple_squircle"
         android:foreground="@drawable/pulsing_background"
         android:contentDescription="@string/hashtag"
         app:layout_constraintVertical_bias="0.95"

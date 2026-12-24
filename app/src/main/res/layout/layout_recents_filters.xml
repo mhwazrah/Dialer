@@ -24,8 +24,7 @@
         android:paddingVertical="0dp"
         android:text="@string/all_g"
         android:includeFontPadding="false"
-        style="@style/Widget.Material3.Button.OutlinedButton"
-        app:cornerRadius="12dp" />
+        style="@style/SquircleChip" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/missed_calls"
@@ -35,8 +34,7 @@
         android:paddingVertical="0dp"
         android:text="@string/missed"
         android:includeFontPadding="false"
-        style="@style/Widget.Material3.Button.OutlinedButton"
-        app:cornerRadius="12dp" />
+        style="@style/SquircleChip" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/incoming_calls"
@@ -46,8 +44,7 @@
         android:paddingVertical="0dp"
         android:text="@string/incoming"
         android:includeFontPadding="false"
-        style="@style/Widget.Material3.Button.OutlinedButton"
-        app:cornerRadius="12dp" />
+        style="@style/SquircleChip" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/outgoing_calls"
@@ -57,8 +54,7 @@
         android:paddingVertical="0dp"
         android:text="@string/outgoing"
         android:includeFontPadding="false"
-        style="@style/Widget.Material3.Button.OutlinedButton"
-        app:cornerRadius="12dp" />
+        style="@style/SquircleChip" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/rejected_calls"
@@ -68,8 +64,7 @@
         android:paddingVertical="0dp"
         android:text="@string/rejected"
         android:includeFontPadding="false"
-        style="@style/Widget.Material3.Button.OutlinedButton"
-        app:cornerRadius="12dp" />
+        style="@style/SquircleChip" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/blocked_calls"
@@ -79,8 +74,7 @@
         android:paddingVertical="0dp"
         android:text="@string/blocked_calls_filter"
         android:includeFontPadding="false"
-        style="@style/Widget.Material3.Button.OutlinedButton"
-        app:cornerRadius="12dp" />
+        style="@style/SquircleChip" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/contact_calls"
@@ -90,8 +84,7 @@
         android:paddingVertical="0dp"
         android:text="@string/contacts_tab"
         android:includeFontPadding="false"
-        style="@style/Widget.Material3.Button.OutlinedButton"
-        app:cornerRadius="12dp" />
+        style="@style/SquircleChip" />
 
     <!-- Shown with the SIM names only when two SIMs are active -->
     <com.google.android.material.button.MaterialButton
@@ -102,8 +95,7 @@
         android:paddingVertical="0dp"
         android:visibility="gone"
         android:includeFontPadding="false"
-        style="@style/Widget.Material3.Button.OutlinedButton"
-        app:cornerRadius="12dp" />
+        style="@style/SquircleChip" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/sim2_calls"
@@ -113,6 +105,5 @@
         android:paddingVertical="0dp"
         android:visibility="gone"
         android:includeFontPadding="false"
-        style="@style/Widget.Material3.Button.OutlinedButton"
-        app:cornerRadius="12dp" />
+        style="@style/SquircleChip" />
 </androidx.constraintlayout.widget.ConstraintLayout>

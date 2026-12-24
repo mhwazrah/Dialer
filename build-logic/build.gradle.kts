@@ -6,7 +6,7 @@ plugins {
 dependencies {
     // compileOnly: at runtime the plugin sees the AGP (and its ASM) the build already applies
     compileOnly("com.android.tools.build:gradle-api:${libs.versions.gradlePlugins.agp.get()}")
-    compileOnly("org.ow2.asm:asm:9.9")
+    compileOnly("org.ow2.asm:asm:9.11.1")
 }
 
 gradlePlugin {

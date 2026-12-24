@@ -2,4 +2,18 @@
 <resources>
     <!-- GlassPanel: square top corners, for a full-width panel under the status bar -->
     <attr name="squareTopCorners" format="boolean" />
+    <!-- SquircleDrawable (views/SquircleDrawable.kt): a One UI squircle for XML backgrounds -->
+    <declare-styleable name="SquircleDrawable">
+        <!-- Corner size; leave out for the full 1:1 squircle (corners of half the short side) -->
+        <attr name="squircleRadius" format="dimension" />
+        <attr name="squircleColor" format="color|reference" />
+        <attr name="squircleStrokeColor" format="color|reference" />
+        <attr name="squircleStrokeWidth" format="dimension" />
+        <attr name="squircleFocusColor" format="color|reference" />
+        <!-- A top-to-bottom gradient in place of the fill (the glass sheen) -->
+        <attr name="squircleStartColor" format="color|reference" />
+        <attr name="squircleCenterColor" format="color|reference" />
+        <attr name="squircleEndColor" format="color|reference" />
+        <attr name="squircleCenterY" format="float" />
+    </declare-styleable>
 </resources>

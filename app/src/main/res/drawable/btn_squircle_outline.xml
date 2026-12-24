@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Outline squircle button: transparent, a 1.5dp primary stroke on the squircle contour (DialogCancelButton) -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:color="@color/squircle_primary_ripple">
+    <item android:id="@android:id/mask">
+        <drawable class="com.mhw.phone.views.SquircleDrawable"
+            app:squircleRadius="@dimen/squircle_button_radius"
+            app:squircleColor="@android:color/white" />
+    </item>
+    <item>
+        <drawable class="com.mhw.phone.views.SquircleDrawable"
+            app:squircleRadius="@dimen/squircle_button_radius"
+            app:squircleStrokeColor="@color/squircle_primary"
+            app:squircleStrokeWidth="1.5dp"
+            app:squircleFocusColor="@color/squircle_primary" />
+    </item>
+</ripple>

@@ -53,3 +53,6 @@
 
 # Inflated by class name from res/drawable/dialog_bg.xml (the dialog background), never referenced from code
 -keep class com.mhw.phone.views.GlassDialogDrawable { <init>(); }
+
+# Inflated by class name from the squircle button drawables (res/drawable/*squircle*.xml), never constructed in code
+-keep class com.mhw.phone.views.SquircleDrawable { <init>(); }

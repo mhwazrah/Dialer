@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A white full squircle for 1:1 buttons coloured in code (call button, SIM chips): tint or colour-filter it -->
+<drawable xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    class="com.mhw.phone.views.SquircleDrawable"
+    app:squircleColor="@android:color/white" />

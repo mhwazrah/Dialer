@@ -1,15 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/ripple_foreground">
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:color="@color/ripple_foreground">
     <item android:id="@+id/accept_call_background_holder">
-        <shape
-            android:shape="oval">
-
-            <solid
-                android:color="@android:color/white"/>
-
-            <size
-                android:width="@dimen/call_button_size"
-                android:height="@dimen/call_button_size"/>
-        </shape>
+        <drawable class="com.mhw.phone.views.SquircleDrawable"
+            app:squircleColor="@android:color/white" />
     </item>
 </ripple>

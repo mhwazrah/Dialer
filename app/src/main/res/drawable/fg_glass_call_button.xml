@@ -1,22 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Glass sheen + rim drawn over the green call fill (kept as foreground so the fill's colour filter stays untouched). -->
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+<!-- Glass sheen, rim and press ripple drawn over the call button's squircle fill (a foreground, so the fill's colour
+     filter stays untouched) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
     <item>
-        <shape android:shape="oval">
-            <gradient
-                android:angle="270"
-                android:centerY="0.45"
-                android:startColor="#4DFFFFFF"
-                android:centerColor="#00FFFFFF"
-                android:endColor="#00FFFFFF" />
-        </shape>
+        <drawable class="com.mhw.phone.views.SquircleDrawable"
+            app:squircleStartColor="#4DFFFFFF"
+            app:squircleCenterColor="#00FFFFFF"
+            app:squircleEndColor="#00FFFFFF"
+            app:squircleCenterY="0.45"
+            app:squircleStrokeColor="#8CFFFFFF"
+            app:squircleStrokeWidth="1.5dp" />
     </item>
     <item>
-        <shape android:shape="oval">
-            <stroke
-                android:width="1.5dp"
-                android:color="#8CFFFFFF" />
-        </shape>
+        <ripple android:color="@color/ripple_foreground">
+            <item android:id="@android:id/mask">
+                <drawable class="com.mhw.phone.views.SquircleDrawable"
+                    app:squircleColor="@android:color/white" />
+            </item>
+        </ripple>
     </item>
-    <item android:drawable="@drawable/button_round_pressed" />
 </layer-list>

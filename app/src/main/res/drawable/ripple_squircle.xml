@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Press ripple masked to the full squircle, for 1:1 buttons whose own fill is drawn elsewhere -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:color="@color/ripple_foreground">
+    <item android:id="@android:id/mask">
+        <drawable class="com.mhw.phone.views.SquircleDrawable"
+            app:squircleColor="@android:color/white" />
+    </item>
+</ripple>

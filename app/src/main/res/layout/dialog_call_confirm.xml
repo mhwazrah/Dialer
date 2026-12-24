@@ -70,7 +70,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
-        android:background="@drawable/btn_dialog_tonal"
+        android:background="@drawable/btn_squircle_tonal"
         android:ellipsize="end"
         android:gravity="center"
         android:maxLines="1"
@@ -94,12 +94,13 @@
             android:layout_height="52dp"
             android:layout_marginEnd="6dp"
             android:layout_weight="1"
-            android:background="@drawable/btn_dialog_outline"
+            android:background="@drawable/btn_squircle_outline"
             android:lines="1"
-            android:stateListAnimator="@null"
+            android:stateListAnimator="@animator/squircle_press"
             android:text="@string/cancel"
             android:textAllCaps="false"
-            android:textSize="16sp" />
+            android:textAppearance="@style/SquircleButtonText"
+            android:textColor="@color/squircle_primary" />
 
         <!-- Filled green, wider, with the phone icon: the one action that stands out -->
         <com.google.android.material.button.MaterialButton
@@ -114,10 +115,10 @@
             android:text="@string/call"
             android:textAllCaps="false"
             android:textColor="@android:color/black"
-            android:textSize="17sp"
-            android:textStyle="bold"
+            android:stateListAnimator="@animator/squircle_press"
+            android:textAppearance="@style/SquircleButtonText"
+            android:textSize="16sp"
             app:backgroundTint="@color/green_call"
-            app:cornerRadius="26dp"
             app:icon="@drawable/ic_phone_vector"
             app:iconGravity="textStart"
             app:iconPadding="8dp"
