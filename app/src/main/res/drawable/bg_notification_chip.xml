@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Secondary action chip of the expanded incoming-call notification (stretches, unlike the 1:1 squircle buttons) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/notification_action_idle_fill" />
+    <corners android:radius="14dp" />
+</shape>

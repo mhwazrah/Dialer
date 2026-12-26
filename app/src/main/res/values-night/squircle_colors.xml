@@ -3,4 +3,5 @@
     <color name="squircle_primary">#FF7FB2E5</color>
     <color name="squircle_tonal">#1F7FB2E5</color>
     <color name="squircle_primary_ripple">#337FB2E5</color>
+    <color name="glass_card_selected">#4D8FA7C7</color>
 </resources>

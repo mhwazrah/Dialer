@@ -4,7 +4,9 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.PixelFormat
+import android.graphics.RectF
 import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -12,12 +14,14 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.GraphicsMode
 
 /**
- * Robolectric does not rasterise faithfully, so the tests record the circles the drawable asks the canvas to draw
+ * Robolectric does not rasterise faithfully, so the tests record the shapes the drawable asks the canvas to draw
  * and read the animation clock; they do not look at pixels.
  */
 @RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
 class CallBackdropDrawableTest {
     private class Circle(val x: Float, val y: Float, val radius: Float, val alpha: Int)
 
@@ -27,6 +31,13 @@ class CallBackdropDrawableTest {
         var bubbleCircles = 0
         override fun drawCircle(cx: Float, cy: Float, radius: Float, paint: Paint) {
             if (paint.color and 0xFFFFFF == 0x7FB2E5) circles += Circle(cx, cy, radius, paint.alpha) else bubbleCircles++
+        }
+
+        // The rings are squircles (matching the avatar): recorded by their bounds' centre and half-width
+        override fun drawPath(path: Path, paint: Paint) {
+            if (paint.color and 0xFFFFFF != 0x7FB2E5) return
+            val bounds = RectF().also { path.computeBounds(it, true) }
+            circles += Circle(bounds.centerX(), bounds.centerY(), bounds.width() / 2, paint.alpha)
         }
     }
 
@@ -85,7 +96,7 @@ class CallBackdropDrawableTest {
     }
 
     @Test
-    fun ringingDrawsCirclesCentredOnTheAvatar() {
+    fun ringingDrawsRingsCentredOnTheAvatar() {
         drawable.setRings(150f, 250f, 60f, 500f)
         drawable.setRinging(true)
         val circles = drawn()
@@ -176,7 +187,7 @@ class CallBackdropDrawableTest {
         drawable.setRings(200f, 200f, 60f, 400f)
         drawable.setRinging(true)
         val canvas = record()
-        assertTrue(canvas.bubbleCircles > 0) // light rings use another colour, so they count here too
+        assertTrue(canvas.bubbleCircles > 0)
     }
 
     @Test

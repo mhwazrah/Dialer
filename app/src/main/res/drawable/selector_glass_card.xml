@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The shared long-press/press highlight, clipped to the glass card's squircle corners -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item>
+        <selector>
+            <item android:state_selected="true">
+                <drawable class="com.mhw.phone.views.SquircleDrawable"
+                    app:squircleColor="@color/glass_card_selected"
+                    app:squircleRadius="@dimen/glass_card_radius" />
+            </item>
+        </selector>
+    </item>
+    <item>
+        <ripple android:color="@color/pressed_item_foreground">
+            <item android:id="@android:id/mask">
+                <drawable class="com.mhw.phone.views.SquircleDrawable"
+                    app:squircleColor="@android:color/white"
+                    app:squircleRadius="@dimen/glass_card_radius" />
+            </item>
+        </ripple>
+    </item>
+</layer-list>

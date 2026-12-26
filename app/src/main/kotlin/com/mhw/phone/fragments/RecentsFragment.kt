@@ -46,6 +46,7 @@ import com.mhw.phone.databinding.FragmentRecentsBinding
 import com.mhw.phone.extensions.loadPrivateContacts
 import com.mhw.phone.extensions.callContactWithSim
 import com.mhw.phone.extensions.config
+import com.mhw.phone.extensions.getDayCode
 import com.goodwy.commons.extensions.launchSendSMSIntent
 import com.mhw.phone.extensions.launchSendWhatsAppIntent
 import com.mhw.phone.extensions.startAddNumberToContact
@@ -268,7 +269,8 @@ class RecentsFragment(
 
     // Settings that change what the list contains without a restart.
     private fun settingsKey(): String = with(context.config) {
-        "$groupSubsequentCalls|$groupAllCalls|$queryLimitRecent|${context.baseConfig.ignoredContactSources}|${context.baseConfig.showNicknameInsteadNames}"
+        "$groupSubsequentCalls|$groupAllCalls|$queryLimitRecent|${context.baseConfig.ignoredContactSources}|${context.baseConfig.showNicknameInsteadNames}" +
+            "|${System.currentTimeMillis().getDayCode()}" // a new day: Today/Yesterday headers and dates must move on
     }
 
     override fun rebuildAdapter() {
@@ -407,6 +409,7 @@ class RecentsFragment(
                 )
 
                 recentsAdapter?.addBottomPadding(64)
+                recentsAdapter?.onShownListChanged = { isEmpty -> showOrHidePlaceholder(isEmpty) }
 
                 binding.recentsList.adapter = recentsAdapter
                 recentsAdapter?.updateItems(recents)

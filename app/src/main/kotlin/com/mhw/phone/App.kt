@@ -1,7 +1,11 @@
 package com.mhw.phone
 
 import com.mhw.phone.widgets.refreshCallWidgets
+import android.app.AlarmManager
+import android.app.PendingIntent
+import android.content.Intent
 import android.os.CountDownTimer
+import android.os.SystemClock
 import android.os.Handler
 import android.os.Looper
 import androidx.lifecycle.DefaultLifecycleObserver
@@ -14,12 +18,15 @@ import com.goodwy.commons.extensions.showErrorToast
 import com.goodwy.commons.helpers.ensureBackgroundThread
 import com.mhw.phone.helpers.ContactsRepository
 import com.mhw.phone.helpers.DialpadT9
+import com.mhw.phone.helpers.TIMER_DUE
+import com.mhw.phone.helpers.TIMER_ID
 import com.mhw.phone.helpers.applyAppTheme
 import com.mhw.phone.helpers.applyPinnedSettings
 import com.mhw.phone.extensions.*
 import com.mhw.phone.models.TimerEvent
 import com.mhw.phone.models.Timer
 import com.mhw.phone.models.TimerState
+import com.mhw.phone.receivers.TimerReceiver
 import com.mhw.phone.services.TimerStopService
 import com.mhw.phone.services.startTimerService
 import org.greenrobot.eventbus.EventBus
@@ -92,6 +99,7 @@ class App : RightApp(), DefaultLifecycleObserver {
     fun onMessageEvent(event: TimerEvent.Reset) {
         updateTimerState(event.timerId) { TimerState.Idle }
         countDownTimers.remove(event.timerId)?.cancel()
+        cancelDueAlarm(event.timerId)
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
@@ -105,6 +113,7 @@ class App : RightApp(), DefaultLifecycleObserver {
     @Subscribe(threadMode = ThreadMode.MAIN)
     fun onMessageEvent(event: TimerEvent.Delete) {
         countDownTimers.remove(event.timerId)?.cancel()
+        cancelDueAlarm(event.timerId)
         timerHelper.deleteTimer(event.timerId) {
             EventBus.getDefault().post(TimerEvent.Refresh)
         }
@@ -124,13 +133,45 @@ class App : RightApp(), DefaultLifecycleObserver {
         countDownTimers[timerId] = object : CountDownTimer(remaining, remaining) {
             override fun onTick(millisUntilFinished: Long) = Unit
 
-            override fun onFinish() {
-                countDownTimers.remove(timerId)
-                EventBus.getDefault().post(TimerEvent.Finish(timerId, duration))
-                // Other reminders may still be counting down: the service keeps their notification until the last one
-                if (countDownTimers.isEmpty()) EventBus.getDefault().post(TimerStopService)
-            }
+            override fun onFinish() = finishCountdown(timerId, duration)
         }.start()
+        scheduleDueAlarm(timerId, remaining)
+    }
+
+    private fun finishCountdown(timerId: Int, duration: Long) {
+        countDownTimers.remove(timerId)?.cancel()
+        cancelDueAlarm(timerId)
+        EventBus.getDefault().post(TimerEvent.Finish(timerId, duration))
+        // Other reminders may still be counting down: the service keeps their notification until the last one
+        if (countDownTimers.isEmpty()) EventBus.getDefault().post(TimerStopService)
+    }
+
+    // The CountDownTimer's clock stops while the phone sleeps: this inexact while-idle alarm (no exact-alarm permission)
+    // still wakes it for the reminder, at the latest in Doze's next maintenance window.
+    private fun scheduleDueAlarm(timerId: Int, remaining: Long) {
+        getSystemService(AlarmManager::class.java)
+            ?.setAndAllowWhileIdle(AlarmManager.ELAPSED_REALTIME_WAKEUP, SystemClock.elapsedRealtime() + remaining, dueIntent(timerId))
+    }
+
+    private fun cancelDueAlarm(timerId: Int) {
+        getSystemService(AlarmManager::class.java)?.cancel(dueIntent(timerId))
+    }
+
+    private fun dueIntent(timerId: Int): PendingIntent {
+        val intent = Intent(this, TimerReceiver::class.java).setAction(TIMER_DUE).putExtra(TIMER_ID, timerId)
+        return PendingIntent.getBroadcast(this, timerId, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+    }
+
+    /** The due alarm went off: finish the reminder unless the countdown already did (also after the process was restarted). */
+    fun onTimerDue(timer: Timer) {
+        val timerId = timer.id
+        val running = timer.state as? TimerState.Running
+        if (timerId == null || running == null || running.remaining() > DUE_SLACK_MS) return
+        runOnMain { finishCountdown(timerId, running.duration) }
+    }
+
+    private companion object {
+        const val DUE_SLACK_MS = 1000L // the alarm may fire a moment before the stored end time
     }
 
     private fun runOnMain(action: () -> Unit) {
@@ -160,6 +201,7 @@ class App : RightApp(), DefaultLifecycleObserver {
     fun onMessageEvent(event: TimerEvent.Pause) {
         // countDownTimers is touched only on the main thread
         countDownTimers.remove(event.timerId)?.cancel()
+        cancelDueAlarm(event.timerId)
         updateTimerState(event.timerId) { timer ->
             val running = timer.state as? TimerState.Running ?: return@updateTimerState timer.state
             TimerState.Paused(running.duration, running.remaining())

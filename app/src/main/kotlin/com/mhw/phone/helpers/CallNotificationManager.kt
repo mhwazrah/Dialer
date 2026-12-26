@@ -15,6 +15,8 @@ import com.goodwy.commons.extensions.*
 import com.goodwy.commons.helpers.SimpleContactsHelper
 import com.goodwy.commons.helpers.isSPlus
 import com.mhw.phone.R
+import com.mhw.phone.extensions.contactLetterBitmap
+import com.mhw.phone.views.squircleBitmap
 import com.mhw.phone.activities.CallActivity
 import com.mhw.phone.models.AudioRoute
 import com.mhw.phone.receivers.CallActionReceiver
@@ -26,6 +28,9 @@ class CallNotificationManager(private val context: Context) {
         private const val DECLINE_CALL_CODE = 1
         private const val MICROPHONE_CALL_CODE = 2
         private const val SPEAKER_CALL_CODE = 3
+        private const val REPOST_CALL_CODE = 4
+        private const val INCOMING_MESSAGE_CODE = 5
+        private const val INCOMING_REMIND_CODE = 6
     }
 
     private val notificationManager = context.notificationManager
@@ -365,6 +370,43 @@ class CallNotificationManager(private val context: Context) {
                         .setStyle(style)
                         .addPerson(person)
 
+                    // Ringing: our own One UI banner (squircle avatar and Decline / Answer) for the heads-up pop-up,
+                    // the shade and the lock screen. CallStyle stays the fallback if the banner can't be built.
+                    if (callState == Call.STATE_RINGING) {
+                        try {
+                            // Shown at 40dp: scaled down, so a full-size photo isn't sent with every notification refresh
+                            val avatarSize = (BANNER_AVATAR_DP * context.resources.displayMetrics.density).toInt()
+                            val avatar = squircleBitmap(callContactAvatar ?: context.contactLetterBitmap(name), avatarSize)
+                            val detail = callContact.numberLabel.ifEmpty { if (callContact.number == name) "" else callContact.number }
+                            val buttons = IncomingCallButtons(declinePendingIntent, acceptPendingIntent)
+                            val banner = context.incomingCallView(name, detail, avatar, buttons)
+                            // Unlike CallStyle, a custom view can be swiped away: put it back (quietly) while the phone rings
+                            val repost = Intent(context, CallActionReceiver::class.java).setAction(REPOST_CALL)
+                            builder.setDeleteIntent(
+                                PendingIntent.getBroadcast(context, REPOST_CALL_CODE, repost, PendingIntent.FLAG_IMMUTABLE)
+                            )
+                            // Expanded: Decline with message / Remind me open the call screen with that menu showing.
+                            // Own request code per action: intents differing only in extras would overwrite the call screen's
+                            val actionIntent = { action: String, code: Int ->
+                                val intent = CallActivity.getStartIntent(context).putExtra(INCOMING_ACTION, action)
+                                val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                                PendingIntent.getActivity(context, code, intent, flags)
+                            }
+                            val expandedButtons = IncomingCallButtons(
+                                declinePendingIntent,
+                                acceptPendingIntent,
+                                actionIntent(INCOMING_ACTION_MESSAGE, INCOMING_MESSAGE_CODE),
+                                actionIntent(INCOMING_ACTION_REMIND, INCOMING_REMIND_CODE)
+                            )
+                            builder.setStyle(Notification.DecoratedCustomViewStyle())
+                                .setCustomContentView(banner)
+                                .setCustomHeadsUpContentView(banner)
+                                .setCustomBigContentView(context.incomingCallView(name, detail, avatar, expandedButtons))
+                        } catch (e: Exception) {
+                            recordFailure("incomingCallView()", e)
+                        }
+                    }
+
                     // Surface accept/decline directly to Wear OS / Galaxy Watch so the watch
                     // shows the call even when its companion app's per-app allow-list
                     // doesn't auto-enroll a non-stock dialer. The CallStyle pending intents
@@ -561,3 +603,5 @@ class CallNotificationManager(private val context: Context) {
         }
     }
 }
+
+private const val BANNER_AVATAR_DP = 40

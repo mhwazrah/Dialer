@@ -1,6 +1,7 @@
 package com.mhw.phone.adapters
 
 import com.mhw.phone.extensions.placeCall
+import com.mhw.phone.extensions.setupGlassCardBackground
 import com.mhw.phone.extensions.showSwipeActionsOnlyWhileSwiping
 import com.mhw.phone.extensions.loadBrandedContactImage
 
@@ -63,7 +64,6 @@ import com.goodwy.commons.extensions.isSystemInDarkMode
 import com.goodwy.commons.extensions.launchActivityIntent
 import com.goodwy.commons.extensions.launchInternetSearch
 import com.goodwy.commons.extensions.setHeightAndWidth
-import com.goodwy.commons.extensions.setupViewBackground
 import com.goodwy.commons.extensions.slideLeft
 import com.goodwy.commons.extensions.slideLeftReturn
 import com.goodwy.commons.extensions.slideRight
@@ -337,6 +337,14 @@ class RecentCallsAdapter(
     }
 
     override fun submitList(list: List<CallLogItem>?) = submitFiltered(list)
+
+    /** Told whether the list on screen (after the filter chips) is empty, so an empty filter is not a blank screen. */
+    var onShownListChanged: ((isEmpty: Boolean) -> Unit)? = null
+
+    override fun onCurrentListChanged(previousList: List<CallLogItem>, currentList: List<CallLogItem>) {
+        super.onCurrentListChanged(previousList, currentList)
+        onShownListChanged?.invoke(currentList.isEmpty())
+    }
 
     // Formatted strings are memoised per submitted list (rows rebind on every scroll, the text does not change).
     private val dateTexts = HashMap<Long, CharSequence>()
@@ -1023,8 +1031,8 @@ class RecentCallsAdapter(
             allowLongClick = (refreshItemsListener != null || isDialpad) && !call.isUnknownNumber
         ) { _, _ ->
             binding.apply {
+                // The holder is the glass card: its XML foreground draws the squircle highlight
                 itemRecentsHolder.isSelected = selectedKeys.contains(call.id)
-                itemRecentsHolder.setupViewBackground(activity)
                 bindCallRow(call, rowViews, this@RecentCallViewHolder)
             }
         }
@@ -1044,7 +1052,7 @@ class RecentCallsAdapter(
             allowLongClick = (refreshItemsListener != null || isDialpad) && !call.isUnknownNumber
         ) { _, _ ->
             binding.apply {
-                itemRecentsFrameSelect.setupViewBackground(activity)
+                itemRecentsFrameSelect.setupGlassCardBackground()
                 itemRecentsHolder.isSelected = selectedKeys.contains(call.id)
                 bindCallRow(call, rowViews, this@RecentCallSwipeViewHolder)
                 val isRTL = activity.isRTLLayout

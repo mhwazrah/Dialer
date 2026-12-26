@@ -15,7 +15,6 @@ import com.goodwy.commons.extensions.getProperPrimaryColor
 import com.goodwy.commons.extensions.getProperTextColor
 import com.goodwy.commons.extensions.isRTLLayout
 import com.goodwy.commons.extensions.launchSendSMSIntent
-import com.goodwy.commons.extensions.setupViewBackground
 import com.goodwy.commons.extensions.slideLeft
 import com.goodwy.commons.extensions.slideLeftReturn
 import com.goodwy.commons.extensions.slideRight
@@ -121,7 +120,6 @@ class QuickConnectCard(
         textColor = activity.getProperTextColor()
         sims = activity.getAvailableSIMCardLabels().sortedBy { it.id }
         binding.apply {
-            root.setupViewBackground(activity)
             quickConnectNumber.setTextColor(textColor)
             quickConnectDetail.setTextColor(textColor)
             // The unknown-caller placeholder, in the theme colour as in Recents

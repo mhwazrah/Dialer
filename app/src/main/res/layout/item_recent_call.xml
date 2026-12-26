@@ -10,7 +10,7 @@
     android:background="@drawable/bg_glass_card"
     android:clickable="true"
     android:focusable="true"
-    android:foreground="@drawable/selector">
+    android:foreground="@drawable/selector_glass_card">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/item_recents_frame"

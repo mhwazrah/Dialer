@@ -135,7 +135,7 @@ class SelectContactDialog(val activity: SimpleActivity, val contacts: List<Conta
         val shouldNormalize = searchText.normalizeString() == searchText
         if (query.isNotEmpty()) {
             val snapshot = ContactsRepository.snapshot
-            val normalizedNumberQuery = if (fixedText.toIntOrNull() != null) fixedText.normalizePhoneNumber() else ""
+            val normalizedNumberQuery = if (fixedText.toLongOrNull() != null) fixedText.normalizePhoneNumber() else ""
             contactsToShow = contacts.filter { contact ->
                 getProperText(contact.getNameToDisplay(), shouldNormalize).foldArabic().contains(searchText, true) ||
                     (normalizedNumberQuery.isNotEmpty() && contact.phoneNumbers.any { it.normalizedNumber.contains(normalizedNumberQuery, true) }) ||

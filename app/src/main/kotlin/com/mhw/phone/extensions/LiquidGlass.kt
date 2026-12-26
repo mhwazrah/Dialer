@@ -10,13 +10,8 @@ import android.content.ContextWrapper
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
-import android.content.res.ColorStateList
-import android.graphics.ColorFilter
 import android.graphics.Path
-import android.graphics.PixelFormat
-import android.graphics.Rect
 import android.graphics.RectF
-import android.graphics.drawable.Drawable
 import android.view.ViewGroup
 import androidx.core.view.children
 import android.util.LruCache
@@ -146,9 +141,13 @@ fun View.applyLiquidBackdrop() {
 }
 
 /**
- * Swipe rows draw their action backgrounds (call / delete) behind the row content. With a
- * translucent glass row those backgrounds would always show through, so only draw them while the
- * row is actually swiped. Safe to call on every bind: the listener is installed once per view.
+ * Swipe rows show their actions (call / delete) behind the row content. With a translucent glass row those would
+ * always show through, so they only draw while the row is actually swiped. Safe to call on every bind: the listener
+ * is installed once per view.
+ *
+ * One UI style: no coloured strip. Each action is a squircle icon button (its icon view's own squircle background)
+ * in the action's colour, which the adapter sets as the holder's backgroundTint on every bind. The button grows with
+ * the gap the row uncovers and never reaches under the translucent card.
  */
 fun View.showSwipeActionsOnlyWhileSwiping(content: View, vararg actions: View) {
     if (getTag(R.id.glass_swipe_listener) != null) return
@@ -156,33 +155,28 @@ fun View.showSwipeActionsOnlyWhileSwiping(content: View, vararg actions: View) {
     // SwipeActionView has no callback for a swipe that starts and returns without activating, so the
     // row is polled. The check reads the views' real visibility (cheap field reads): the adapter may
     // show the action views again when it rebinds a recycled row, so a remembered state would go stale.
-    // While swiping, each action paints only the strip the row has uncovered: its rounded shape minus the card's
-    // rounded shape, so the inner side curves around the card corners and nothing is drawn under the card.
-    val radius = resources.getDimension(R.dimen.glass_card_radius)
-    actions.forEach { action ->
-        val strip = SwipeStripDrawable(radius)
-        action.backgroundTintList?.let { strip.setTintList(it) }
-        action.background = strip
-    }
+    val gapPadding = resources.displayMetrics.density * SWIPE_BUTTON_GAP_DP
+    // The holder keeps its backgroundTintList (the action colour) but paints nothing itself
+    actions.forEach { it.background = null }
     val listener = ViewTreeObserver.OnPreDrawListener {
         val shift = content.translationX
         actions.forEach { action ->
             val coverStart = content.left + shift - action.left
             val coverEnd = content.right + shift - action.left
             val hidden = shift == 0f || (shift > 0f && coverStart <= 0f) || (shift < 0f && coverEnd >= action.width)
-            if (!hidden) {
-                (action.background as? SwipeStripDrawable)?.setCard(
-                    coverStart, (content.top - action.top).toFloat(), coverEnd, (content.bottom - action.top).toFloat()
-                )
-                // Icons stop at the card edge.
-                (action as? ViewGroup)?.children?.forEach { child ->
-                    val clip = if (shift > 0f) {
-                        Rect(0, 0, (coverStart - child.left).toInt().coerceIn(0, child.width), child.height)
-                    } else {
-                        Rect((coverEnd - child.left).toInt().coerceIn(0, child.width), 0, child.width, child.height)
-                    }
-                    if (clip != child.clipBounds) child.clipBounds = clip
-                }
+            if (!hidden) (action as? ViewGroup)?.children?.forEach { button ->
+                val tint = action.backgroundTintList
+                if (button.backgroundTintList != tint) button.backgroundTintList = tint
+                // Grow from the outer edge into the uncovered gap (the icon may slide on activation: follow it)
+                val outer = if (shift > 0f) button.left + button.translationX else button.right + button.translationX
+                val room = if (shift > 0f) coverStart - gapPadding - outer else outer - coverEnd - gapPadding
+                val scale = (room / button.width).coerceIn(0f, 1f)
+                button.pivotX = if (shift > 0f) 0f else button.width.toFloat()
+                button.pivotY = button.height / 2f
+                button.scaleX = scale
+                button.scaleY = scale
+                // Fade in from a fifth of its size, so a short swipe shows no speck
+                button.alpha = ((scale - SWIPE_BUTTON_FADE_FROM) / SWIPE_BUTTON_FADE_FROM).coerceIn(0f, 1f)
             }
             if (action.isInvisible != hidden) action.isInvisible = hidden
         }
@@ -196,46 +190,12 @@ fun View.showSwipeActionsOnlyWhileSwiping(content: View, vararg actions: View) {
     if (isAttachedToWindow) viewTreeObserver.addOnPreDrawListener(listener)
 }
 
-/** Swipe action fill: the action's rounded rect minus the card's rounded rect. Colour comes from the view's backgroundTint. */
-private class SwipeStripDrawable(private val radius: Float) : Drawable() {
-    private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val card = RectF()
-    private val path = Path()
-    private val cardPath = Path()
-    private var tint: ColorStateList? = null
+// Space kept between a swipe button and the card it sits beside
+/** Long-press highlight and press ripple clipped to the glass card's squircle (the library's setupViewBackground is a rectangle) */
+fun View.setupGlassCardBackground() = setBackgroundResource(R.drawable.selector_glass_card)
 
-    fun setCard(left: Float, top: Float, right: Float, bottom: Float) {
-        if (card.left == left && card.top == top && card.right == right && card.bottom == bottom) return
-        card.set(left, top, right, bottom)
-        invalidateSelf()
-    }
-
-    override fun draw(canvas: Canvas) {
-        paint.color = tint?.getColorForState(state, tint!!.defaultColor) ?: return
-        path.reset()
-        path.addRoundRect(RectF(bounds), radius, radius, Path.Direction.CW)
-        cardPath.reset()
-        cardPath.addRoundRect(card, radius, radius, Path.Direction.CW)
-        path.op(cardPath, Path.Op.DIFFERENCE)
-        canvas.drawPath(path, paint)
-    }
-
-    override fun setTintList(tint: ColorStateList?) {
-        this.tint = tint
-        invalidateSelf()
-    }
-
-    override fun setAlpha(alpha: Int) {
-        paint.alpha = alpha
-    }
-
-    override fun setColorFilter(colorFilter: ColorFilter?) {
-        paint.colorFilter = colorFilter
-    }
-
-    @Deprecated("Deprecated in Java")
-    override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
-}
+private const val SWIPE_BUTTON_GAP_DP = 6f
+private const val SWIPE_BUTTON_FADE_FROM = 0.2f
 
 /**
  * Configures a glass panel with the app's look. Dynamic background stays on: panels float over

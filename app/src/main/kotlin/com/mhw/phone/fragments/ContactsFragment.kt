@@ -132,6 +132,8 @@ class ContactsFragment(context: Context, attributeSet: AttributeSet) : MyViewPag
                 allContacts = contacts
                 activity?.runOnUiThread {
                     gotContacts(contacts)
+                    // A load that finishes during a search must not replace the matches with every contact
+                    if (searchQuery.isNotEmpty()) onSearchQueryChanged(searchQuery)
                     callback?.invoke()
                 }
             }

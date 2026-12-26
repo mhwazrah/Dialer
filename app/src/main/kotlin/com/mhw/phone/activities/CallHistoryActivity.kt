@@ -1230,7 +1230,7 @@ class CallHistoryActivity : SimpleActivity() {
 
         val callsToRemove =
             if (showAll) allRecentCall
-            else currentRecentCallList
+            else currentRecentCallList ?: allRecentCall // opened from a contact: the list shown is this number's calls
 
         if (callsToRemove == null) {
             return

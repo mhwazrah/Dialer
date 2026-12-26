@@ -584,7 +584,9 @@ class ContactsAdapter(
 
             //swipe
             if (activity.config.useSwipeToAction && itemContactSwipe != null) {
-                itemContactFrameSelect?.setupViewBackground(activity)
+                // The card's inner frame draws the squircle highlight; the root's rectangle would show through the glass
+                root.background = null
+                itemContactFrameSelect?.setupGlassCardBackground()
 
                 val isRTL = activity.isRTLLayout
                 val swipeLeftAction = if (isRTL) activity.config.swipeRightAction else activity.config.swipeLeftAction

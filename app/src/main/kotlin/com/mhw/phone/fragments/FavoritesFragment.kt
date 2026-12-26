@@ -39,6 +39,7 @@ class FavoritesFragment(context: Context, attributeSet: AttributeSet) : MyViewPa
     RefreshItemsListener {
     private lateinit var binding: FragmentLettersLayoutBinding
     private var allContacts = ArrayList<Contact>()
+    private var searchQuery = ""
     private var letterFastScrollerReady = false
 
     override fun onFinishInflate() {
@@ -86,6 +87,8 @@ class FavoritesFragment(context: Context, attributeSet: AttributeSet) : MyViewPa
                 allContacts = activity?.sortFavoritesByCustomOrder(favorites) ?: return@ensureBackgroundThread
                 activity?.runOnUiThread {
                     gotContacts(allContacts)
+                    // A load that finishes during a search must not replace the matches with every favourite
+                    if (searchQuery.isNotEmpty()) onSearchQueryChanged(searchQuery)
                     callback?.invoke()
                 }
             }
@@ -203,12 +206,14 @@ class FavoritesFragment(context: Context, attributeSet: AttributeSet) : MyViewPa
     }
 
     override fun onSearchClosed() {
+        searchQuery = ""
         binding.fragmentPlaceholder.beVisibleIf(allContacts.isEmpty())
         (binding.fragmentList.adapter as? ContactsAdapter)?.updateItems(allContacts)
     }
 
     override fun onSearchQueryChanged(text: String) {
         val fixedText = text.toSearchQuery()
+        searchQuery = fixedText
         val query = fixedText.foldArabic()
         val shouldNormalize = query.normalizeString() == query
         val snapshot = ContactsRepository.snapshot

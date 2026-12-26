@@ -8,9 +8,11 @@ import android.graphics.ColorFilter
 import android.graphics.LinearGradient
 import android.graphics.Matrix
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.PixelFormat
 import android.graphics.RadialGradient
 import android.graphics.Rect
+import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.drawable.Drawable
 import androidx.core.graphics.withTranslation
@@ -52,6 +54,8 @@ class CallBackdropDrawable(context: Context, light: Boolean) : Drawable() {
     private var ringY = 0f
     private var ringRadius = 0f
     private var ringClipBottom = 0f
+    private val ringPath = Path()
+    private val ringRect = RectF()
 
     private var ringing = false
     // Animation clock; kept when the animation stops so everything freezes where it is instead of snapping back
@@ -164,19 +168,25 @@ class CallBackdropDrawable(context: Context, light: Boolean) : Drawable() {
         }
     }
 
-    // Full circles that never reach the name: the growth is capped at the gap below the avatar
+    // Full rings that never reach the name: the growth is capped at the gap below the avatar
     private fun drawRings(canvas: Canvas) {
+        // Squircle rings, matching the squircle avatar
+        fun drawRing(canvas: Canvas, radius: Float) {
+            ringRect.set(ringX - radius, ringY - radius, ringX + radius, ringY + radius)
+            squirclePath(ringPath, ringRect, -1f)
+            canvas.drawPath(ringPath, ringPaint)
+        }
         val maxGrowth = ((ringClipBottom - ringY) / ringRadius - 1f).coerceIn(0f, 0.6f)
         if (!animator.isRunning) {
             ringPaint.alpha = (ringAlpha / 2 * 255).toInt()
-            canvas.drawCircle(ringX, ringY, ringRadius * (1f + maxGrowth / 4), ringPaint)
+            drawRing(canvas, ringRadius * (1f + maxGrowth / 4))
             return
         }
         for (i in 0 until RINGS) {
             val t = ((elapsedMs % RING_MS) / RING_MS.toFloat() + i / RINGS.toFloat()) % 1f
             val eased = 1f - (1f - t) * (1f - t) // decelerate
             ringPaint.alpha = (ringAlpha * (1f - eased) * 255).toInt()
-            canvas.drawCircle(ringX, ringY, ringRadius * (1f + maxGrowth * eased), ringPaint)
+            drawRing(canvas, ringRadius * (1f + maxGrowth * eased))
         }
     }
 

@@ -3,12 +3,15 @@ package com.mhw.phone.receivers
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.telecom.Call
 import com.mhw.phone.activities.CallActivity
 import com.mhw.phone.extensions.config
 import com.mhw.phone.helpers.ACCEPT_CALL
 import com.mhw.phone.helpers.CallManager
+import com.mhw.phone.helpers.CallNotificationManager
 import com.mhw.phone.helpers.DECLINE_CALL
 import com.mhw.phone.helpers.MICROPHONE_CALL
+import com.mhw.phone.helpers.REPOST_CALL
 import com.mhw.phone.helpers.SPEAKER_CALL
 
 class CallActionReceiver : BroadcastReceiver() {
@@ -38,6 +41,11 @@ class CallActionReceiver : BroadcastReceiver() {
             SPEAKER_CALL -> {
                 // The service refreshes the notification once the system reports the new route
                 CallManager.toggleSpeakerRoute()
+            }
+
+            REPOST_CALL -> {
+                // The ringing notification was swiped away: without it there is no way to answer
+                if (CallManager.getState() == Call.STATE_RINGING) CallNotificationManager(context).setupNotification(lowPriority = true)
             }
         }
     }

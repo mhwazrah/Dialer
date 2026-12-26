@@ -9,7 +9,7 @@
     android:background="@android:color/transparent"
     android:clickable="true"
     android:focusable="true"
-    android:foreground="@drawable/selector"
+    android:foreground="@drawable/selector_glass_card"
     android:visibility="gone"
     tools:visibility="visible">
 
@@ -22,9 +22,11 @@
         tools:ignore="RtlHardcoded">
 
         <ImageView
+            android:background="@drawable/bg_squircle_fill"
+            android:padding="8dp"
             android:id="@+id/quickConnectRightIcon"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
             android:layout_alignParentLeft="true"
             android:layout_centerVertical="true"
             android:layout_marginLeft="@dimen/big_margin"
@@ -40,9 +42,11 @@
         tools:ignore="RtlHardcoded">
 
         <ImageView
+            android:background="@drawable/bg_squircle_fill"
+            android:padding="8dp"
             android:id="@+id/quickConnectLeftIcon"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
             android:layout_alignParentRight="true"
             android:layout_centerVertical="true"
             android:layout_marginRight="@dimen/big_margin"

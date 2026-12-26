@@ -623,9 +623,10 @@ class DialpadActivity : SimpleActivity() {
                         val text = getTextFromClipboard()
                         binding.dialpadInput.setText(text)
                         if (text != null && text != "") {
-                            binding.dialpadInput.setSelection(text.length)
+                            binding.dialpadInput.setSelection(binding.dialpadInput.length())
                             binding.dialpadInput.requestFocusFromTouch()
-                        }; true
+                        }
+                        true
                     } else {
                         copyNumber(); true
                     }
@@ -764,9 +765,10 @@ class DialpadActivity : SimpleActivity() {
                     val text = getTextFromClipboard()
                     binding.dialpadInput.setText(text)
                     if (text != null && text != "") {
-                        binding.dialpadInput.setSelection(text.length)
+                        binding.dialpadInput.setSelection(binding.dialpadInput.length())
                         binding.dialpadInput.requestFocusFromTouch()
-                    }; true
+                    }
+                    true
                 } else {
                     copyNumber(); true
                 }
@@ -908,9 +910,10 @@ class DialpadActivity : SimpleActivity() {
                         val text = getTextFromClipboard()
                         binding.dialpadInput.setText(text)
                         if (text != null && text != "") {
-                            binding.dialpadInput.setSelection(text.length)
+                            binding.dialpadInput.setSelection(binding.dialpadInput.length())
                             binding.dialpadInput.requestFocusFromTouch()
-                        }; true
+                        }
+                        true
                     } else {
                         copyNumber(); true
                     }
@@ -1036,7 +1039,7 @@ class DialpadActivity : SimpleActivity() {
                     val text = getTextFromClipboard()
                     binding.dialpadInput.setText(text)
                     if (text != null && text != "") {
-                        binding.dialpadInput.setSelection(text.length)
+                        binding.dialpadInput.setSelection(binding.dialpadInput.length())
                         binding.dialpadInput.requestFocusFromTouch()
                     }
                 }
@@ -1108,7 +1111,7 @@ class DialpadActivity : SimpleActivity() {
             // tel:+1555;ext=1 / tel:555?x: keep the dialable part only
             val number = data.schemeSpecificPart.orEmpty().substringBefore(';').substringBefore('?')
             binding.dialpadInput.setText(number)
-            binding.dialpadInput.setSelection(number.length)
+            binding.dialpadInput.setSelection(binding.dialpadInput.length())
             true
         } else {
             false
@@ -1465,7 +1468,7 @@ class DialpadActivity : SimpleActivity() {
                     runOnUiThread {
                         if (isDestroyed) return@runOnUiThread
                         binding.dialpadInput.setText(mostRecentNumber)
-                        binding.dialpadInput.setSelection(mostRecentNumber.length)
+                        binding.dialpadInput.setSelection(binding.dialpadInput.length())
                     }
                 }
             }
@@ -1545,6 +1548,7 @@ class DialpadActivity : SimpleActivity() {
         view.isClickable = true
         view.isLongClickable = true
         if (isTalkBackOn) {
+            view.setOnTouchListener(null) // set up again on every resume: the other mode's listener would type twice
             view.setOnClickListener {
                 startDialpadTone(char)
                 dialpadPressed(char, view)
@@ -1552,7 +1556,10 @@ class DialpadActivity : SimpleActivity() {
             }
             view.setOnLongClickListener { performLongClick(view, char); true}
         }
-        else view.setOnTouchListener { _, event ->
+        else view.apply {
+            setOnClickListener(null)
+            setOnLongClickListener(null)
+        }.setOnTouchListener { _, event ->
             when (event.action) {
                 MotionEvent.ACTION_DOWN -> {
                     dialpadPressed(char, view)
@@ -1604,14 +1611,14 @@ class DialpadActivity : SimpleActivity() {
                 fromHtml = true
             ) {
                 if (it) {
-                    initCall("#31#$dialpadValue", 0)
+                    initCall("#31#$dialpadValue", -1)
                 } else {
                     config.showWarningAnonymousCall = false
-                    initCall("#31#$dialpadValue", 0)
+                    initCall("#31#$dialpadValue", -1)
                 }
             }
         } else {
-            initCall("#31#$dialpadValue", 0)
+            initCall("#31#$dialpadValue", -1)
         }
     }
 
@@ -1649,7 +1656,13 @@ class DialpadActivity : SimpleActivity() {
             if (loadAll) config.saveRecentCallsCache(it)
             runOnUiThread {
                 if (isDestroyed || isFinishing) return@runOnUiThread
-                gotRecents(it)
+                if (recentsAdapter != null && binding.dialpadInput.value.isNotEmpty()) {
+                    // Typed while it loaded: search the new calls instead of replacing the matches with all of them
+                    searchHandler.removeCallbacks(searchRunnable)
+                    searchHandler.post(searchRunnable)
+                } else {
+                    gotRecents(it)
+                }
                 callback?.invoke()
             }
         }

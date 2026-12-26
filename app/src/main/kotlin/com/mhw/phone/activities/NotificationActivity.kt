@@ -5,7 +5,6 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import com.goodwy.commons.extensions.launchActivityIntent
-import com.goodwy.commons.extensions.getLaunchIntent
 import com.goodwy.commons.helpers.CURRENT_PHONE_NUMBER
 import com.goodwy.commons.helpers.IS_RIGHT_APP
 import com.goodwy.commons.helpers.ensureBackgroundThread
@@ -36,7 +35,11 @@ class NotificationActivity : SimpleActivity() {
 
         // A hidden number (empty key) has nobody to call or message
         when {
-            intent.action == MISSED_CALL_OPEN -> launchActivityIntent(getLaunchIntent() ?: Intent(this, SplashActivity::class.java))
+            // ACTION_VIEW opens the Recents tab; CLEAR_TOP recreates a running main screen so it reads the new intent
+            intent.action == MISSED_CALL_OPEN -> launchActivityIntent(
+                Intent(this, MainActivity::class.java).setAction(Intent.ACTION_VIEW)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            )
 
             intent.action == MISSED_CALL_BACK && phoneNumber.isNotEmpty() -> Intent(Intent.ACTION_CALL).apply {
                 data = Uri.fromParts("tel", phoneNumber, null)

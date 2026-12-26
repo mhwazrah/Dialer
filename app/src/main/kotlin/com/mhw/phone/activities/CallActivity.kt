@@ -19,6 +19,7 @@ import android.graphics.drawable.RippleDrawable
 import android.net.Uri
 import android.os.*
 import android.telecom.Call
+import android.telecom.DisconnectCause
 import android.text.Spannable
 import android.text.SpannableString
 import android.text.style.ForegroundColorSpan
@@ -108,6 +109,9 @@ class CallActivity : SimpleActivity() {
     private val arrowStarters = mutableListOf<() -> Unit>()
     private val animationDisposables = CompositeDisposable()
     private var dragDownX = 0f
+    // Decline with message / Remind me tapped in the expanded incoming-call notification: shown once the caller is bound
+    private var pendingIncomingAction: String? = null
+    private var callerInfoBound = false
     private var needSelectSIM = false //true - if the call is called from a third-party application not via ACTION_CALL, for example, this is how MIUI applications do it.
     private var simSelectionRequested = false
     private var audioRoutePopupMenu: PopupMenu? = null
@@ -134,6 +138,7 @@ class CallActivity : SimpleActivity() {
 
         needSelectSIM = intent.getBooleanExtra(NEED_SELECT_SIM, false)
         if (needSelectSIM) CallManager.getPrimaryCall()?.details?.handle?.let { initOutgoingCall(it) }
+        takeIncomingAction(intent)
 
         initButtons()
 
@@ -326,7 +331,27 @@ class CallActivity : SimpleActivity() {
         setIntent(intent)
         needSelectSIM = intent.getBooleanExtra(NEED_SELECT_SIM, false)
         if (needSelectSIM) CallManager.getPrimaryCall()?.details?.handle?.let { initOutgoingCall(it) }
+        takeIncomingAction(intent)
         updateState()
+        runIncomingAction()
+    }
+
+    // Read once: removed so a recreate doesn't show the menu again
+    private fun takeIncomingAction(intent: Intent) {
+        pendingIncomingAction = intent.getStringExtra(INCOMING_ACTION)
+        intent.removeExtra(INCOMING_ACTION)
+    }
+
+    private fun runIncomingAction() {
+        val action = pendingIncomingAction
+        if (action == null || !callerInfoBound) return
+        pendingIncomingAction = null
+        if (CallManager.getState() != Call.STATE_RINGING) return
+        // A tap on a heads-up's own button leaves the pop-up over the menu: post it again quietly, which drops it
+        CallNotificationManager(this).setupNotification(lowPriority = true)
+        val button = if (action == INCOMING_ACTION_MESSAGE) binding.callMessage else binding.callRemind
+        // After layout, so the menu has an anchor
+        button.post { if (button.isVisible() && !isFinishing) button.performClick() }
     }
 
     override fun onResume() {
@@ -345,11 +370,18 @@ class CallActivity : SimpleActivity() {
         super.onStart()
         callBackdrop?.setRinging(binding.incomingCallHolder.isVisible())
         callBackdrop?.setAnimating(true)
+        val state = CallManager.getPrimaryCall()?.getStateCompat()
+        if (state == Call.STATE_ACTIVE || state == Call.STATE_HOLDING) {
+            callDurationHandler.removeCallbacks(updateCallDurationTask)
+            callDurationHandler.post(updateCallDurationTask)
+        }
     }
 
     override fun onStop() {
         super.onStop()
         callBackdrop?.setAnimating(false)
+        // Nobody sees the timer while the screen is in the background: onStart resumes it
+        callDurationHandler.removeCallbacks(updateCallDurationTask)
     }
 
     @Suppress("DEPRECATION")
@@ -684,6 +716,8 @@ class CallActivity : SimpleActivity() {
 
     // One infinite animator per arrow (restart repeats it), cancelled on touch, answer and destroy.
     private fun startArrowAnimation(arrow: ImageView, translationProperty: Property<View, Float>, translation: Float) {
+        // A finger lifted after the call was answered must not restart them on the hidden slider
+        if (!binding.incomingCallHolder.isVisible()) return
         arrowAnimators.remove(arrow)?.cancel()
         arrow.animate().cancel()
         arrow.alpha = 1f
@@ -1120,6 +1154,10 @@ class CallActivity : SimpleActivity() {
 
         binding.apply {
             val (name, _, number, numberLabel, description, isABusinessCall, isVoiceMail) = callContact!!
+            // A previous caller may have hidden the number or left its label toggle behind
+            callerNumber.setOnClickListener(null)
+            callerNumber.isClickable = false
+            if (dialpadWrapper.isGone()) callerNumber.beVisible()
             callerNameLabel.text =
                 formatterUnicodeWrap(name.ifEmpty { getString(R.string.unknown_caller) })
             if (number.isNotEmpty() && number != name) {
@@ -1371,7 +1409,11 @@ class CallActivity : SimpleActivity() {
     }
 
     private fun updateCallState(call: Call) {
-        val isBusy = call.details.connectTimeMillis == 0L
+        // Busy only for our own unanswered call that we did not hang up: a missed incoming call is not "busy"
+        val cause = call.details.disconnectCause?.code
+        val isBusy = cause == DisconnectCause.BUSY ||
+            (call.details.connectTimeMillis == 0L && call.isOutgoing() &&
+                cause != DisconnectCause.LOCAL && cause != DisconnectCause.ERROR && cause != DisconnectCause.CANCELED)
 
         val state = call.getStateCompat()
         enlargeAvatar()
@@ -1395,9 +1437,10 @@ class CallActivity : SimpleActivity() {
                 callStatusLabel.text = getString(statusTextId)
             }
 
-            callInfo.beVisibleIf(!isCallEnded && call.hasCapability(Call.Details.CAPABILITY_MANAGE_CONFERENCE))
-            addCallerNote.beVisibleIf(!callInfo.isVisible)
-            if (dialpadWrapper.isGone()) {
+            if (dialpadWrapper.isGone()) { // the keypad hides these; hideDialpad re-runs updateState
+                callInfo.beVisibleIf(!isCallEnded && call.hasCapability(Call.Details.CAPABILITY_MANAGE_CONFERENCE))
+                addCallerNote.beVisibleIf(!callInfo.isVisible)
+                callDetails.beVisibleIf(call.isHD()) // HD can be reported only after the call connects
                 setActionButtonEnabled(callSwapHolder, enabled = !isCallEnded && state == Call.STATE_ACTIVE)
                 setActionButtonEnabled(callMergeHolder, enabled = !isCallEnded && state == Call.STATE_ACTIVE)
             }
@@ -1434,7 +1477,6 @@ class CallActivity : SimpleActivity() {
                 setActionImageViewEnabled(binding.callToggleHold, isSingleCallActionsEnabled)
                 setActionButtonEnabled(binding.callAddHolder, isSingleCallActionsEnabled)
             }
-            if (state == Call.STATE_DIALING) changeProximitySensor = false
         } else if (phoneState is TwoCalls) {
             updateCallState(phoneState.active)
             updateCallOnHoldState(phoneState.onHold, phoneState.active)
@@ -1536,9 +1578,10 @@ class CallActivity : SimpleActivity() {
         // Size the photo before it loads: the image loader decodes at the view's size, so a photo loaded small and
         // then enlarged would be blurry
         enlargeAvatar()
-        getCallContact(applicationContext, call) { contact ->
+        // A cached contact calls back on the main thread: decode and blur the photo off it
+        getCallContact(applicationContext, call) { contact -> ensureBackgroundThread {
             if (isDestroyed || call != CallManager.getPrimaryCall()) {
-                return@getCallContact
+                return@ensureBackgroundThread
             }
             runOnUiThread {
                 if (isDestroyed) return@runOnUiThread
@@ -1575,7 +1618,8 @@ class CallActivity : SimpleActivity() {
             }
 
             runOnUiThread {
-                if (isDestroyed) return@runOnUiThread
+                // The primary call may have been swapped while the photo was decoded
+                if (isDestroyed || call != CallManager.getPrimaryCall()) return@runOnUiThread
                 if (drawable != null) {
                     binding.callHolder.background = drawable
                     binding.callHolder.background.alpha = if (configBackgroundCallScreen == AVATAR) 120 else 60
@@ -1589,8 +1633,10 @@ class CallActivity : SimpleActivity() {
                 val avatarRound = if (!isConference) contact.photoUri else ""
                 updateOtherPersonsInfo(avatarRound, isConference)
                 checkCalledSIMCard()
+                callerInfoBound = true
+                runIncomingAction()
             }
-        }
+        } }
     }
 
     private fun acceptCall() {
@@ -1737,6 +1783,8 @@ class CallActivity : SimpleActivity() {
     }
 
     private fun callRinging() {
+        // Call waiting with the keypad open: the new caller and Answer/Decline must not stay under it
+        if (binding.dialpadWrapper.isVisible()) hideDialpad()
         binding.incomingCallHolder.beVisible()
         callBackdrop?.setRinging(true)
         if (arrowAnimators.isEmpty()) arrowStarters.forEach { it() }
@@ -1746,6 +1794,8 @@ class CallActivity : SimpleActivity() {
     }
 
     private fun callStarted() {
+        // The alert flash is for the ringing only; otherwise it blinks until the call ends
+        if (config.flashForAlerts) MyCameraImpl.newInstance(this).stopSOS()
         enableProximitySensor()
         binding.incomingCallHolder.beGone()
         callBackdrop?.setRinging(false)

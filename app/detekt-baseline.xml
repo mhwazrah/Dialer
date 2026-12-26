@@ -48,7 +48,6 @@
     <ID>CyclomaticComplexMethod:SettingsDialpadActivity.kt$SettingsDialpadActivity$@SuppressLint("SetTextI18n") private fun initLettersConcept()</ID>
     <ID>CyclomaticComplexMethod:SettingsDialpadActivity.kt$SettingsDialpadActivity$private fun initStyle()</ID>
     <ID>DestructuringDeclarationWithTooManyEntries:CallActivity.kt$CallActivity$val (name, _, number, numberLabel, description, isABusinessCall, isVoiceMail) = callContact!!</ID>
-    <ID>EmptyElseBlock:DialpadActivity.kt$DialpadActivity$if (text != null &amp;&amp; text != "") { binding.dialpadInput.setSelection(text.length) binding.dialpadInput.requestFocusFromTouch() }</ID>
     <ID>EmptyFunctionBlock:CallHistoryAdapter.kt$CallHistoryAdapter${}</ID>
     <ID>EmptyFunctionBlock:ConferenceActivity.kt$ConferenceActivity.&lt;no name provided&gt;${}</ID>
     <ID>EmptyFunctionBlock:ConferenceCallsAdapter.kt$ConferenceCallsAdapter${}</ID>

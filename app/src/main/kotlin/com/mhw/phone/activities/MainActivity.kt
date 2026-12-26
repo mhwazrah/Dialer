@@ -793,7 +793,8 @@ class MainActivity : SimpleActivity() {
             if (config.bottomNavigationBar && config.changeColourTopBar) scrollChange()
         }
 
-        if (config.openDialPadAtLaunch && !launchedDialer) {
+        // Opened from a missed-call notification (ACTION_VIEW): the user came for Recents, not the dialpad
+        if (config.openDialPadAtLaunch && !launchedDialer && intent.action != Intent.ACTION_VIEW) {
             launchDialpad()
             launchedDialer = true
         }
@@ -1170,8 +1171,7 @@ class MainActivity : SimpleActivity() {
     private fun getWantedTab(): Int {
         // open the Recents tab if we got here by clicking a missed call notification
         if (intent.action == Intent.ACTION_VIEW && config.showTabs and TAB_CALL_HISTORY > 0) {
-            val tabsHolder = if (config.bottomNavigationBar) binding.mainTabsHolder else binding.mainTopTabsHolder
-            return tabsHolder.tabCount - 2
+            return if (config.showTabs and TAB_FAVORITES > 0) 1 else 0 // Recents follows Favorites, if shown
         }
         return getDefaultTab()
     }
