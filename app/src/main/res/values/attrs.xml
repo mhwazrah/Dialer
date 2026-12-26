@@ -2,6 +2,8 @@
 <resources>
     <!-- GlassPanel: square top corners, for a full-width panel under the status bar -->
     <attr name="squareTopCorners" format="boolean" />
+    <!-- GlassPanel: clip its children to the rounded panel (a scrolling row must not draw past the round ends) -->
+    <attr name="clipContent" format="boolean" />
     <!-- SquircleDrawable (views/SquircleDrawable.kt): a One UI squircle for XML backgrounds -->
     <declare-styleable name="SquircleDrawable">
         <!-- Corner size; leave out for the full 1:1 squircle (corners of half the short side) -->

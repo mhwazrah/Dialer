@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Inset glass pill for the main search field (light theme). -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <corners android:radius="100dp" />
-    <solid android:color="@color/glass_search_fill_light" />
-    <stroke android:width="1dp" android:color="@color/glass_search_rim_light" />
-</shape>
+<!-- Inset glass squircle for the main search field (light theme). -->
+<drawable xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    class="com.mhw.phone.views.SquircleDrawable"
+    app:squircleColor="@color/glass_search_fill_light"
+    app:squircleStrokeColor="@color/glass_search_rim_light"
+    app:squircleStrokeWidth="1dp" />

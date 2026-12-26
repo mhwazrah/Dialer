@@ -2,11 +2,16 @@ package com.mhw.phone.views
 
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Path
+import android.graphics.RectF
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.LayerDrawable
 import android.util.AttributeSet
 import android.view.View
+import androidx.appcompat.content.res.AppCompatResources
+import androidx.core.graphics.withClip
 import com.example.liquidglass.LiquidGlassView
+import com.mhw.phone.R
 import com.mhw.phone.extensions.applyLiquidGlass
 import com.mhw.phone.extensions.isLiquidLightTheme
 
@@ -40,10 +45,28 @@ class GlassPanel @JvmOverloads constructor(
             enableAdaptiveTint = false
             enablePressEffect = false
             collectFrameStats = false
-            background = staticGlassDrawable()
+            // A floating bar over the lists is a One UI squircle. Not a panel with square top corners (under the status
+            // bar), nor the call screen's cards (static only below Android 12), which keep their own corner radius.
+            background = if (squareTopCorners || hasExplicitBackdrop) staticGlassDrawable() else AppCompatResources.getDrawable(
+                context,
+                if (context.isLiquidLightTheme()) R.drawable.bg_glass_panel_squircle_light else R.drawable.bg_glass_panel_squircle_dark,
+            )
         } else {
             applyLiquidGlass(pressable = isClickable)
         }
+    }
+
+    // Children clipped to the squircle while drawing: an outline can only clip to a round rect before Android 13
+    private val contentClip = if (attrs?.getAttributeBooleanValue(RES_AUTO, "clipContent", false) == true) Path() else null
+
+    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+        super.onSizeChanged(w, h, oldw, oldh)
+        contentClip?.let { squirclePath(it, RectF(0f, 0f, w.toFloat(), h.toFloat()), -1f) }
+    }
+
+    override fun dispatchDraw(canvas: Canvas) {
+        val clip = contentClip ?: return super.dispatchDraw(canvas)
+        canvas.withClip(clip) { super.dispatchDraw(this) }
     }
 
     private fun staticGlassDrawable(): LayerDrawable {

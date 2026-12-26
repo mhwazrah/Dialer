@@ -167,16 +167,18 @@ fun View.showSwipeActionsOnlyWhileSwiping(content: View, vararg actions: View) {
             if (!hidden) (action as? ViewGroup)?.children?.forEach { button ->
                 val tint = action.backgroundTintList
                 if (button.backgroundTintList != tint) button.backgroundTintList = tint
-                // Grow from the outer edge into the uncovered gap (the icon may slide on activation: follow it)
-                val outer = if (shift > 0f) button.left + button.translationX else button.right + button.translationX
-                val room = if (shift > 0f) coverStart - gapPadding - outer else outer - coverEnd - gapPadding
-                val scale = (room / button.width).coerceIn(0f, 1f)
-                button.pivotX = if (shift > 0f) 0f else button.width.toFloat()
+                // Grow from the row's edge (where the card's edge rests) into the uncovered gap, so it shows, small, as
+                // soon as the swipe passes the gap; at full size it sits in its own place (it may slide on activation)
+                val edge = if (shift > 0f) 0f else action.width.toFloat()
+                val far = if (shift > 0f) button.right + button.translationX else button.left + button.translationX
+                val room = if (shift > 0f) coverStart - gapPadding else edge - coverEnd - gapPadding
+                val scale = (room / abs(far - edge)).coerceIn(0f, 1f)
+                button.pivotX = edge - button.left - button.translationX
                 button.pivotY = button.height / 2f
                 button.scaleX = scale
                 button.scaleY = scale
-                // Fade in from a fifth of its size, so a short swipe shows no speck
-                button.alpha = ((scale - SWIPE_BUTTON_FADE_FROM) / SWIPE_BUTTON_FADE_FROM).coerceIn(0f, 1f)
+                // No fade: the size alone shows the swipe's progress (resets the alpha a recycled row kept)
+                button.alpha = 1f
             }
             if (action.isInvisible != hidden) action.isInvisible = hidden
         }
@@ -195,7 +197,6 @@ fun View.showSwipeActionsOnlyWhileSwiping(content: View, vararg actions: View) {
 fun View.setupGlassCardBackground() = setBackgroundResource(R.drawable.selector_glass_card)
 
 private const val SWIPE_BUTTON_GAP_DP = 6f
-private const val SWIPE_BUTTON_FADE_FROM = 0.2f
 
 /**
  * Configures a glass panel with the app's look. Dynamic background stays on: panels float over
